@@ -1,5 +1,5 @@
 // O importador continua solicitando só metadados (drive.metadata.readonly).
-// O leitor de PDFs solicita drive.readonly separadamente, mediante ação explícita.
+// Leitores de materiais e vídeos solicitam drive.readonly separadamente, mediante ação explícita.
 //
 // - Usa o Google Identity Services (fluxo de token no navegador): não há client secret nem refresh token;
 //   o token de acesso vale ~1 hora e fica apenas na memória desta aba (nunca em localStorage, banco ou logs).
@@ -9,7 +9,7 @@
 //   o iframe do Drive usa a sessão Google do próprio navegador.
 
 export const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.metadata.readonly'
-/** Leitura do conteúdo, solicitada separadamente apenas ao abrir o leitor PDF do Drive. */
+/** Leitura do conteúdo, solicitada separadamente do acesso a metadados. */
 export const DRIVE_READ_SCOPE = 'https://www.googleapis.com/auth/drive.readonly'
 const GIS_SRC = 'https://accounts.google.com/gsi/client'
 const CLIENT_KEY = 'evolumental.google.clientId'
@@ -132,11 +132,11 @@ function popupTokenFlow(oauth2: GoogleOAuth2, clientId: string, scope: string, p
   })
 }
 
-/** Permissão adicional explícita para ler PDFs (janela do Google); o token não é persistido. */
+/** Permissão adicional explícita para ler conteúdo (janela do Google); o token não é persistido. */
 export async function requestDriveReadToken(clientId: string): Promise<string> {
   if (!isClientId(clientId)) throw new Error('ID do cliente OAuth inválido.')
   const oauth2 = await loadGis()
-  return popupTokenFlow(oauth2, clientId, DRIVE_READ_SCOPE, currentRead ? '' : 'consent', (t) => (currentRead = t), 'A permissão de leitura dos PDFs do Drive não foi concedida.')
+  return popupTokenFlow(oauth2, clientId, DRIVE_READ_SCOPE, currentRead ? '' : 'consent', (t) => (currentRead = t), 'A permissão de leitura dos arquivos do Drive não foi concedida.')
 }
 
 /** Abre a janela do Google para autorizar a leitura dos metadados do Drive. Precisa vir de um clique. */

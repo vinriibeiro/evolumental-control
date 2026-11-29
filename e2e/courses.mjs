@@ -3,8 +3,8 @@
 // mas não comprova acesso a um Drive real. Requer o servidor Vite em modo local.
 // node e2e/courses.mjs [url] [pasta-capturas]
 import assert from 'node:assert/strict'
-import { existsSync, mkdirSync } from 'node:fs'
-import { chromium } from 'playwright-core'
+import { existsSync, mkdirSync, readFileSync } from 'node:fs'
+import { chromium, devices } from 'playwright-core'
 import { PDFDocument } from 'pdf-lib'
 
 const base = process.argv[2] ?? 'http://127.0.0.1:5173'
@@ -36,7 +36,7 @@ const tree = {
   [id('vazia')]: [],
 }
 const driveCalls = []
-await context.route('https://accounts.google.com/o/oauth2/v2/auth**', (r) => {
+function googleRedirect(r) {
   const request = new URL(r.request().url())
   const callback = new URL(request.searchParams.get('redirect_uri'))
   callback.hash = new URLSearchParams({
@@ -44,7 +44,8 @@ await context.route('https://accounts.google.com/o/oauth2/v2/auth**', (r) => {
     state: request.searchParams.get('state'), scope: request.searchParams.get('scope'),
   }).toString()
   return r.fulfill({ status: 302, headers: { location: callback.toString() } })
-})
+}
+await context.route('https://accounts.google.com/o/oauth2/v2/auth**', googleRedirect)
 await context.route('https://accounts.google.com/gsi/client', (r) => r.fulfill({
   contentType: 'text/javascript',
   body: `window.google = { accounts: { oauth2: {
@@ -181,8 +182,9 @@ try {
   await page.keyboard.press('p')
   const mobileVideo = lessonArea.locator('iframe')
   await mobileVideo.waitFor()
-  const videoInViewport = () => page.waitForFunction(() => {
-    const frame = document.querySelector('iframe.video-frame')?.getBoundingClientRect()
+  const videoRoute = page.url()
+  const videoInViewport = (target = page) => target.waitForFunction(() => {
+    const frame = document.querySelector('iframe.video-frame, video.video-frame')?.getBoundingClientRect()
     const fullscreen = document.fullscreenElement
     const header = fullscreen ? 0 : document.querySelector('.app-top').offsetHeight
     const mainNav = fullscreen ? 0 : document.querySelector('.evl-mobile-nav').offsetHeight
@@ -363,6 +365,44 @@ try {
   }
   assert.deepEqual(errors, [])
   console.log('OK | Vídeos, Biblioteca e Cronômetro continuam abrindo sem erros')
+
+  const videoBytes = readFileSync(new URL('./fixtures/drive-portrait.mp4', import.meta.url))
+  const phone = await browser.newContext({ ...devices['Pixel 7'], storageState: await context.storageState({ indexedDB: true }) })
+  await phone.route('https://accounts.google.com/o/oauth2/v2/auth**', googleRedirect)
+  const mediaRequests = []
+  await phone.route(`https://www.googleapis.com/drive/v3/files/${id('v1')}**`, async (route) => {
+    const request = route.request()
+    const cors = { 'access-control-allow-origin': new URL(base).origin, 'access-control-allow-headers': 'authorization,range', 'access-control-allow-methods': 'GET,OPTIONS' }
+    if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors })
+    if (!new URL(request.url()).searchParams.has('alt')) return route.fulfill({ json: { size: String(videoBytes.length) }, headers: cors })
+    const headers = await request.allHeaders()
+    mediaRequests.push(headers)
+    const range = /^bytes=(\d+)-(\d*)$/.exec(headers.range ?? '')
+    const start = range ? Number(range[1]) : 0
+    const end = range?.[2] ? Math.min(Number(range[2]), videoBytes.length - 1) : videoBytes.length - 1
+    return route.fulfill({ status: range ? 206 : 200, headers: { ...cors, 'content-type': 'video/mp4', 'content-range': `bytes ${start}-${end}/${videoBytes.length}` }, body: videoBytes.subarray(start, end + 1) })
+  })
+  const phonePage = await phone.newPage()
+  await phonePage.goto(videoRoute)
+  if (!process.env.REQUIRE_PDF_OFFLINE_TEST) {
+    await phonePage.evaluate(async () => { await navigator.serviceWorker.register('/sw.js') })
+  }
+  await phonePage.waitForFunction(() => Boolean(navigator.serviceWorker.controller))
+  await phonePage.getByRole('button', { name: 'Autorizar vídeo', exact: true }).tap()
+  const player = phonePage.locator('video')
+  await phonePage.waitForFunction(() => document.querySelector('video')?.videoHeight === 160, null, { timeout: 10000 }).catch(async (cause) => {
+    await phonePage.screenshot({ path: `${out}/falha-video-nativo.png` }).catch(() => {})
+    throw new Error(`O MP4 não carregou após a autorização. Requisições de vídeo: ${mediaRequests.length}.`, { cause })
+  })
+  assert.equal(await player.evaluate((el) => getComputedStyle(el).objectFit), 'contain')
+  assert.ok(await player.evaluate((el) => el.controls && el.playsInline))
+  assert.ok(mediaRequests.some(({ authorization, range }) => authorization === 'Bearer token-simulado' && range))
+  assert.equal(await phonePage.locator('iframe').count(), 0)
+  await videoInViewport(phonePage)
+  await phonePage.setViewportSize({ width: 780, height: 355 })
+  await videoInViewport(phonePage)
+  await phone.close()
+  console.log('OK | vídeo autorizado carrega por faixas no player nativo e cabe inteiro após girar o celular')
 } catch (e) {
   await page.screenshot({ path: `${out}/falha.png`, fullPage: true }).catch(() => {})
   throw e

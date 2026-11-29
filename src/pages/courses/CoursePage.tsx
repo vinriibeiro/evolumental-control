@@ -194,7 +194,7 @@ export default function CoursePage() {
     if (next) open(next.primary)
   }
 
-  // Atalhos de teclado (fora de campos de texto; com o foco dentro do player do Google, as teclas vão para ele).
+  // Atalhos da aula, fora dos campos de texto e dos controles de reprodução.
   const handlers = useRef({ next: () => {}, previous: () => {}, toggle: () => {}, focus: () => {}, full: () => {}, outline: () => {} })
   handlers.current = {
     next: () => open(next?.primary),
@@ -208,7 +208,7 @@ export default function CoursePage() {
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return
       const t = e.target instanceof HTMLElement ? e.target : null
-      if (t && (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName) || t.closest('[role="dialog"]'))) return
+      if (t && (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT', 'VIDEO'].includes(t.tagName) || t.closest('[role="dialog"]'))) return
       const h = handlers.current
       const map: Record<string, () => void> = { n: h.next, p: h.previous, c: h.toggle, m: h.focus, f: h.full, s: h.outline }
       const fn = map[e.key.toLowerCase()]
@@ -431,7 +431,7 @@ export default function CoursePage() {
                 <details className="rounded-xl border border-line bg-surface p-4 text-sm">
                   <summary className="cursor-pointer font-medium text-ink">O material não abriu?</summary>
                   <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">{DRIVE_VIEWER_HELP.map((h) => <li key={h}>{h}</li>)}</ul>
-                  <p className="mt-2 text-xs text-muted">O player do Google não informa ao app quando o vídeo termina: a conclusão é sua (Concluir) e a retomada é pela última aula aberta, não pelo minuto exato. Velocidade e tela cheia do vídeo ficam nos controles do próprio player.</p>
+                  <p className="mt-2 text-xs text-muted">Use Concluir para registrar a aula assistida. Ao voltar, o app retoma a última aula aberta. Os controles de reprodução dependem do player em uso.</p>
                 </details>
               </>
             )}
@@ -460,7 +460,7 @@ export default function CoursePage() {
             </div>
           ))}
         </dl>
-        <p className="mt-3 flex items-center gap-1 text-xs text-muted"><ExternalLink className="size-3" aria-hidden /> Velocidade, legenda e tela cheia do vídeo: nos controles do player do Google.</p>
+        <p className="mt-3 flex items-center gap-1 text-xs text-muted"><ExternalLink className="size-3" aria-hidden /> Use os controles do player para ajustar a reprodução.</p>
       </Modal>
       <EditNodeModal node={editing} onClose={() => setEditing(null)} />
       <AddCourseToCycleModal course={cycleOpen ? view : null} onClose={() => setCycleOpen(false)} />

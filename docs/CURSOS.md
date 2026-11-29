@@ -90,10 +90,13 @@ O visualizador é escolhido pelo **MIME real** informado pelo Drive (ou pelo MIM
 
 | Tipo | Visualização |
 |---|---|
-| PDF, vídeo, áudio, imagem, Word, PowerPoint, Excel, texto, CSV | `drive.google.com/file/d/<id>/preview` |
+| Vídeo do Drive | Player do navegador no celular com autorização de leitura. Visualizador do Drive no computador e como alternativa no celular. |
+| PDF, áudio, imagem, Word, PowerPoint, Excel, texto, CSV | `drive.google.com/file/d/<id>/preview` |
 | Documentos, Planilhas e Apresentações Google | `docs.google.com/.../<id>/preview` |
 | HTML e XHTML | Leitor na aula com autorização de leitura do Drive |
 | Outros (ZIP, JSON, Markdown, formulários…) | **Abrir no Drive** |
+
+No celular, **Autorizar vídeo** concede a leitura para o player do navegador. O vídeo é transmitido por partes e o player ajusta a imagem inteira ao quadro. A autorização de leitura fica na aba e também é usada pelos leitores de PDF e HTML. [API do Google Drive](https://developers.google.com/workspace/drive/api/guides/manage-downloads?hl=pt-br)
 
 Ao selecionar um HTML, o leitor abre o material da aula atual e usa a autorização de conteúdo já concedida na aba. **Autorizar leitura** volta ao arquivo selecionado depois de passar pelo Google. O documento é exibido em um iframe isolado, com estilos e imagens incorporadas, até 24 MiB. Scripts, formulários e recursos externos ficam bloqueados. [API do Google Drive](https://developers.google.com/workspace/drive/api/reference/rest/v3/files/get)
 
@@ -111,7 +114,7 @@ A sala reaproveita o temporizador de foco (sessão ativa única e confirmação 
 - **Conteúdo do curso:** módulos com progresso e duração (dos vídeos, informada pelo Drive), check clicável em cada aula, busca, "Só pendentes", rolagem até a aula atual e Organizar (renomear, ocultar, reordenar, vincular).
 - **Modo foco** (esconde o menu do app) e **tela cheia** (a sala inteira, com o player ocupando a altura), com cronômetro opcional (pode ser ocultado).
 - **Atalhos:** N próxima, P anterior, C concluir, M modo foco, F tela cheia, S conteúdo, Esc sai do modo foco — com o foco na página (se o player do Google estiver selecionado, as teclas vão para ele).
-- O player do Google não informa ao app quando o vídeo termina, então não há avanço automático no fim do vídeo nem retomada no minuto exato; velocidade, legenda e tela cheia do vídeo ficam nos controles do próprio player.
+- O avanço e a conclusão são manuais. Os controles de reprodução dependem do player em uso.
 
 ## Testes
 

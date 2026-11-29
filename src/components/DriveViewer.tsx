@@ -3,6 +3,7 @@ import { cn } from '@/lib/cn'
 import { driveEmbedUrl, driveOpenUrl, isHtmlMime, isTrustedDriveUrl, isYoutubeMime, materialType } from '@/lib/drive'
 import type { CourseNode } from '@/types/db'
 import { DriveHtmlReader } from './DriveHtmlReader'
+import { DriveVideoPlayer } from './DriveVideoPlayer'
 
 export function DriveOpenLink({ node, className }: { node: Pick<CourseNode, 'drive_id' | 'mime_type' | 'resource_key'>; className?: string }) {
   const href = driveOpenUrl(node.drive_id, node.mime_type, node.resource_key)
@@ -53,6 +54,17 @@ export function DriveViewer({ node, title, className, frameClassName, returnTo }
     )
   }
 
+  const preview = (
+    <iframe
+      src={src}
+      title={`${type.label}: ${title}`}
+      className={cn('block w-full border-0', tall ? 'bg-white' : 'bg-black', frameSize)}
+      allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+      allowFullScreen
+      referrerPolicy="strict-origin-when-cross-origin"
+      sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation allow-forms"
+    />
+  )
   return (
     <div className={cn('flex flex-col bg-black', className)}>
       {node.status === 'missing' && (
@@ -61,15 +73,9 @@ export function DriveViewer({ node, title, className, frameClassName, returnTo }
           Não foi encontrado no Drive na última atualização (removido ou sem acesso). O visualizador pode não abrir.
         </p>
       )}
-      <iframe
-        src={src}
-        title={`${type.label}: ${title}`}
-        className={cn('block w-full border-0', tall ? 'bg-white' : 'bg-black', frameSize)}
-        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-        allowFullScreen
-        referrerPolicy="strict-origin-when-cross-origin"
-        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation allow-forms"
-      />
+      {type.kind === 'video' && !isYoutubeMime(node.mime_type)
+        ? <DriveVideoPlayer key={node.drive_id} node={node} title={title} returnTo={returnTo} frameClassName={frameClassName} preview={preview} driveLink={<DriveOpenLink node={node} className="px-2 text-sm" />} />
+        : preview}
     </div>
   )
 }
