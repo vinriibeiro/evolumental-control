@@ -150,7 +150,7 @@ export function AppShell() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <div ref={topRef} className="app-top sticky top-0 z-30">
-          <header className="flex h-14 items-center gap-2 border-b border-line bg-bg/95 px-4 backdrop-blur sm:gap-3 sm:px-6">
+          <header className="flex h-14 items-center gap-2 border-b border-line bg-bg/95 px-4 backdrop-blur max-[375px]:gap-1 max-[375px]:px-2 sm:gap-3 sm:px-6">
             <IconButton label="Abrir menu" size="sm" className="lg:hidden" onClick={() => setMobileOpen(true)}>
               <Menu className="size-5" />
             </IconButton>
@@ -312,7 +312,7 @@ function LiveTimerChip() {
           {paused ? <Play className="size-3.5" /> : <Pause className="size-3.5" />}
         </button>
       )}
-      <Link to={ROOM_PATH} className="flex h-full min-w-0 items-center gap-2 px-3 hover:bg-surface-2" aria-label={`Sessão em andamento: ${what}, ${clock}. Abrir a Sala de Estudos`}>
+      <Link to={ROOM_PATH} className="flex h-full min-w-0 items-center gap-2 px-3 hover:bg-surface-2 max-[375px]:gap-1 max-[375px]:px-1.5" aria-label={`Sessão em andamento: ${what}, ${clock}. Abrir a Sala de Estudos`}>
         <span className={cn('size-1.5 shrink-0 rounded-full', paused || pending ? 'bg-muted' : 'bg-accent')} aria-hidden />
         <span className="tabular font-semibold text-ink">{clock}</span>
         <span className="hidden max-w-40 truncate text-xs text-muted md:inline">{what}</span>

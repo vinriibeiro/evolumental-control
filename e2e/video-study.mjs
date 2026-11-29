@@ -11,11 +11,20 @@ const executablePath = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedg
 const browser = await chromium.launch({ executablePath, headless: true })
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' })
 const page = await context.newPage()
+await context.route('https://www.youtube-nocookie.com/embed/**', (route) => route.fulfill({ contentType: 'text/html', body: '<title>Player simulado</title>' }))
 const errors = []
 page.on('pageerror', (e) => errors.push(e.message))
 
 async function noOverflow() {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'A página tem rolagem horizontal')
+}
+
+async function videoFits() {
+  await noOverflow()
+  const { x, width, height } = await page.locator('.video-study-frame iframe').boundingBox()
+  const viewport = page.viewportSize()
+  assert.ok(x >= 0 && x + width <= viewport.width + 1 && height <= viewport.height, 'O player ultrapassa a tela')
+  assert.ok(Math.abs(height - width * 9 / 16) <= 1, `O player perdeu a proporção 16:9 (${width} × ${height})`)
 }
 
 try {
@@ -97,17 +106,21 @@ try {
   await page.getByRole('heading', { name: 'Introdução ao Python · Sua primeira aula' }).waitFor()
   console.log('OK | conclusão e navegação entre aulas')
 
-  for (const width of [390, 768]) {
-    await page.setViewportSize({ width, height: 844 })
-    await noOverflow()
+  for (const { width, height } of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 844, height: 390 }, { width: 768, height: 844 }]) {
+    await page.setViewportSize({ width, height })
+    await videoFits()
     const caption = await page.locator('.video-timer-caption').boundingBox()
     assert.ok(caption.width >= 200, 'A descrição do timer ficou espremida')
     await page.screenshot({ path: `${out}/largura-${width}.png`, fullPage: true })
     await page.getByRole('button', { name: 'Modo cinema', exact: true }).click()
-    await noOverflow()
+    await videoFits()
     await page.getByRole('button', { name: 'Sair do cinema', exact: true }).click()
+    await page.getByRole('button', { name: 'Tela cheia', exact: true }).click()
+    await page.getByRole('button', { name: 'Sair da tela cheia', exact: true }).waitFor()
+    await videoFits()
+    await page.getByRole('button', { name: 'Sair da tela cheia', exact: true }).click()
   }
-  console.log('OK | celular e tablet sem rolagem horizontal')
+  console.log('OK | player proporcional no celular e tablet em todos os modos')
 
   await page.getByRole('button', { name: 'Finalizar foco', exact: true }).click()
   await page.getByRole('link', { name: 'Revisar e salvar sessão' }).click()

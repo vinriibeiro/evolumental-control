@@ -152,9 +152,26 @@ button:not(:disabled), a, summary { cursor: pointer; }
   font-variant-numeric: tabular-nums;
 }
 
-/* A mesma árvore do player permanece montada nos três modos de aula. */
+/* Limita a largura pela altura disponível para manter a proporção do vídeo. */
+@layer components {
+  .video-frame {
+    margin-inline: auto;
+    max-width: calc(min(var(--video-max-height, 75dvh), var(--video-available-height, 100dvh)) * 16 / 9);
+  }
+}
+
 .video-study-frame {
-  max-height: 65dvh;
+  --video-max-height: 65dvh;
+}
+
+@media (width < 64rem) {
+  .video-classroom {
+    --video-available-height: calc(100dvh - var(--app-top, 3.5rem) - 3.5rem - env(safe-area-inset-bottom));
+  }
+
+  .video-classroom:is(:fullscreen, [data-theater='true']) {
+    --video-available-height: calc(100dvh - 3.5rem - env(safe-area-inset-bottom));
+  }
 }
 
 /* O aviso integrado permanece acessível em tela cheia, sem duplicar o global. */
@@ -194,9 +211,10 @@ body:has(.video-classroom[data-theater='true']) #conteudo {
   max-height: calc(100dvh - 2rem);
 }
 
-.video-classroom:fullscreen .video-study-frame {
-  max-height: calc(100dvh - 19rem);
-  min-height: 180px;
+@media (width >= 64rem) {
+  .video-classroom:fullscreen .video-study-frame {
+    --video-max-height: max(180px, 100dvh - 19rem);
+  }
 }
 
 /* Barra de rolagem discreta */

@@ -34,6 +34,9 @@ export function DriveViewer({ node, title, className, frameClassName, returnTo }
   const type = materialType(node.mime_type)
   const src = driveEmbedUrl(node.drive_id, node.mime_type, node.resource_key)
   const tall = type.kind !== 'video' && type.kind !== 'audio'
+  const frameSize = type.kind === 'video'
+    ? cn('video-frame aspect-video', frameClassName)
+    : frameClassName ?? (tall ? 'h-[78dvh] min-h-[420px]' : 'aspect-video max-h-[75dvh]')
 
   if (!src || !isTrustedDriveUrl(src)) {
     return (
@@ -61,7 +64,7 @@ export function DriveViewer({ node, title, className, frameClassName, returnTo }
       <iframe
         src={src}
         title={`${type.label}: ${title}`}
-        className={cn('block w-full border-0', tall ? 'bg-white' : 'bg-black', frameClassName ?? (tall ? 'h-[78dvh] min-h-[420px]' : 'aspect-video max-h-[75dvh]'))}
+        className={cn('block w-full border-0', tall ? 'bg-white' : 'bg-black', frameSize)}
         allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
         allowFullScreen
         referrerPolicy="strict-origin-when-cross-origin"

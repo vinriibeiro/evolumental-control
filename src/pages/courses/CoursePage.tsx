@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import {
   ArrowLeft, ArrowRight, BookOpen, BookText, CalendarPlus, CheckCircle2, ChevronLeft, Columns2, ExternalLink, Focus, Keyboard, ListVideo, Maximize, Minimize, Paperclip, Pencil, RefreshCcw, RotateCw, Timer, Trophy, Undo2, X,
@@ -228,6 +228,7 @@ export default function CoursePage() {
   const type = active ? materialType(active.mime_type) : null
   const crumbs = lesson ? modulePath(view.outline, lesson.id).map((m) => m.title) : []
   const frame = immersive ? 'h-[calc(100dvh-10.5rem)] min-h-[300px]' : undefined
+  const videoFrame = immersive ? 'lg:h-[calc(100dvh-10.5rem)] lg:min-h-[300px] lg:max-w-none' : undefined
   const outline = (
     <CourseOutline
       view={view}
@@ -326,14 +327,14 @@ export default function CoursePage() {
                     </div>
                   )}
                   <div
-                    className={cn('grid', (sideNode || prefs.notes) && 'lg:grid-cols-2')}
+                    className={cn('grid grid-cols-1', sideNode ? 'lg:grid-cols-2' : prefs.notes && 'lg:grid-cols-[var(--notes-columns)]')}
                     style={
                       prefs.notes && !sideNode
-                        ? { gridTemplateColumns: `minmax(0, ${100 - prefs.notesWidth}fr) minmax(0, ${prefs.notesWidth}fr)` }
+                        ? { '--notes-columns': `minmax(0, ${100 - prefs.notesWidth}fr) minmax(0, ${prefs.notesWidth}fr)` } as CSSProperties
                         : undefined
                     }
                   >
-                    <DriveViewer key={`${active.id}-${reloadKey}`} node={active} title={displayTitle(active)} frameClassName={frame} returnTo={courseHref(view, active.id)} />
+                    <DriveViewer key={`${active.id}-${reloadKey}`} node={active} title={displayTitle(active)} frameClassName={type.kind === 'video' ? videoFrame : frame} returnTo={courseHref(view, active.id)} />
                     {sideNode && (
                       <div className="relative border-t border-line lg:border-t-0 lg:border-l">
                         <IconButton size="sm" label="Fechar material ao lado" className="absolute top-2 right-2 z-10 bg-bg/90" onClick={() => setSide(null)}><X className="size-4" /></IconButton>

@@ -179,6 +179,30 @@ try {
 
   await lessonArea.getByRole('heading', { name: 'Módulo 10' }).waitFor()
   await page.keyboard.press('p')
+  const mobileVideo = lessonArea.locator('iframe')
+  await mobileVideo.waitFor()
+  await page.getByRole('button', { name: 'Caderno', exact: true }).click()
+  const notes = lessonArea.getByText('Anotações da aula', { exact: true })
+  await notes.waitFor()
+  const videoWithNotes = await mobileVideo.boundingBox()
+  assert.ok((await notes.boundingBox()).y >= videoWithNotes.y + videoWithNotes.height, 'As anotações devem ficar abaixo do vídeo no celular')
+  assert.ok(videoWithNotes.width > 350, 'O vídeo deve usar a largura disponível no celular')
+  await page.getByRole('button', { name: 'Fechar caderno', exact: true }).click()
+
+  for (const { width, height } of [{ width: 390, height: 844 }, { width: 844, height: 390 }]) {
+    await page.setViewportSize({ width, height })
+    for (const [enter, exit] of [['Modo foco', 'Sair do modo foco'], ['Tela cheia', 'Sair da tela cheia']]) {
+      await page.getByRole('button', { name: enter, exact: true }).click()
+      await page.getByRole('button', { name: exit, exact: true }).waitFor()
+      await noOverflow()
+      const frame = await mobileVideo.boundingBox()
+      assert.ok(frame.x >= 0 && frame.x + frame.width <= width + 1 && frame.height <= height, 'O player do curso ultrapassa a tela')
+      assert.ok(Math.abs(frame.height - frame.width * 9 / 16) <= 1, `O player do curso perdeu a proporção 16:9 (${frame.width} × ${frame.height})`)
+      await page.getByRole('button', { name: exit, exact: true }).click()
+    }
+  }
+  console.log('OK | player proporcional no celular com foco e tela cheia, e caderno abaixo do vídeo')
+  await page.setViewportSize({ width: 390, height: 844 })
   await page.getByRole('tab', { name: 'Apostila.pdf' }).click()
   await page.getByRole('link', { name: 'Modo leitura: Apostila.pdf' }).first().click()
   await page.getByRole('button', { name: 'Autorizar em janela separada' }).click()

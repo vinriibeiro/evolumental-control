@@ -6,12 +6,12 @@ import { parseYoutube, youtubeEmbedUrl, type YoutubeRef } from '@/lib/video'
 /** Só o quadro do vídeo (player oficial do YouTube), na proporção 16:9. Quem usa decide a moldura em volta. */
 export function VideoFrame({ video, url, title, autoPlay = false, className }: { video: YoutubeRef; url: string; title: string; autoPlay?: boolean; className?: string }) {
   return (
-    <div className={cn('aspect-video w-full bg-black', className)}>
+    <div className={cn('video-frame relative aspect-video w-full bg-black', className)}>
       <iframe
         key={url}
         src={youtubeEmbedUrl(video, { autoplay: autoPlay })}
         title={`Vídeo: ${title}`}
-        className="size-full border-0"
+        className="absolute inset-0 size-full border-0"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
         allowFullScreen
         referrerPolicy="strict-origin-when-cross-origin"
