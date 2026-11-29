@@ -25,6 +25,13 @@ async function videoFits() {
   const viewport = page.viewportSize()
   assert.ok(x >= 0 && x + width <= viewport.width + 1 && height <= viewport.height, 'O player ultrapassa a tela')
   assert.ok(Math.abs(height - width * 9 / 16) <= 1, `O player perdeu a proporção 16:9 (${width} × ${height})`)
+  await page.waitForFunction(() => {
+    const frame = document.querySelector('.video-study-frame iframe')?.getBoundingClientRect()
+    const fullscreen = document.fullscreenElement
+    const header = fullscreen ? 0 : document.querySelector('.app-top').offsetHeight
+    const footer = fullscreen ? 0 : document.querySelector('.evl-mobile-nav').offsetHeight
+    return frame && frame.top >= header - 1 && frame.bottom <= innerHeight - footer + 1
+  }, null, { timeout: 5000 })
 }
 
 try {
@@ -106,9 +113,17 @@ try {
   await page.getByRole('heading', { name: 'Introdução ao Python · Sua primeira aula' }).waitFor()
   console.log('OK | conclusão e navegação entre aulas')
 
-  for (const { width, height } of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 844, height: 390 }, { width: 768, height: 844 }]) {
+  for (const { width, height } of [{ width: 320, height: 568 }, { width: 390, height: 664 }, { width: 780, height: 355 }, { width: 768, height: 844 }]) {
     await page.setViewportSize({ width, height })
+    await page.reload()
+    await page.locator('.video-study-frame iframe').waitFor()
     await videoFits()
+    if (width === 390) {
+      await page.setViewportSize({ width: 780, height: 355 })
+      await videoFits()
+      await page.setViewportSize({ width, height })
+      await videoFits()
+    }
     const caption = await page.locator('.video-timer-caption').boundingBox()
     assert.ok(caption.width >= 200, 'A descrição do timer ficou espremida')
     await page.screenshot({ path: `${out}/largura-${width}.png`, fullPage: true })
@@ -118,6 +133,10 @@ try {
     await page.getByRole('button', { name: 'Tela cheia', exact: true }).click()
     await page.getByRole('button', { name: 'Sair da tela cheia', exact: true }).waitFor()
     await videoFits()
+    if (width === 390) {
+      await page.setViewportSize({ width: 780, height: 355 })
+      await videoFits()
+    }
     await page.getByRole('button', { name: 'Sair da tela cheia', exact: true }).click()
   }
   console.log('OK | player proporcional no celular e tablet em todos os modos')

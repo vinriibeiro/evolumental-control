@@ -181,6 +181,15 @@ try {
   await page.keyboard.press('p')
   const mobileVideo = lessonArea.locator('iframe')
   await mobileVideo.waitFor()
+  const videoInViewport = () => page.waitForFunction(() => {
+    const frame = document.querySelector('iframe.video-frame')?.getBoundingClientRect()
+    const fullscreen = document.fullscreenElement
+    const header = fullscreen ? 0 : document.querySelector('.app-top').offsetHeight
+    const mainNav = fullscreen ? 0 : document.querySelector('.evl-mobile-nav').offsetHeight
+    const courseNav = document.querySelector('.course-mobile-bar').offsetHeight
+    return frame && frame.top >= header - 1 && frame.bottom <= innerHeight - Math.max(mainNav, courseNav) + 1
+  }, null, { timeout: 5000 })
+  await videoInViewport()
   await page.getByRole('button', { name: 'Caderno', exact: true }).click()
   const notes = lessonArea.getByText('Anotações da aula', { exact: true })
   await notes.waitFor()
@@ -189,12 +198,13 @@ try {
   assert.ok(videoWithNotes.width > 350, 'O vídeo deve usar a largura disponível no celular')
   await page.getByRole('button', { name: 'Fechar caderno', exact: true }).click()
 
-  for (const { width, height } of [{ width: 390, height: 844 }, { width: 844, height: 390 }]) {
+  for (const { width, height } of [{ width: 390, height: 664 }, { width: 780, height: 355 }]) {
     await page.setViewportSize({ width, height })
     for (const [enter, exit] of [['Modo foco', 'Sair do modo foco'], ['Tela cheia', 'Sair da tela cheia']]) {
       await page.getByRole('button', { name: enter, exact: true }).click()
       await page.getByRole('button', { name: exit, exact: true }).waitFor()
       await noOverflow()
+      await videoInViewport()
       const frame = await mobileVideo.boundingBox()
       assert.ok(frame.x >= 0 && frame.x + frame.width <= width + 1 && frame.height <= height, 'O player do curso ultrapassa a tela')
       assert.ok(Math.abs(frame.height - frame.width * 9 / 16) <= 1, `O player do curso perdeu a proporção 16:9 (${frame.width} × ${frame.height})`)

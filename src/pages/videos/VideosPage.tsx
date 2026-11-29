@@ -52,7 +52,6 @@ export default function VideosPage() {
   const [panelOpen, setPanelOpen] = useState(loadPanelOpen)
   const [query, setQuery] = useState('')
   const [expanded, setExpanded] = useState<Record<string, boolean>>({})
-  const { classroom, theater, setTheater, fullscreen, toggleFullscreen } = useClassroomView()
 
   // Lições com vídeo, na ordem das matérias e dos tópicos; a fila segue essa ordem.
   const lessons = useMemo<Lesson[]>(() => {
@@ -85,6 +84,7 @@ export default function VideosPage() {
   const previous = current ? queue[queue.findIndex((v) => v.id === current.id) - 1] : null
   const nextLesson = next ? lessons.find((l) => l.id === next.topicId) : null
   const position = current && lesson ? lesson.videos.findIndex((v) => v.id === current.id) + 1 : 0
+  const { classroom, theater, setTheater, fullscreen, toggleFullscreen, revealMobileVideo } = useClassroomView(current?.id)
 
   useEffect(() => {
     if (!current) return
@@ -98,7 +98,7 @@ export default function VideosPage() {
   const go = (videoId: string, play: boolean) => {
     setAutoPlay(play)
     setParams({ video: videoId }, { replace: true })
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    if (!revealMobileVideo()) window.scrollTo({ top: 0, behavior: 'smooth' })
   }
   const toggleWatched = (id: string) =>
     setWatched((prev) => {

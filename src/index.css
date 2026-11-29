@@ -166,11 +166,17 @@ button:not(:disabled), a, summary { cursor: pointer; }
 
 @media (width < 64rem) {
   .video-classroom {
-    --video-available-height: calc(100dvh - var(--app-top, 3.5rem) - 3.5rem - env(safe-area-inset-bottom));
+    --video-top-inset: var(--app-top, 3.5rem);
+    --video-bottom-inset: calc(3.75rem + env(safe-area-inset-bottom));
+    --video-available-height: calc(100dvh - var(--video-top-inset) - var(--video-bottom-inset));
   }
 
   .video-classroom:is(:fullscreen, [data-theater='true']) {
-    --video-available-height: calc(100dvh - 3.5rem - env(safe-area-inset-bottom));
+    --video-top-inset: 0px;
+  }
+
+  .video-classroom .video-frame {
+    scroll-margin-block: var(--video-top-inset) var(--video-bottom-inset);
   }
 }
 

@@ -113,7 +113,6 @@ export default function CoursePage() {
   const data = useCourses({ includeHidden: organize })
   const actions = useCourseActions()
   const toast = useToast()
-  const { classroom, theater, setTheater, fullscreen, toggleFullscreen } = useClassroomView()
   const [prefs, setPrefs] = useState(loadPrefs)
   const [side, setSide] = useState<string | null>(null)
   const [reloadKey, setReloadKey] = useState(0)
@@ -138,6 +137,8 @@ export default function CoursePage() {
   const sideNode = lesson && side ? (lesson.attachments.find((a) => a.id === side) ?? null) : null
   const { previous, next, index } = neighbors(view?.lessons ?? [], lesson?.id)
   const done = lesson ? isLessonDone(lesson, data.index) : false
+  const type = active ? materialType(active.mime_type) : null
+  const { classroom, theater, setTheater, fullscreen, toggleFullscreen, revealMobileVideo } = useClassroomView(type?.kind === 'video' ? active?.id : null)
   const immersive = theater || fullscreen
 
   // Vínculo com matéria/tópico: o do próprio item ou o da pasta/módulo/curso mais próximo.
@@ -167,8 +168,9 @@ export default function CoursePage() {
   const open = useCallback((node: CourseNode | null | undefined) => {
     if (!node) return
     setParams({ item: node.id }, { replace: true })
+    if (materialType(node.mime_type).kind === 'video' && revealMobileVideo()) return
     if (!document.fullscreenElement) classroom.current?.scrollIntoView?.({ block: 'start', behavior: 'smooth' })
-  }, [setParams, classroom])
+  }, [setParams, classroom, revealMobileVideo])
 
   const setDone = useCallback(async (l: Lesson, value: boolean) => {
     if (!view) return
@@ -225,7 +227,6 @@ export default function CoursePage() {
 
   const pct = view.total ? Math.round((view.done / view.total) * 100) : 0
   const left = formatDuration(remainingMs(view, data.index))
-  const type = active ? materialType(active.mime_type) : null
   const crumbs = lesson ? modulePath(view.outline, lesson.id).map((m) => m.title) : []
   const frame = immersive ? 'h-[calc(100dvh-10.5rem)] min-h-[300px]' : undefined
   const videoFrame = immersive ? 'lg:h-[calc(100dvh-10.5rem)] lg:min-h-[300px] lg:max-w-none' : undefined
