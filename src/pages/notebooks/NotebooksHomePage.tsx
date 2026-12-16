@@ -558,8 +558,8 @@ export default function NotebooksHomePage() {
               const cardsCount = cardCountByNotebook.get(nb.id) ?? 0
               const subjectName = nb.subject_id ? lookups.subjectName(nb.subject_id) : null
               return (
-                <Card key={nb.id} className="group flex flex-col overflow-hidden transition-colors hover:border-ink/40">
-                  <Link to={`/cadernos/${nb.id}`} className="block h-14 w-full border-b border-line" style={coverStyle(nb.cover, nb.color)} aria-label={`Abrir ${nb.title}`} />
+                <Card key={nb.id} className="group flex flex-col transition-colors hover:border-ink/40">
+                  <Link to={`/cadernos/${nb.id}`} className="block h-14 w-full rounded-t-xl border-b border-line" style={coverStyle(nb.cover, nb.color)} aria-label={`Abrir ${nb.title}`} />
                   <div className="flex flex-1 flex-col p-4">
                     <div className="flex items-start justify-between gap-2">
                       <Link to={`/cadernos/${nb.id}`} className="flex min-w-0 flex-1 items-center gap-3">
@@ -661,13 +661,13 @@ export default function NotebooksHomePage() {
             })}
           </div>
         ) : (
-          <Card className="divide-y divide-line overflow-hidden">
+          <Card className="divide-y divide-line">
             {visibleNotebooks.map((nb) => {
               const pagesCount = pageCountByNotebook.get(nb.id) ?? 0
               const cardsCount = cardCountByNotebook.get(nb.id) ?? 0
               const subjectName = nb.subject_id ? lookups.subjectName(nb.subject_id) : null
               return (
-                <div key={nb.id} className="flex flex-wrap items-center gap-3 px-4 py-3.5 transition-colors hover:bg-surface-2/60">
+                <div key={nb.id} className="flex flex-wrap items-center gap-3 px-4 py-3.5 transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-surface-2/60">
                   <Link to={`/cadernos/${nb.id}`} className="flex min-w-0 flex-1 items-center gap-3">
                     <span className="flex size-9 shrink-0 items-center justify-center rounded-lg text-white" style={{ background: nb.color }}>
                       <NotebookIcon name={nb.icon} className="size-4" />
