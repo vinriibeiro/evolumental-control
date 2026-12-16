@@ -1,11 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { parseCardsCsv, cardsToCsv } from '@/services/flashcards'
 import { parseOutline } from '@/pages/subjects/topicOps'
-import { goalValue, history, progress, type GoalData } from '@/lib/goals'
 import { buildTree, flattenTree, weightedProgress } from '@/lib/tree'
 import { chunkText, pickVoice } from '@/hooks/useSpeech'
-import type { StudyGoal, Topic } from '@/types/db'
-import type { SessionWithPauses } from '@/lib/data/types'
+import type { Topic } from '@/types/db'
 
 describe('importação CSV de flashcards', () => {
   it('lê cabeçalho, ponto e vírgula, BOM e tags', () => {
@@ -60,46 +58,6 @@ describe('árvore e progresso ponderado', () => {
     const tree = buildTree([t('b', null, 'not_started', 1, 1), t('a', null, 'not_started', 1, 0), t('a1', 'a', 'not_started')])
     expect(flattenTree(tree).map((n) => `${n.depth}:${n.id}`)).toEqual(['0:a', '1:a1', '0:b'])
     expect(flattenTree(tree, new Set(['a'])).map((n) => n.id)).toEqual(['a', 'b'])
-  })
-})
-
-describe('metas', () => {
-  const session = (start: string, end: string, subject: string | null = 's1'): SessionWithPauses =>
-    ({ id: start, started_at: start, ended_at: end, adjustment_seconds: 0, status: 'completed', subject_id: subject, pauses: [] }) as unknown as SessionWithPauses
-  const data: GoalData = {
-    timezone: 'America/Sao_Paulo',
-    sessions: [session('2026-10-19T12:00:00Z', '2026-10-19T14:00:00Z'), session('2026-10-20T12:00:00Z', '2026-10-20T13:00:00Z', 's2')],
-    questions: [
-      { date: '2026-10-19', total: 20, correct: 15, subject_id: 's1' },
-      { date: '2026-10-20', total: 10, correct: 5, subject_id: 's2' },
-    ],
-    topics: [{ subject_id: 's1', completed_at: '2026-10-20T15:00:00Z' }],
-    reviews: [{ reviewed_at: '2026-10-20T15:00:00Z' }, { reviewed_at: '2026-10-01T15:00:00Z' }],
-  }
-  const week = { from: '2026-10-19', to: '2026-10-25' }
-  const g = (metric: StudyGoal['metric'], subject: string | null = null) => ({ metric, subject_id: subject })
-
-  it('calcula cada indicador a partir dos registros', () => {
-    expect(goalValue(g('study_hours'), week, data)).toBe(3)
-    expect(goalValue(g('study_hours', 's1'), week, data)).toBe(2)
-    expect(goalValue(g('study_days'), week, data)).toBe(2)
-    expect(goalValue(g('sessions'), week, data)).toBe(2)
-    expect(goalValue(g('questions'), week, data)).toBe(30)
-    expect(Math.round(goalValue(g('accuracy'), week, data))).toBe(67)
-    expect(goalValue(g('topics_completed'), week, data)).toBe(1)
-    expect(goalValue(g('flashcards_reviewed'), week, data)).toBe(1)
-  })
-
-  it('progresso informa percentual, restante e cumprimento', () => {
-    const p = progress({ metric: 'study_hours', subject_id: null, target: 4 }, week, data)
-    expect(p).toMatchObject({ value: 3, percent: 75, remaining: 1, met: false })
-  })
-
-  it('histórico respeita o início da meta (não inventa períodos)', () => {
-    const goal = { id: 'g', metric: 'questions', period: 'weekly', target: 10, subject_id: null, start_date: '2026-10-12', end_date: null } as StudyGoal
-    const h = history(goal, '2026-10-26', data)
-    expect(h.map((x) => x.range.from)).toEqual(['2026-10-19', '2026-10-12'])
-    expect(h[0].met).toBe(true)
   })
 })
 

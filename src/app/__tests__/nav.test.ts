@@ -8,7 +8,6 @@ describe('navegação do VLM', () => {
       ['Planejamento', '/cronograma'],
       ['Revisões', '/revisoes'],
       ['Caderno de erros', '/bacen/erros'],
-      ['Meus Cadernos', '/cadernos'],
       ['Sala de Estudos', '/sala'],
       ['Configurações', '/configuracoes'],
     ])
@@ -20,7 +19,7 @@ describe('navegação do VLM', () => {
     for (const group of MENU) expect(group.tabs.some((tab) => tab.to === group.to)).toBe(true)
     const searchPaths = NAV.map((item) => item.to)
     expect(new Set(searchPaths).size).toBe(searchPaths.length)
-    for (const path of ['/', '/materias', '/ciclos', '/revisoes', '/cronograma', '/bacen/acervo', '/bacen/erros', '/cadernos', '/sala', '/metas', '/flashcards']) {
+    for (const path of ['/', '/materias', '/ciclos', '/revisoes', '/cronograma', '/bacen/acervo', '/bacen/erros', '/sala', '/sala/historico', '/flashcards']) {
       expect(searchPaths).toContain(path)
     }
   })
@@ -31,10 +30,7 @@ describe('navegação do VLM', () => {
       '/flashcards/revisar': 'Revisões',
       '/bacen/erros': 'Caderno de erros',
       '/bacen/acervo': 'Plano BACEN',
-      '/cadernos/123/pagina/456': 'Meus Cadernos',
       '/cronometro': 'Sala de Estudos',
-      '/evolucao': 'Sala de Estudos',
-      '/relatorio-semanal': 'Sala de Estudos',
     }
     for (const [path, title] of Object.entries(expected)) {
       expect(groupFor(path)?.label, path).toBe(title)
@@ -43,8 +39,8 @@ describe('navegação do VLM', () => {
     expect(titleFor('/nao-existe')).toBe('VLM Control')
   })
 
-  it('remove as áreas de trilhas, rotinas prontas e questões da navegação e da busca', () => {
-    for (const path of ['/cursos','/biblioteca','/videos','/audios','/trilhas', '/rotinas', '/projetos', '/diagnostico/sql', '/questoes', '/banco-de-questoes', '/cgu', '/laboratorio']) {
+  it('remove da navegação e da busca as áreas que não são do BACEN', () => {
+    for (const path of ['/cursos', '/biblioteca', '/videos', '/audios', '/cadernos', '/metas', '/evolucao', '/relatorio-semanal', '/trilhas', '/rotinas', '/projetos', '/diagnostico/sql', '/questoes', '/banco-de-questoes', '/cgu', '/laboratorio']) {
       expect(groupFor(path), path).toBeUndefined()
       expect(NAV.some((item) => item.to === path)).toBe(false)
     }
@@ -53,9 +49,8 @@ describe('navegação do VLM', () => {
   it('mostra abas nas páginas principais de cada área', () => {
     expect(tabsFor('/').map((tab) => tab.label)).toEqual(['Hoje', 'Tópicos'])
     expect(tabsFor('/cronograma').map((tab) => tab.label)).toEqual(['Cronograma', 'Ciclo de estudos', 'Matérias'])
-    expect(tabsFor('/cadernos').map((tab) => tab.label)).toEqual(['Cadernos', 'Favoritos', 'Recentes', 'Conexões', 'Lixeira'])
-    expect(tabsFor('/sala/historico').map((tab) => tab.label)).toEqual(['Sessão', 'Histórico', 'Metas', 'Evolução', 'Relatório semanal'])
-    for (const path of ['/cadernos/123', '/cursos/pastas/formacao-dsa', '/livros/123', '/materias/123', '/configuracoes']) {
+    expect(tabsFor('/sala/historico').map((tab) => tab.label)).toEqual(['Sessão', 'Histórico'])
+    for (const path of ['/materias/123', '/flashcards/123', '/configuracoes']) {
       expect(tabsFor(path), path).toEqual([])
     }
   })

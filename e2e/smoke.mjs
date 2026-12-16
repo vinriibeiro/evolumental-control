@@ -179,7 +179,7 @@ await step('endereços das áreas removidas retornam ao planejamento', async () 
   }
 })
 
-const pages = ['/', '/bacen/acervo', '/bacen/erros', '/cronograma', '/revisoes', '/ciclos', '/materias', '/flashcards', '/biblioteca', '/cursos', '/cadernos', '/sala', '/sala/historico', '/metas', '/evolucao', '/relatorio-semanal', '/configuracoes']
+const pages = ['/', '/bacen/acervo', '/bacen/erros', '/cronograma', '/revisoes', '/ciclos', '/materias', '/flashcards', '/sala', '/sala/historico', '/configuracoes']
 for (const [label, vp] of [
   ['desktop', { width: 1366, height: 860 }],
   ['celular', { width: 390, height: 844 }],

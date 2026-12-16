@@ -29,12 +29,12 @@ const renderMaterials = () =>
   )
 
 describe('materiais com vídeo do YouTube', () => {
-  it('o título do vídeo leva para a tela de Vídeos, sem player dentro do tópico', () => {
+  it('o título do vídeo abre o YouTube em outra aba, sem player dentro do tópico', () => {
     renderMaterials()
     expect(document.querySelector('iframe')).toBeNull()
-    const link = screen.getByRole('link', { name: 'Assistir Git e GitHub — aula 1' })
-    expect(link.getAttribute('href')).toBe('/videos?video=m1')
-    expect(screen.getByRole('link', { name: /Abrir .* no YouTube/ }).getAttribute('href')).toBe('https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=30')
+    const link = screen.getByRole('link', { name: /Git e GitHub — aula 1/ })
+    expect(link.getAttribute('href')).toBe('https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=30')
+    expect(link.getAttribute('target')).toBe('_blank')
   })
 
   it('links que não são do YouTube continuam abrindo em outra aba', () => {

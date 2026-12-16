@@ -1,4 +1,4 @@
-import { BookMarked, Brain, BookText, CalendarCheck, Landmark, Settings, Timer, type LucideIcon } from 'lucide-react'
+import { BookMarked, Brain, CalendarCheck, Landmark, Settings, Timer, type LucideIcon } from 'lucide-react'
 
 export interface MenuTab {
   to: string
@@ -59,19 +59,6 @@ export const MENU: MenuGroup[] = [
     tabs: [{ to: '/bacen/erros', label: 'Caderno de erros' }],
   },
   {
-    label: 'Meus Cadernos',
-    short: 'Cadernos',
-    icon: BookText,
-    to: '/cadernos',
-    tabs: [
-      { to: '/cadernos', label: 'Cadernos' },
-      { to: '/cadernos/favoritos', label: 'Favoritos' },
-      { to: '/cadernos/recentes', label: 'Recentes' },
-      { to: '/cadernos/conexoes', label: 'Conexões' },
-      { to: '/cadernos/lixeira', label: 'Lixeira' },
-    ],
-  },
-  {
     label: 'Sala de Estudos',
     short: 'Estudar',
     icon: Timer,
@@ -79,11 +66,8 @@ export const MENU: MenuGroup[] = [
     tabs: [
       { to: '/sala', label: 'Sessão' },
       { to: '/sala/historico', label: 'Histórico' },
-      { to: '/metas', label: 'Metas' },
-      { to: '/evolucao', label: 'Evolução' },
-      { to: '/relatorio-semanal', label: 'Relatório semanal' },
     ],
-    also: ['/cronometro', '/relatorios'],
+    also: ['/cronometro'],
   },
   {
     label: 'Configurações',

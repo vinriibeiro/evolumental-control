@@ -1,7 +1,7 @@
 // Painéis laterais do Meu Planejamento: caixa de entrada rápida, resumo da semana e "continuar de onde parei".
 import { useMemo, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowRight, BookOpen, CalendarPlus, Inbox, Play, RefreshCcw, Trash2 } from 'lucide-react'
+import { BookOpen, CalendarPlus, Inbox, Play, RefreshCcw, Trash2 } from 'lucide-react'
 import { Button, IconButton } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Field'
 import { Card, ColorDot, Progress } from '@/components/ui/layout'
@@ -204,9 +204,6 @@ export function WeekSummary({
           </ul>
         </div>
       )}
-      <Link to="/relatorio-semanal" className="mt-4 flex items-center gap-1 text-xs font-medium text-ink hover:underline">
-        Ver relatório semanal <ArrowRight className="size-3.5" aria-hidden />
-      </Link>
     </Panel>
   )
 }

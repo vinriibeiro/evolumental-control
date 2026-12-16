@@ -6,7 +6,6 @@ import { createPortal } from 'react-dom'
 import { useBackend } from './data'
 import { NAV } from './nav'
 import { useDebounced } from '@/hooks/useDebounced'
-import { inList, isNull } from '@/lib/data/types'
 
 interface Hit {
   id: string
@@ -44,51 +43,14 @@ export function GlobalSearch({ open, onClose }: { open: boolean; onClose: () => 
     enabled: open && debounced.length >= 2,
     queryFn: async (): Promise<Hit[]> => {
       const q = (columns: string[]) => ({ search: { columns, term: debounced }, limit: 8 })
-      const [notebooks, kbNodes, kbContents, kbTags, subjects, topics, decks, cards] = await Promise.all([
-        backend.list('notebooks', { ...q(['title', 'description']), filters: [isNull('deleted_at')] }).catch(() => ({ rows: [], count: 0 })),
-        backend.list('notebook_nodes', { ...q(['title']), filters: [isNull('deleted_at')] }).catch(() => ({ rows: [], count: 0 })),
-        backend.list('notebook_page_contents', q(['content_text'])).catch(() => ({ rows: [], count: 0 })),
-        backend.list('notebook_tags', q(['name'])).catch(() => ({ rows: [], count: 0 })),
+      const [subjects, topics, decks, cards] = await Promise.all([
         backend.list('subjects', q(['name', 'description', 'exam'])),
         backend.list('topics', q(['name', 'description', 'notes'])),
         backend.list('flashcard_decks', q(['name', 'description'])),
         backend.list('flashcards', q(['front', 'back'])),
       ])
 
-      // Resolve metadados leves apenas das páginas encontradas por busca de conteúdo/código
-      const seenNodeIds = new Set(kbNodes.rows.map((n) => n.id))
-      const extraNodeIds = kbContents.rows.map((c) => c.node_id).filter((id) => !seenNodeIds.has(id))
-      const extraNodes =
-        extraNodeIds.length > 0
-          ? (await backend.list('notebook_nodes', { filters: [inList('id', extraNodeIds), isNull('deleted_at')] }).catch(() => ({ rows: [] }))).rows
-          : []
-      const nodeById = new Map([...kbNodes.rows, ...extraNodes].map((n) => [n.id, n]))
-      const contentHits: Hit[] = []
-      const emittedNodes = new Set<string>()
-      for (const c of kbContents.rows) {
-        const node = nodeById.get(c.node_id)
-        if (!node || emittedNodes.has(node.id)) continue
-        emittedNodes.add(node.id)
-        const idx = c.content_text.toLowerCase().indexOf(debounced.toLowerCase())
-        const start = Math.max(0, idx - 30)
-        const snippet = idx >= 0 ? `${start > 0 ? '…' : ''}${c.content_text.slice(start, start + 110).trim()}` : c.content_text.slice(0, 100)
-        contentHits.push({ id: node.id, kind: 'Anotação', label: node.title, sub: snippet, to: `/cadernos/${node.notebook_id}/pagina/${node.id}` })
-      }
-      const titleHits: Hit[] = kbNodes.rows
-        .filter((n) => !emittedNodes.has(n.id))
-        .map((n) => ({
-          id: n.id,
-          kind: 'Anotação',
-          label: n.title,
-          sub: n.node_type === 'section' ? 'Seção' : 'Página',
-          to: `/cadernos/${n.notebook_id}/pagina/${n.id}`,
-        }))
-
       return [
-        ...notebooks.rows.map((nb): Hit => ({ id: nb.id, kind: 'Caderno', label: nb.title, sub: nb.description ?? 'Meus Cadernos', to: `/cadernos/${nb.id}` })),
-        ...titleHits,
-        ...contentHits,
-        ...kbTags.rows.map((tg): Hit => ({ id: tg.id, kind: 'Tag', label: `#${tg.name}`, sub: 'Filtrar cadernos e páginas por tag', to: `/cadernos?tag=${tg.id}` })),
         ...subjects.rows.map((s): Hit => ({ id: s.id, kind: 'Matéria', label: s.name, sub: s.exam ?? undefined, to: `/materias/${s.id}` })),
         ...topics.rows.map((t): Hit => ({ id: t.id, kind: 'Tópico', label: t.name, to: t.trail_key?.startsWith('bacen.') ? `/bacen/acervo?ler=${t.trail_key}` : `/materias/${t.subject_id}?topico=${t.id}` })),
         ...decks.rows.map((d): Hit => ({ id: d.id, kind: 'Baralho', label: d.name, to: `/flashcards/${d.id}` })),

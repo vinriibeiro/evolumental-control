@@ -5,8 +5,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { DrivePdfStore, readOfflineCoursePdf, resetDrivePdfReadingProgress } from '../drivePdf'
 import { PDF_MAX_FILE_BYTES, type PdfAnnotation } from '../pdfLibrary'
 import type { CourseNode } from '@/types/db'
-import { PDFDocument, PDFDict, PDFHexString, PDFName } from 'pdf-lib'
-import { exportAnnotatedPdf } from '@/lib/pdfExport'
 
 const node = { kind: 'item', drive_id: 'drive_pdf_material_123', mime_type: 'application/pdf', resource_key: 'key123', title: 'Apostila.pdf', custom_title: null } as CourseNode
 const stores: DrivePdfStore[] = []
@@ -147,22 +145,6 @@ describe('PDF do Drive em memória', () => {
       : Response.json(metadata()))
     await expect(store(fetcher).file(node.drive_id)).rejects.toThrow(/100 MiB/)
     expect(cancel).toHaveBeenCalledOnce()
-  })
-
-  it('exporta cópia marcada dos bytes em memória sem alterar o original do Drive', async () => {
-    const document = await PDFDocument.create()
-    document.addPage()
-    const original = await document.save()
-    const fetcher = client(new Uint8Array(original))
-    const value = store(fetcher)
-    const data = await value.file(node.drive_id)
-    const note = { ...mark, page: 1 }
-    await value.update(node.drive_id, { annotations: [note] })
-    const exported = await PDFDocument.load(await exportAnnotatedPdf(data!, [note]))
-    const notes = exported.getPages()[0].node.Annots()!
-    expect(exported.context.lookup(notes.get(0), PDFDict).lookup(PDFName.of('Contents'), PDFHexString).decodeText()).toBe(mark.text)
-    expect(Array.from(new Uint8Array((await value.file(node.drive_id))!))).toEqual(Array.from(original))
-    expect(fetcher).toHaveBeenCalledTimes(2)
   })
 
   it('valida atualizações sem perder os dados anteriores', async () => {

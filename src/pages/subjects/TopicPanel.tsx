@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { Brain, ExternalLink, Layers, Link2, Pencil, Play, PlayCircle, Plus, Search, Trash2 } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { Brain, ExternalLink, Layers, Link2, Pencil, Play, Plus, Search, Trash2 } from 'lucide-react'
 import { searchLinks } from '@/lib/search'
 import { Button, IconButton } from '@/components/ui/Button'
 import { Field, Input } from '@/components/ui/Field'
@@ -14,12 +14,10 @@ import { MASTERY_TOPIC_LABELS, PRIORITY_LABELS, REVIEW_STATUS_LABELS, TOPIC_STAT
 import { addDays, formatDateTime, formatDayKey, formatDuration, todayKey, minuteIso } from '@/lib/time'
 import { topicPath } from '@/lib/tree'
 import { urlSchema } from '@/lib/validation'
-import { parseYoutube } from '@/lib/video'
 import { StudiedButton } from '@/components/StudiedButton'
 import { TopicScheduling } from './TopicScheduling'
 import type { Subject, Topic } from '@/types/db'
 import { CardForm } from '@/pages/flashcards/CardForm'
-import { RelatedNotebooksSection } from '@/pages/notebooks/RelatedNotebooksSection'
 import { TopicForm } from './TopicForm'
 import { TopicAudios } from './TopicAudios'
 
@@ -170,8 +168,6 @@ export function TopicPanel({ topic, subject, allTopics, stats, nextReview, onClo
 
             <TopicAudios topicId={topic.id} />
 
-            <RelatedNotebooksSection subjectId={subject.id} topicId={topic.id} compact />
-
             <Materials subjectId={subject.id} topicId={topic.id} />
           </section>
         </div>
@@ -223,22 +219,7 @@ export function Materials({ subjectId, topicId }: { subjectId: string; topicId: 
         {(materials.data ?? []).map((m) => (
           <li key={m.id} className="text-sm">
             <div className="flex items-center gap-2">
-              {m.url && parseYoutube(m.url) ? (
-                <>
-                  <Link
-                    to={`/videos?video=${m.id}`}
-                    aria-label={`Assistir ${m.title}`}
-                    title="Abrir na tela de Vídeos"
-                    className="flex min-w-0 flex-1 items-center gap-1.5 text-left text-ink hover:underline"
-                  >
-                    <PlayCircle className="size-4 shrink-0 text-accent-strong" aria-hidden />
-                    <span className="truncate">{m.title}</span>
-                  </Link>
-                  <a href={m.url} target="_blank" rel="noopener noreferrer" aria-label={`Abrir ${m.title} no YouTube`} title="Abrir no YouTube" className="shrink-0 text-muted hover:text-ink">
-                    <ExternalLink className="size-3.5" />
-                  </a>
-                </>
-              ) : m.url ? (
+              {m.url ? (
                 <a href={m.url} target="_blank" rel="noopener noreferrer" className="flex min-w-0 flex-1 items-center gap-1 text-ink hover:underline">
                   <span className="truncate">{m.title}</span>
                   <ExternalLink className="size-3 shrink-0" />

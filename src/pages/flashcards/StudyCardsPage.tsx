@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { ArrowLeft, BookOpen, CheckCircle2, Eye, Headphones, Pause, Play, Square, Volume2, VolumeX } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, Eye, Headphones, Pause, Play, Square, Volume2, VolumeX } from 'lucide-react'
 import { useBackend } from '@/app/data'
 import { Button } from '@/components/ui/Button'
 import { Checkbox, Field, Select } from '@/components/ui/Field'
@@ -26,7 +26,7 @@ import { listLinkedFlashcardIds } from '@/services/notebookStudies'
 import { addManualSession } from '@/services/sessions'
 import { useQueryClient } from '@tanstack/react-query'
 import { cn } from '@/lib/cn'
-import type { Flashcard, NotebookFlashcardLink } from '@/types/db'
+import type { Flashcard } from '@/types/db'
 import { QuestionTranslation } from './QuestionTranslation'
 
 type Mode = 'vencidos' | 'todos' | 'aleatorio' | 'selecionados' | 'continuo'
@@ -143,19 +143,6 @@ function StudySession({ initial, mode, quick }: { initial: Flashcard[]; mode: Mo
   const qc = useQueryClient()
   const [queue, setQueue] = useState<Flashcard[]>(initial)
 
-  // Carrega vínculos com anotações de cadernos para disponibilizar "Ver anotação de origem"
-  const originLinks = useQuery({
-    queryKey: ['data', ['notebook_flashcard_links'], 'review-origins', backend.kind, initial.map((c) => c.id).join(',')],
-    enabled: initial.length > 0,
-    queryFn: async (): Promise<Map<string, NotebookFlashcardLink>> => {
-      try {
-        const { rows } = await backend.list('notebook_flashcard_links', { filters: [inList('flashcard_id', initial.map((c) => c.id))] })
-        return new Map(rows.map((r) => [r.flashcard_id, r]))
-      } catch {
-        return new Map()
-      }
-    },
-  })
   const [idx, setIdx] = useState(0)
   const [revealed, setRevealed] = useState(false)
   const [record, setRecord] = useState(mode !== 'continuo')
@@ -349,21 +336,6 @@ function StudySession({ initial, mode, quick }: { initial: Flashcard[]; mode: Mo
                 <Badge key={t}>#{t}</Badge>
               ))}
             </div>
-            {(() => {
-              const origin = originLinks.data?.get(card.id)
-              if (!origin?.notebook_id || !origin?.node_id) return null
-              const href = `/cadernos/${origin.notebook_id}/pagina/${origin.node_id}${origin.block_id ? `?bloco=${encodeURIComponent(origin.block_id)}` : ''}`
-              return (
-                <Link
-                  to={href}
-                  onClick={() => speech.stop()}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-2 px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:border-ink/40 hover:text-accent"
-                >
-                  <BookOpen className="size-3.5" aria-hidden />
-                  Ver anotação de origem
-                </Link>
-              )
-            })()}
           </div>
           <p className="text-xs font-medium tracking-wide text-muted uppercase">
             {hasClozeSyntax(card.front) ? 'Preencha a lacuna (Cloze)' : occlusionPayload ? 'Oclusão de imagem' : 'Pergunta'}

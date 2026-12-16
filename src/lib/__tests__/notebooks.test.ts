@@ -21,9 +21,6 @@ import {
   shouldCreateAutoSnapshot,
 } from '@/lib/notebookDrafts'
 import { extractHeadings, markdownToDoc, sanitizeSafeImageSrc, sanitizeSafeUrl } from '@/lib/notebookMarkdown'
-import { BUILTIN_TEMPLATES } from '@/lib/notebookTemplates'
-import { CODE_LANGUAGES, getNotebookLowlight } from '@/pages/notebooks/editor/languages'
-import { filterSlashItems } from '@/pages/notebooks/editor/SlashCommandMenu'
 import type { NotebookNode } from '@/types/db'
 
 function mkNode(partial: Partial<NotebookNode> & { id: string; title: string }): NotebookNode {
@@ -135,22 +132,7 @@ describe('notebooks domain (árvore, ciclos, serialização e validação)', () 
     expect(validate(notebookTagSchema, { name: 'PostgreSQL', color: '#171717' }).errors).toBeNull()
   })
 
-  it('gera todos os 8 templates nativos com blockId estável e extrai sumário + texto de blocos especiais', () => {
-    expect(BUILTIN_TEMPLATES).toHaveLength(8)
-    for (const tpl of BUILTIN_TEMPLATES) {
-      const doc = tpl.build()
-      expect(doc.type).toBe('doc')
-      expect(doc.content.length).toBeGreaterThan(0)
-      for (const block of doc.content) {
-        expect(typeof block.attrs?.blockId).toBe('string')
-      }
-    }
-
-    const techDoc = BUILTIN_TEMPLATES.find((t) => t.id === 'tech_doc')!.build()
-    const headings = extractHeadings(techDoc)
-    expect(headings.map((h) => h.text)).toContain('Sintaxe')
-    expect(headings.map((h) => h.text)).toContain('Boas práticas')
-
+  it('extrai texto de blocos especiais', () => {
     const customText = docToPlainText({
       type: 'doc',
       content: [
@@ -207,16 +189,7 @@ describe('notebooks domain (árvore, ciclos, serialização e validação)', () 
     expect(sanitizeSafeImageSrc('data:image/png;base64,AAAA')).toBe('data:image/png;base64,AAAA')
   })
 
-  it('registra as 16 linguagens técnicas no lowlight, filtra slash menu e gerencia rascunhos locais', () => {
-    expect(CODE_LANGUAGES).toHaveLength(16)
-    const lowlight = getNotebookLowlight()
-    for (const lang of CODE_LANGUAGES) {
-      expect(lowlight.registered(lang.id), lang.id).toBe(true)
-    }
-
-    expect(filterSlashItems('def').some((i) => i.id === 'callout-definition')).toBe(true)
-    expect(filterSlashItems('tabela').some((i) => i.id === 'table')).toBe(true)
-
+  it('gerencia rascunhos locais', () => {
     saveLocalDraft({
       nodeId: 'page-1',
       title: 'Rascunho',
