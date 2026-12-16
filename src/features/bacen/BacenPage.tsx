@@ -65,7 +65,6 @@ export default function BacenPage() {
   const installed = units.every((u) => topic(u))
   const records = attempts.data ?? []
   const stats = accuracy(records.filter((r) => r.board?.trim().toUpperCase() === 'FGV'))
-  const score = (u: Unit) => accuracy(records.filter((r) => r.topic_id === topic(u)?.id))
   const fromTopic = (id: string | null) => byKey.get(lookup.topicById.get(id ?? '')?.trail_key ?? '')
   const pending = (reviews.data ?? []).filter((r) => fromTopic(r.topic_id) && ['planned', 'postponed'].includes(r.status))
   const due = pending
@@ -81,12 +80,6 @@ export default function BacenPage() {
   const unread = currentUnits.find((u) => !isDone(u))
   const groupFor = (id?: string) => pending.find((r) => groupOf(r) && fromTopic(r.topic_id)?.book.subject === id)
   const activeGroup = groupFor(current)
-  const next =
-    fromTopic(activeGroup?.topic_id ?? null) ??
-    fromTopic(cycle?.current?.topic_id ?? null) ??
-    unread ??
-    currentUnits.find((u) => !score(u).total) ??
-    [...currentUnits].sort((a, b) => (score(a).percent ?? 0) - (score(b).percent ?? 0))[0]
   const windows = (tasks.data ?? []).filter((t) => t.origin_key?.startsWith('bacen:'))
   const requestedWindow = windows.find((t) => t.id === params.get('janela'))
   const reviewSlot = windows.find((t) => t.date === today && t.origin_key?.endsWith(':0'))
@@ -115,8 +108,6 @@ export default function BacenPage() {
     for (const k of ['ler', 'revisao', 'janela']) p.delete(k)
     setParams(p, { replace: true, preventScrollReset: true })
   }
-  const after =
-    selected && units.slice(units.indexOf(selected) + 1).find((u) => u.book.subject === selected.book.subject && !isDone(u))
   const matched = units.filter(
     (u) =>
       (!subject || subject === u.book.subject) &&
@@ -135,13 +126,16 @@ export default function BacenPage() {
   if (params.has('janela') && !params.has('ler')) {
     if (tasks.isPending) return <Spinner />
     if (requestedWindow?.origin_key?.endsWith(':0') && hasGroups) return <Navigate replace to="/revisoes" />
-    if (current && requestedWindow)
+    if (current && requestedWindow) {
+      // O tópico da janela é escolhido por você. Sem grupo pendente, a janela abre o acervo.
+      if (!activeGroup) return <Navigate replace to="/bacen/acervo" />
       return (
         <Navigate
           replace
-          to={'/?janela=' + requestedWindow.id + '&ler=' + next.key + (activeGroup ? '&revisao=' + activeGroup.id : '')}
+          to={'/?janela=' + requestedWindow.id + '&ler=' + fromTopic(activeGroup.topic_id)!.key + '&revisao=' + activeGroup.id}
         />
       )
+    }
   }
   if (selected && selectedGroup && !params.has('revisao') && !isDone(selected)) {
     return <Navigate replace to={'/bacen/acervo?ler=' + fromTopic(selectedGroup.topic_id)!.key + '&revisao=' + selectedGroup.id} />
@@ -350,9 +344,7 @@ export default function BacenPage() {
                     ? current
                       ? activeGroup
                         ? 'Antes da próxima leitura'
-                        : unread
-                          ? 'Próxima leitura'
-                          : 'Revisão por questões'
+                        : 'Tópicos de estudo'
                       : 'Plano preparado'
                     : 'Plano de estudos por ciclo'}
                 </p>
@@ -362,13 +354,7 @@ export default function BacenPage() {
                 <p className="mt-2 text-sm leading-relaxed text-cyan-50/85">
                   {installed
                     ? current
-                      ? (activeGroup?.title ??
-                        next.book.title +
-                          ' · ' +
-                          pageLabel(next) +
-                          ' · ' +
-                          Math.max(1, Math.ceil((cycle!.current!.duration_minutes * 60 - active!.current_progress_seconds) / 60)) +
-                          ' min restantes')
+                      ? (activeGroup?.title ?? 'Você escolhe o tópico no acervo. O app cuida das revisões e das questões.')
                       : 'Escolha o BACEN em Ciclo de estudos para retomar o rodízio.'
                     : '18 blocos intercalados de teoria, prática e discursiva. O ciclo continua de onde você parou.'}
                 </p>
@@ -379,9 +365,15 @@ export default function BacenPage() {
                     Preparar meu plano <ArrowRight size={16} />
                   </Button>
                 ) : current ? (
-                  <Button variant="primary" onClick={() => open(next, activeGroup?.id, slot?.id)}>
-                    {activeGroup ? 'Resolver grupo ' + groupOf(activeGroup) : 'Abrir trecho'} <ArrowRight size={16} />
-                  </Button>
+                  activeGroup ? (
+                    <Button variant="primary" onClick={() => open(fromTopic(activeGroup.topic_id)!, activeGroup.id, slot?.id)}>
+                      {'Resolver grupo ' + groupOf(activeGroup)} <ArrowRight size={16} />
+                    </Button>
+                  ) : (
+                    <Link className="rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium" to="/bacen/acervo">
+                      Escolher tópico
+                    </Link>
+                  )
                 ) : (
                   <Link className="rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium" to="/ciclos">
                     Meus ciclos
@@ -531,7 +523,6 @@ export default function BacenPage() {
           taskMinutes={studySlot?.duration_minutes ?? undefined}
           onClose={close}
           nextGroup={selectedGroup ? () => open(fromTopic(selectedGroup.topic_id)!, selectedGroup.id, requestedWindow?.id) : undefined}
-          next={after ? () => open(after) : undefined}
         />
       )}
     </div>

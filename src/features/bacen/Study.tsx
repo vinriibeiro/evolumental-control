@@ -26,7 +26,6 @@ export function Study({
   reviews,
   records,
   onClose,
-  next,
   nextGroup,
   taskId,
   taskMinutes,
@@ -38,7 +37,6 @@ export function Study({
   reviews: Review[]
   records: QuestionRecord[]
   onClose: () => void
-  next?: () => void
   nextGroup?: () => void
   taskId?: string
   taskMinutes?: number
@@ -203,10 +201,6 @@ export function Study({
             ) : nextGroup ? (
               <Button variant="primary" onClick={nextGroup}>
                 Resolver próximo grupo
-              </Button>
-            ) : next ? (
-              <Button variant="primary" onClick={next}>
-                Próximo trecho
               </Button>
             ) : (
               <Button onClick={onClose}>Fechar</Button>

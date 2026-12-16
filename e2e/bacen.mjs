@@ -20,7 +20,7 @@ try {
   await button('Preparar meu plano').click()
   await button('Dom').click()
   await button('Criar plano BACEN').click()
-  await button('Abrir trecho').waitFor()
+  await page.getByRole('link', { name: 'Escolher tópico', exact: true }).waitFor()
   await page.getByText('0 / 101', { exact: true }).waitFor()
   await page.getByText('0 / 509', { exact: true }).waitFor()
   await page.getByText('Conclua uma aula com questões para liberar o grupo A.').waitFor()
@@ -39,13 +39,9 @@ try {
     await button('Iniciar estudo: BACEN · Leitura ou revisão').click()
   }
   await openFlexibleSlot()
-  await page
-    .getByRole('dialog')
-    .getByText(/p. 6–14/)
-    .first()
-    .waitFor()
-  await page.keyboard.press('Escape')
-  await button('Abrir trecho').click()
+  await page.waitForURL(/\/bacen\/acervo/)
+  await page.getByText('Tópicos de estudo', { exact: true }).first().waitFor()
+  await page.goto(base + '/bacen/acervo?ler=bacen.07-T1-01.6')
   const qc = new URL(await page.getByRole('link', { name: 'Questões FGV' }).getAttribute('href'))
   assert.equal(qc.searchParams.get('examining_board_ids[]'), '63')
   assert(qc.pathname.endsWith('/java/questoes'))
@@ -57,7 +53,6 @@ try {
   await button('Registrar tempo').click()
   await page.getByText('Tempo salvo. O ciclo avançou.').waitFor()
   await button('OK, li o trecho').click()
-  await button('Próximo trecho').waitFor()
   await shot('ok')
   await page.getByLabel('Resolvidas').fill('10')
   await page.getByLabel('Acertos', { exact: true }).fill('7')
@@ -68,7 +63,7 @@ try {
     .first()
     .waitFor()
   await page.keyboard.press('Escape')
-  await page.reload()
+  await page.goto(base + '/')
   await page.getByText('1 / 509', { exact: true }).waitFor()
   await page.getByText('0 / 101', { exact: true }).waitFor()
   await page.getByText(/Volta 1 · Bloco 2 de 18/i).waitFor()
@@ -166,7 +161,7 @@ try {
     .waitFor()
   await page.setViewportSize({ width: 390, height: 844 })
   for (const [path, title] of [
-    ['/', 'Abrir trecho'],
+    ['/', 'Escolher tópico'],
     ['/bacen/acervo', 'Tópicos de estudo'],
   ]) {
     await page.goto(base + path)
