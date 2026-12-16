@@ -3,7 +3,7 @@ import 'fake-indexeddb/auto'
 import { describe, it, expect } from 'vitest'
 import { LocalBackend } from '@/lib/data/local'
 import { approve, groupOf, finishGroup, exerciseSet, sequence, letters, reconcile } from './groups'
-import { stableId, install, rotation, books, units, windows, reserve } from './plan'
+import { stableId, install, defaultOrder, books, units, windows, reserve } from './plan'
 import { qcFilters, qcUrl, validQc } from './qconcursos'
 
 describe('BACEN', () => {
@@ -30,9 +30,9 @@ describe('BACEN', () => {
     const [saved] = await db.insert('study_cycles', [{ name: 'Antigo', status: 'active' }])
     await install(db, 50)
     await install(db, 60)
+    expect(await db.count('study_cycle_items', [])).toBe(defaultOrder.length)
     expect(await db.count('subjects', [])).toBe(11)
     expect(await db.count('topics', [])).toBe(units.length)
-    expect(await db.count('study_cycle_items', [])).toBe(rotation.length)
     expect((await db.get('study_cycles', saved.id))?.status).toBe('active')
     const plan = { first: '2026-12-16', days: [1, 3, 5], minutes: 50, blocks: 2, weeks: 1 }
     expect(windows(plan)).toHaveLength(9)

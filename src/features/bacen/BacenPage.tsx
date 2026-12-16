@@ -356,7 +356,7 @@ export default function BacenPage() {
                     ? current
                       ? (activeGroup?.title ?? 'Você escolhe o tópico no acervo. O app cuida das revisões e das questões.')
                       : 'Escolha o BACEN em Ciclo de estudos para retomar o rodízio.'
-                    : '18 blocos intercalados de teoria, prática e discursiva. O ciclo continua de onde você parou.'}
+                    : 'Escolha as matérias e a ordem do ciclo. Ele continua de onde você parou.'}
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-4">

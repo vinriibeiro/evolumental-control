@@ -18,6 +18,8 @@ export type Unit = (typeof units)[number]
 export const byKey = new Map(units.map((u) => [u.key, u]))
 export const cycleName = 'BACEN · Auditor TI'
 export const rotation = ['07', '01', '09', '02', '05', '03', '08', '04', '06', '11', '07', '02', '09', '10', '05', '01', '08', '06']
+// Ordem inicial das matérias do ciclo: a primeira aparição de cada uma na rotação.
+export const defaultOrder = [...new Set(rotation)]
 export const colors = [
   '#3977a4',
   '#0369a1',
@@ -71,7 +73,7 @@ export async function reserve(db: DataBackend, plan: Schedule) {
   return rows.length
 }
 
-export async function install(db: DataBackend, minutes: number) {
+export async function install(db: DataBackend, minutes: number, order: string[] = defaultOrder) {
   const existing = await fetchAll(db, 'subjects')
   const missing = Object.entries(subjects).filter(([id]) => !existing.some((s) => s.trail_key === 'bacen.' + id))
   const created = missing.length
@@ -108,7 +110,7 @@ export async function install(db: DataBackend, minutes: number) {
   if (!(await db.count('study_cycle_items', [eq('cycle_id', id)]))) {
     await db.insert(
       'study_cycle_items',
-      rotation.map((subject, sort_order) => ({
+      order.map((subject, sort_order) => ({
         cycle_id: id,
         subject_id: ids.get('bacen.' + subject),
         sort_order,
