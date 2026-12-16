@@ -9,14 +9,20 @@ import { useAuth } from '@/app/auth'
 
 function AuthLayout({ title, subtitle, children, footer }: { title: string; subtitle?: string; children: ReactNode; footer?: ReactNode }) {
   return (
-    <div className="flex min-h-full flex-col items-center justify-center bg-surface px-4 py-10">
-      <div className="w-full max-w-sm">
+    <div className="grid min-h-full bg-bg lg:grid-cols-[1.05fr_1fr]">
+      <div className="bacen-cycle relative hidden flex-col justify-center overflow-hidden px-[12%] text-white lg:flex">
+        <p className="text-xs font-medium tracking-[.24em] text-teal-200 uppercase">Banco Central do Brasil</p>
+        <p className="mt-5 text-5xl leading-tight font-semibold tracking-tight">Seu ciclo<br/>de estudos.</p>
+        <p className="mt-5 max-w-sm text-lg text-cyan-50/80">Retome a próxima disciplina, revise o que estudou e refaça as questões que errou.</p>
+        <svg className="absolute inset-x-0 bottom-0 w-full" viewBox="0 0 600 200" aria-hidden="true">{Array.from({length:24},(_,i)=><path key={i} d={`M -5 ${100+i*6} C 160 ${35+i*9}, 300 ${320-i*6}, 620 ${i*5}`} fill="none" stroke="#96eee6" strokeOpacity=".27"/>)}</svg>
+      </div>
+      <div className="mx-auto w-full max-w-md self-center px-5 py-10">
         <div className="mb-8 flex flex-col items-center text-center">
           <LogoMark className="size-16" />
           <p className="mt-4 text-xl font-bold tracking-tight text-ink">VLM Control</p>
-          <p className="mt-1 text-xs tracking-[0.2em] text-muted uppercase">Evolução · Disciplina · Tempo</p>
+          <p className="mt-1 text-xs tracking-[0.2em] text-muted uppercase">Concursos · Banco Central</p>
         </div>
-        <div className="rounded-2xl border border-line bg-bg p-6 shadow-sm">
+        <div className="rounded-2xl border border-line bg-surface p-7 shadow-sm">
           <h1 className="text-lg font-semibold text-ink">{title}</h1>
           {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
           <div className="mt-5">{children}</div>
@@ -69,7 +75,7 @@ export function LoginPage() {
   return (
     <AuthLayout
       title="Entrar"
-      subtitle="Acesse seu controle de estudos."
+      subtitle="Acesse seu ciclo de estudos e suas revisões."
       footer={
         <>
           Não tem conta?{' '}

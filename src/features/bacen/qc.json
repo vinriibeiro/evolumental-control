@@ -1,0 +1,612 @@
+{
+  "01-T1-01": {
+    "path": "letras-portugues/interpretacao-de-textos",
+    "label": "Interpretação de textos",
+    "wide": false
+  },
+  "01-T1-02": {
+    "path": "letras-portugues/tipologia-textual",
+    "label": "Tipologia textual",
+    "wide": false
+  },
+  "01-T1-03": {
+    "path": "letras-portugues/coesao-e-coerencia",
+    "label": "Coesão e coerência",
+    "wide": false
+  },
+  "01-T2-01": {
+    "path": "letras-portugues/ortografia",
+    "label": "Ortografia",
+    "wide": false
+  },
+  "01-T2-02": {
+    "path": "letras-portugues/formacao-das-palavras-composicao-derivacao-hibridismo-onomatopeia-e-abreviacao",
+    "label": "Formação de palavras",
+    "wide": false
+  },
+  "01-T2-03": {
+    "path": "letras-portugues/morfologia",
+    "label": "Morfologia",
+    "wide": false
+  },
+  "01-T2-04": {
+    "path": "letras-portugues/morfologia",
+    "label": "Morfologia",
+    "wide": false
+  },
+  "01-T2-05": {
+    "path": "letras-portugues/sintaxe",
+    "label": "Sintaxe",
+    "wide": false
+  },
+  "01-T2-06": {
+    "path": "letras-portugues/sintaxe",
+    "label": "Sintaxe",
+    "wide": false
+  },
+  "01-T2-07": {
+    "path": "letras-portugues/sintaxe",
+    "label": "Sintaxe",
+    "wide": false
+  },
+  "01-T2-08": {
+    "path": "letras-portugues/sintaxe",
+    "label": "Sintaxe",
+    "wide": false
+  },
+  "02-01": {
+    "path": "matematica-raciocinio-logico/proposicoes-simples-e-compostas-e-operadores-logicos",
+    "label": "Proposições e operadores",
+    "wide": false
+  },
+  "02-02": {
+    "path": "matematica-raciocinio-logico/proposicoes-simples-e-compostas-e-operadores-logicos",
+    "label": "Proposições e operadores",
+    "wide": false
+  },
+  "02-03": {
+    "path": "matematica-raciocinio-logico/logica-de-argumentacao-diagramas-e-operadores-logicos",
+    "label": "Lógica de argumentação",
+    "wide": false
+  },
+  "02-04": {
+    "path": "estatistica-estatistica/medidas-de-posicao-tendencia-central-media-mediana-e-moda",
+    "label": "Medidas de posição",
+    "wide": false
+  },
+  "02-05": {
+    "path": "estatistica-estatistica/tipos-de-variaveis",
+    "label": "Tipos de variáveis",
+    "wide": false
+  },
+  "02-06": {
+    "path": "estatistica-estatistica/medidas-de-dispersao-amplitude-desvio-medio-variancia-desvio-padrao-e-coeficiente-de-variacao",
+    "label": "Medidas de dispersão",
+    "wide": false
+  },
+  "02-07": {
+    "path": "estatistica-estatistica/calculo-de-probabilidades",
+    "label": "Probabilidades",
+    "wide": false
+  },
+  "02-08": {
+    "path": "estatistica-estatistica/principais-distribuicoes-de-probabilidade",
+    "label": "Distribuições de probabilidade",
+    "wide": false
+  },
+  "02-09": {
+    "path": "estatistica-estatistica/principais-distribuicoes-de-probabilidade",
+    "label": "Distribuições de probabilidade",
+    "wide": false
+  },
+  "03-T1-01": {
+    "path": "direito-direito-administrativo/atos-administrativos",
+    "label": "Atos administrativos",
+    "wide": false
+  },
+  "03-T1-02": {
+    "path": "direito-direito-administrativo/principios-da-administracao-publica",
+    "label": "Princípios da Administração Pública",
+    "wide": false
+  },
+  "03-T1-03": {
+    "path": "direito-direito-administrativo/organizacao-da-administracao-publica",
+    "label": "Organização administrativa",
+    "wide": false
+  },
+  "03-T1-04": {
+    "path": "direito-direito-administrativo/poderes-da-administracao",
+    "label": "Poderes administrativos",
+    "wide": false
+  },
+  "03-T1-05": {
+    "path": "direito-direito-administrativo/servicos-publicos",
+    "label": "Serviços públicos",
+    "wide": false
+  },
+  "03-T1-06": {
+    "path": "direito-direito-administrativo/agentes-publicos-e-lei-8-112-de-1990",
+    "label": "Agentes públicos e Lei 8.112",
+    "wide": false
+  },
+  "03-T1-09": {
+    "path": "direito-direito-administrativo/agentes-publicos-e-lei-8-112-de-1990",
+    "label": "Agentes públicos e Lei 8.112",
+    "wide": false
+  },
+  "03-T1-07": {
+    "path": "direito-direito-administrativo/atos-de-improbidade-administrativa-e-suas-sancoes",
+    "label": "Improbidade administrativa",
+    "wide": false
+  },
+  "03-T1-08": {
+    "path": "direito-legislacao-federal/lei-n-12-527-de-2011-lei-de-acesso-a-informacao-e-decreto-n-7-724-de-2012",
+    "label": "Lei de Acesso à Informação",
+    "wide": false
+  },
+  "06-T1-06": {
+    "path": "direito-legislacao-federal/lei-n-12-527-de-2011-lei-de-acesso-a-informacao-e-decreto-n-7-724-de-2012",
+    "label": "Lei de Acesso à Informação",
+    "wide": false
+  },
+  "03-T1-10": {
+    "path": "administracao-etica-na-administracao-publica",
+    "label": "Ética na Administração Pública",
+    "wide": true
+  },
+  "03-T1-11": {
+    "path": "direito-legislacao-federal/lei-12-813-de-2013-conflito-de-interesses-no-exercicio-de-cargo-ou-emprego-do-poder-executivo-federal-e-impedimentos-posteriores-ao-exercicio-do-cargo-ou-emprego",
+    "label": "Conflito de interesses",
+    "wide": false
+  },
+  "03-T2-01": {
+    "path": "direito-legislacao-federal/lei-n-13-709-de-2018-lei-geral-de-protecao-de-dados-pessoais-lgpd-ou-lgpdp",
+    "label": "LGPD",
+    "wide": false
+  },
+  "06-T1-05": {
+    "path": "direito-legislacao-federal/lei-n-13-709-de-2018-lei-geral-de-protecao-de-dados-pessoais-lgpd-ou-lgpdp",
+    "label": "LGPD",
+    "wide": false
+  },
+  "04-01": {
+    "path": "economia-economia/contabilidade-nacional-pib",
+    "label": "Contabilidade nacional",
+    "wide": false
+  },
+  "04-02": {
+    "path": "economia-economia/sistema-monetario",
+    "label": "Sistema monetário",
+    "wide": false
+  },
+  "04-03": {
+    "path": "economia-economia/macroeconomia",
+    "label": "Macroeconomia",
+    "wide": true
+  },
+  "04-04": {
+    "path": "economia-economia/microeconomia",
+    "label": "Microeconomia",
+    "wide": true
+  },
+  "04-06": {
+    "path": "economia-economia/microeconomia",
+    "label": "Microeconomia",
+    "wide": true
+  },
+  "04-05": {
+    "path": "economia-economia/custo-de-oportunidade-na-microeconomia",
+    "label": "Custo de oportunidade",
+    "wide": false
+  },
+  "04-07": {
+    "path": "economia-economia/estruturas-de-mercado",
+    "label": "Estruturas de mercado",
+    "wide": false
+  },
+  "04-08": {
+    "path": "economia-economia/estruturas-de-mercado",
+    "label": "Estruturas de mercado",
+    "wide": false
+  },
+  "04-09": {
+    "path": "economia-economia/teoria-do-consumidor",
+    "label": "Teoria do consumidor",
+    "wide": false
+  },
+  "04-10": {
+    "path": "economia-economia/teoria-do-consumidor",
+    "label": "Teoria do consumidor",
+    "wide": false
+  },
+  "04-11": {
+    "path": "economia-economia/elasticidade",
+    "label": "Elasticidade",
+    "wide": false
+  },
+  "05-T1-01": {
+    "path": "tecnologia-da-informacao-nocoes-de-informatica/inteligencia-artificial-e-automacao",
+    "label": "IA e automação",
+    "wide": true
+  },
+  "05-T1-02": {
+    "path": "tecnologia-da-informacao-nocoes-de-informatica/inteligencia-artificial-e-automacao",
+    "label": "IA e automação",
+    "wide": true
+  },
+  "05-T1-03": {
+    "path": "tecnologia-da-informacao-nocoes-de-informatica/inteligencia-artificial-e-automacao",
+    "label": "IA e automação",
+    "wide": true
+  },
+  "05-T1-04": {
+    "path": "tecnologia-da-informacao-nocoes-de-informatica/inteligencia-artificial-e-automacao",
+    "label": "IA e automação",
+    "wide": true
+  },
+  "05-T1-05": {
+    "path": "tecnologia-da-informacao-banco-de-dados/big-data",
+    "label": "Big Data",
+    "wide": true
+  },
+  "05-T2-01": {
+    "path": "tecnologia-da-informacao-seguranca-da-informacao",
+    "label": "Segurança da Informação",
+    "wide": true
+  },
+  "06-T1-01": {
+    "path": "tecnologia-da-informacao-seguranca-da-informacao",
+    "label": "Segurança da Informação",
+    "wide": true
+  },
+  "06-T1-02": {
+    "path": "tecnologia-da-informacao-seguranca-da-informacao",
+    "label": "Segurança da Informação",
+    "wide": true
+  },
+  "06-T1-04": {
+    "path": "tecnologia-da-informacao-seguranca-da-informacao",
+    "label": "Segurança da Informação",
+    "wide": true
+  },
+  "06-T1-07": {
+    "path": "tecnologia-da-informacao-seguranca-da-informacao/seguranca-de-sistemas-de-informacao",
+    "label": "Segurança de sistemas",
+    "wide": true
+  },
+  "06-T2-01": {
+    "path": "tecnologia-da-informacao-seguranca-da-informacao/seguranca-de-sistemas-de-informacao",
+    "label": "Segurança de sistemas",
+    "wide": true
+  },
+  "07-T2-01": {
+    "path": "tecnologia-da-informacao-seguranca-da-informacao/seguranca-de-sistemas-de-informacao",
+    "label": "Segurança de sistemas",
+    "wide": true
+  },
+  "06-T1-03": {
+    "path": "tecnologia-da-informacao-seguranca-da-informacao/criptografia",
+    "label": "Criptografia",
+    "wide": false
+  },
+  "07-T1-01": {
+    "path": "tecnologia-da-informacao-programacao/java",
+    "label": "Java",
+    "wide": false
+  },
+  "07-T1-02": {
+    "path": "tecnologia-da-informacao-programacao/python",
+    "label": "Python",
+    "wide": false
+  },
+  "07-T1-03": {
+    "path": "tecnologia-da-informacao-programacao/python",
+    "label": "Python",
+    "wide": false
+  },
+  "07-T1-04": {
+    "path": "tecnologia-da-informacao-engenharia-de-software/teste-de-software",
+    "label": "Testes de software",
+    "wide": false
+  },
+  "07-T1-05": {
+    "path": "tecnologia-da-informacao-engenharia-de-software/gerencia-de-configuracao",
+    "label": "Gerência de configuração",
+    "wide": true
+  },
+  "07-T2-10": {
+    "path": "tecnologia-da-informacao-engenharia-de-software/gerencia-de-configuracao",
+    "label": "Gerência de configuração",
+    "wide": true
+  },
+  "07-T1-06": {
+    "path": "tecnologia-da-informacao-arquitetura-de-software/webservices",
+    "label": "Web services",
+    "wide": false
+  },
+  "07-T2-03": {
+    "path": "tecnologia-da-informacao-arquitetura-de-software/webservices",
+    "label": "Web services",
+    "wide": false
+  },
+  "07-T3-01": {
+    "path": "tecnologia-da-informacao-arquitetura-de-software/webservices",
+    "label": "Web services",
+    "wide": false
+  },
+  "07-T2-02": {
+    "path": "tecnologia-da-informacao-programacao/web",
+    "label": "Programação web",
+    "wide": true
+  },
+  "07-T2-04": {
+    "path": "tecnologia-da-informacao-arquitetura-de-software/arquitetura-cliente-servidor",
+    "label": "Cliente-servidor",
+    "wide": false
+  },
+  "07-T2-05": {
+    "path": "tecnologia-da-informacao-arquitetura-de-software/mvc-model-view-controller",
+    "label": "MVC",
+    "wide": false
+  },
+  "07-T2-06": {
+    "path": "tecnologia-da-informacao-arquitetura-de-software/sistemas-distribuidos",
+    "label": "Sistemas distribuídos",
+    "wide": true
+  },
+  "07-T2-07": {
+    "path": "tecnologia-da-informacao-arquitetura-de-software/sistemas-distribuidos",
+    "label": "Sistemas distribuídos",
+    "wide": true
+  },
+  "07-T2-08": {
+    "path": "tecnologia-da-informacao-arquitetura-de-software/usabilidade",
+    "label": "Usabilidade",
+    "wide": false
+  },
+  "07-T2-09": {
+    "path": "tecnologia-da-informacao-arquitetura-de-software/padroes-de-projeto-design-patterns",
+    "label": "Padrões de projeto",
+    "wide": false
+  },
+  "07-T3-02": {
+    "path": "tecnologia-da-informacao-arquitetura-de-software/padroes-de-projeto-design-patterns",
+    "label": "Padrões de projeto",
+    "wide": false
+  },
+  "08-T1-01": {
+    "path": "tecnologia-da-informacao-redes-de-computadores",
+    "label": "Redes de computadores",
+    "wide": true
+  },
+  "08-T1-02": {
+    "path": "tecnologia-da-informacao-redes-de-computadores",
+    "label": "Redes de computadores",
+    "wide": true
+  },
+  "08-T1-03": {
+    "path": "tecnologia-da-informacao-redes-de-computadores/raid-redundant-array-of-independent-disks",
+    "label": "RAID",
+    "wide": false
+  },
+  "08-T1-04": {
+    "path": "tecnologia-da-informacao-nocoes-de-informatica/nuvem-cloud-computing-e-cloud-storage",
+    "label": "Computação em nuvem",
+    "wide": false
+  },
+  "08-T1-05": {
+    "path": "tecnologia-da-informacao-sistemas-operacionais/virtualizacao",
+    "label": "Virtualização",
+    "wide": true
+  },
+  "08-T2-02": {
+    "path": "tecnologia-da-informacao-sistemas-operacionais/virtualizacao",
+    "label": "Virtualização",
+    "wide": true
+  },
+  "08-T3-01": {
+    "path": "tecnologia-da-informacao-sistemas-operacionais/virtualizacao",
+    "label": "Virtualização",
+    "wide": true
+  },
+  "08-T1-06": {
+    "path": "tecnologia-da-informacao-sistemas-operacionais/linux",
+    "label": "Linux",
+    "wide": false
+  },
+  "08-T2-01": {
+    "path": "tecnologia-da-informacao-arquitetura-de-software/sistemas-operacionais",
+    "label": "Sistemas operacionais",
+    "wide": true
+  },
+  "09-01": {
+    "path": "tecnologia-da-informacao-banco-de-dados",
+    "label": "Bancos de dados",
+    "wide": true
+  },
+  "09-02": {
+    "path": "tecnologia-da-informacao-banco-de-dados",
+    "label": "Bancos de dados",
+    "wide": true
+  },
+  "09-03": {
+    "path": "tecnologia-da-informacao-banco-de-dados",
+    "label": "Bancos de dados",
+    "wide": true
+  },
+  "09-04": {
+    "path": "tecnologia-da-informacao-banco-de-dados",
+    "label": "Bancos de dados",
+    "wide": true
+  },
+  "09-05": {
+    "path": "tecnologia-da-informacao-banco-de-dados",
+    "label": "Bancos de dados",
+    "wide": true
+  },
+  "09-09": {
+    "path": "tecnologia-da-informacao-banco-de-dados",
+    "label": "Bancos de dados",
+    "wide": true
+  },
+  "10-02": {
+    "path": "tecnologia-da-informacao-banco-de-dados",
+    "label": "Bancos de dados",
+    "wide": true
+  },
+  "09-06": {
+    "path": "tecnologia-da-informacao-banco-de-dados/sql",
+    "label": "SQL",
+    "wide": false
+  },
+  "09-07": {
+    "path": "tecnologia-da-informacao-banco-de-dados/sql",
+    "label": "SQL",
+    "wide": false
+  },
+  "09-08": {
+    "path": "tecnologia-da-informacao-banco-de-dados/sql",
+    "label": "SQL",
+    "wide": false
+  },
+  "09-10": {
+    "path": "tecnologia-da-informacao-banco-de-dados/bi-business-intelligence",
+    "label": "Business Intelligence",
+    "wide": true
+  },
+  "09-11": {
+    "path": "tecnologia-da-informacao-banco-de-dados/bi-business-intelligence",
+    "label": "Business Intelligence",
+    "wide": true
+  },
+  "09-12": {
+    "path": "tecnologia-da-informacao-banco-de-dados/bi-business-intelligence",
+    "label": "Business Intelligence",
+    "wide": true
+  },
+  "10-01": {
+    "path": "tecnologia-da-informacao-engenharia-de-software/scrum",
+    "label": "Scrum",
+    "wide": false
+  },
+  "11-01": {
+    "path": "letras-portugues",
+    "label": "Português",
+    "wide": true
+  },
+  "11-02": {
+    "path": "letras-portugues",
+    "label": "Português",
+    "wide": true
+  },
+  "11-03": {
+    "path": "letras-portugues",
+    "label": "Português",
+    "wide": true
+  },
+  "crase": {
+    "path": "letras-portugues/crase",
+    "label": "Crase",
+    "wide": false
+  },
+  "regencia": {
+    "path": "letras-portugues/regencia",
+    "label": "Regência",
+    "wide": false
+  },
+  "pontuacao": {
+    "path": "letras-portugues/pontuacao",
+    "label": "Pontuação",
+    "wide": false
+  },
+  "concordancia": {
+    "path": "letras-portugues/concordancia-verbal-concordancia-nominal",
+    "label": "Concordância",
+    "wide": false
+  },
+  "colocacao": {
+    "path": "letras-portugues/colocacao-pronominal",
+    "label": "Colocação pronominal",
+    "wide": false
+  },
+  "figuras": {
+    "path": "letras-portugues/figuras-de-linguagem",
+    "label": "Figuras de linguagem",
+    "wide": false
+  },
+  "funcoes": {
+    "path": "letras-portugues/funcoes-da-linguagem-emotiva-apelativa-referencial-metalinguistica-fatica-e-poetica",
+    "label": "Funções da linguagem",
+    "wide": false
+  },
+  "generos": {
+    "path": "letras-portugues/generos-textuais",
+    "label": "Gêneros textuais",
+    "wide": false
+  },
+  "acentuacao": {
+    "path": "letras-portugues/acentuacao-grafica-proparoxitonas-paroxitonas-oxitonas-e-hiatos",
+    "label": "Acentuação",
+    "wide": false
+  },
+  "normal": {
+    "path": "estatistica-estatistica/distribuicao-normal",
+    "label": "Distribuição normal",
+    "wide": false
+  },
+  "binomial": {
+    "path": "estatistica-estatistica/distribuicao-binomial",
+    "label": "Distribuição binomial",
+    "wide": false
+  },
+  "tabela": {
+    "path": "matematica-raciocinio-logico/tabelas-verdade",
+    "label": "Tabela-verdade",
+    "wide": false
+  },
+  "negacao": {
+    "path": "matematica-raciocinio-logico/equivalencia-logica-e-negacao-de-proposicoes",
+    "label": "Equivalência e negação",
+    "wide": false
+  },
+  "osi": {
+    "path": "tecnologia-da-informacao-redes-de-computadores/modelo-osi",
+    "label": "Modelo OSI",
+    "wide": false
+  },
+  "tcp": {
+    "path": "tecnologia-da-informacao-redes-de-computadores/arquitetura-tcp-ip",
+    "label": "TCP/IP",
+    "wide": false
+  },
+  "protocolo": {
+    "path": "tecnologia-da-informacao-redes-de-computadores/protocolo",
+    "label": "Protocolos",
+    "wide": false
+  },
+  "normalizacao": {
+    "path": "tecnologia-da-informacao-banco-de-dados/formas-normais",
+    "label": "Formas normais",
+    "wide": false
+  },
+  "modelo": {
+    "path": "tecnologia-da-informacao-banco-de-dados/modelagem-de-dados",
+    "label": "Modelagem de dados",
+    "wide": false
+  },
+  "dw": {
+    "path": "tecnologia-da-informacao-banco-de-dados/dw-data-warehouse",
+    "label": "Data warehouse",
+    "wide": false
+  },
+  "mining": {
+    "path": "tecnologia-da-informacao-banco-de-dados/data-mining",
+    "label": "Mineração de dados",
+    "wide": false
+  },
+  "agil": {
+    "path": "tecnologia-da-informacao-engenharia-de-software/processos-de-software-desenvolvimento-agil",
+    "label": "Desenvolvimento ágil",
+    "wide": false
+  }
+}

@@ -1,4 +1,4 @@
-import { BookOpen, BookText, CalendarCheck, GraduationCap, Settings, Timer, type LucideIcon } from 'lucide-react'
+import { BookMarked, Brain, BookText, CalendarCheck, Landmark, Settings, Timer, type LucideIcon } from 'lucide-react'
 
 export interface MenuTab {
   to: string
@@ -20,36 +20,43 @@ export interface MenuGroup {
 
 export const MENU: MenuGroup[] = [
   {
-    label: 'Meu Planejamento',
-    short: 'Planejar',
-    icon: CalendarCheck,
+    label: 'Plano BACEN',
+    short: 'BACEN',
+    icon: Landmark,
     to: '/',
     tabs: [
-      { to: '/', label: 'Planejamento' },
-      { to: '/materias', label: 'Matérias' },
-      { to: '/ciclos', label: 'Ciclo de estudos' },
-      { to: '/revisoes', label: 'Revisões' },
+      { to: '/', label: 'Hoje' },
+      { to: '/bacen/acervo', label: 'Tópicos' },
     ],
-    also: ['/flashcards'],
+    also: ['/bacen'],
   },
   {
-    label: 'Meus Cursos',
-    short: 'Cursos',
-    icon: GraduationCap,
-    to: '/cursos',
+    label: 'Planejamento',
+    short: 'Planejar',
+    icon: CalendarCheck,
+    to: '/cronograma',
     tabs: [
-      { to: '/cursos', label: 'Meus Cursos' },
-      { to: '/videos', label: 'Vídeos' },
-      { to: '/audios', label: 'Áudios' },
+      { to: '/cronograma', label: 'Cronograma' },
+      { to: '/ciclos', label: 'Ciclo de estudos' },
+      { to: '/materias', label: 'Matérias' },
     ],
   },
   {
-    label: 'Meus Livros',
-    short: 'Livros',
-    icon: BookOpen,
-    to: '/biblioteca',
-    tabs: [{ to: '/biblioteca', label: 'Estante' }],
-    also: ['/livros'],
+    label: 'Revisões',
+    short: 'Revisar',
+    icon: Brain,
+    to: '/revisoes',
+    tabs: [
+      { to: '/revisoes', label: 'Fila de revisão' },
+      { to: '/flashcards', label: 'Flashcards' },
+    ],
+  },
+  {
+    label: 'Caderno de erros',
+    short: 'Erros',
+    icon: BookMarked,
+    to: '/bacen/erros',
+    tabs: [{ to: '/bacen/erros', label: 'Caderno de erros' }],
   },
   {
     label: 'Meus Cadernos',
@@ -78,7 +85,13 @@ export const MENU: MenuGroup[] = [
     ],
     also: ['/cronometro', '/relatorios'],
   },
-  { label: 'Configurações', short: 'Ajustes', icon: Settings, to: '/configuracoes', tabs: [{ to: '/configuracoes', label: 'Configurações' }] },
+  {
+    label: 'Configurações',
+    short: 'Ajustes',
+    icon: Settings,
+    to: '/configuracoes',
+    tabs: [{ to: '/configuracoes', label: 'Configurações' }],
+  },
 ]
 
 export interface NavItem {
@@ -90,7 +103,6 @@ export interface NavItem {
 /** Páginas alcançáveis pela busca (Ctrl K). */
 export const NAV: NavItem[] = [
   ...MENU.flatMap((g) => g.tabs.map((t) => ({ to: t.to, label: t.to === g.to ? g.label : t.label, icon: g.icon }))),
-  { to: '/flashcards', label: 'Baralhos de revisão', icon: CalendarCheck },
 ]
 
 const inTab = (pathname: string, to: string) => (to === '/' ? pathname === '/' : pathname === to || pathname.startsWith(to + '/'))

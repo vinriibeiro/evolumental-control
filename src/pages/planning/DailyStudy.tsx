@@ -19,17 +19,17 @@ export function DailyFocus({
     <section aria-labelledby="daily-focus" className="planning-focus flex min-w-0 flex-col justify-between gap-5 rounded-2xl border p-5 sm:px-6">
       <div>
         <p className="flex items-center gap-2 text-xs font-medium text-neutral-300">
-          <Timer className="size-4 text-red-300" aria-hidden /> {label}
+          <Timer className="size-4 text-teal-200" aria-hidden /> {label}
         </p>
         <h2 id="daily-focus" className="mt-2 text-[clamp(1.375rem,2.8vw,2rem)] leading-tight font-semibold tracking-tight [overflow-wrap:anywhere]">{title}</h2>
         {detail && <p className="mt-1.5 text-sm text-neutral-300">{detail}</p>}
       </div>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-        <Button variant="primary" className="bg-red-700 hover:bg-red-800" icon={<Play className="size-4" aria-hidden />} onClick={onStart} loading={busy} disabled={!interactive}>
+        <Button variant="primary" className="bg-teal-700 hover:bg-teal-800" icon={<Play className="size-4" aria-hidden />} onClick={onStart} loading={busy} disabled={!interactive}>
           {action}
         </Button>
-        <Link to="/cursos" className="inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium text-white transition-colors hover:bg-white/10">
-          Meus cursos <ArrowRight className="size-4" aria-hidden />
+        <Link to="/bacen/acervo" className="inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium text-white transition-colors hover:bg-white/10">
+          Tópicos do BACEN <ArrowRight className="size-4" aria-hidden />
         </Link>
       </div>
     </section>

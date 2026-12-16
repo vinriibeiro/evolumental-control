@@ -1,0 +1,5970 @@
+{
+  "subjects": {
+    "01": "Língua Portuguesa",
+    "02": "Lógica e Estatística",
+    "03": "Direito Administrativo",
+    "04": "Macroeconomia e Microeconomia",
+    "05": "Ciência de Dados",
+    "06": "Segurança da Informação",
+    "07": "Engenharia de Software",
+    "08": "Infraestrutura em TI",
+    "09": "Bancos de Dados",
+    "10": "Gestão em TI",
+    "11": "Prova Discursiva"
+  },
+  "books": [
+    {
+      "total": 70,
+      "key": "01-T1-01",
+      "subject": "01",
+      "title": "Compreensão e Interpretação de Textos",
+      "pages": 108,
+      "questions": 45,
+      "answer": 70,
+      "units": [
+        {
+          "start": 6,
+          "end": 14,
+          "headings": [
+            "Compreensão e Interpretação de Textos",
+            "Definição de Texto e de Interpretação de Textos"
+          ]
+        },
+        {
+          "start": 15,
+          "end": 23,
+          "headings": [
+            "Funções da Linguagem",
+            "Vozes Discursivas (Intertextualidade)",
+            "Níveis de Leitura"
+          ]
+        },
+        {
+          "start": 24,
+          "end": 32,
+          "headings": [
+            "Pressupostos e Subentendidos",
+            "Marcas Discursivas (de Pressuposição)",
+            "Níveis de Linguagem",
+            "Variação Linguística"
+          ]
+        },
+        {
+          "start": 33,
+          "end": 41,
+          "headings": [
+            "Breve Introdução aos Estudos Linguísticos",
+            "Tipologia da Frase Portuguesa",
+            "Frase: Conceito e Classificação",
+            "Problemas Estruturais das Frases"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "01-T1-02",
+      "subject": "01",
+      "title": "Tipologias e Gêneros Textuais",
+      "pages": 105,
+      "questions": 36,
+      "answer": 65,
+      "units": [
+        {
+          "start": 5,
+          "end": 13,
+          "headings": [
+            "Tipologias e Gêneros Textuais",
+            "Definição e Características das Principais Tipologias Textuais",
+            "A Tipologia Narrativa",
+            "Discurso Direto, Discurso Indireto e Discurso Indireto Livre",
+            "A Tipologia Descritiva",
+            "A Tipologia Expositiva"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 22,
+          "headings": [
+            "A Tipologia Argumentativa",
+            "Evidência das Provas",
+            "Métodos de Raciocínio: Dedutivo e Indutivo",
+            "Falácias Argumentativas"
+          ]
+        },
+        {
+          "start": 23,
+          "end": 31,
+          "headings": [
+            "A Tipologia Injuntiva",
+            "Definição dos Principais Gêneros Textuais"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "01-T1-03",
+      "subject": "01",
+      "title": "Coesão, Coerência, Semântica, Figuras e Vícios de Linguagem",
+      "pages": 129,
+      "questions": 56,
+      "answer": 81,
+      "units": [
+        {
+          "start": 5,
+          "end": 9,
+          "headings": [
+            "Coesão e Coerência, Semântica, Figuras",
+            "Semântica",
+            "Semântica: Denotação e Conotação/Sentido Literal e Sentido Figurado",
+            "Semântica: Sinonímia e Antonímia",
+            "Semântica: Polissemia",
+            "Semântica: Homonímia"
+          ]
+        },
+        {
+          "start": 10,
+          "end": 18,
+          "headings": [
+            "Figuras e Vícios de Linguagem",
+            "Coerência Textual"
+          ]
+        },
+        {
+          "start": 19,
+          "end": 25,
+          "headings": [
+            "Coesão Textual",
+            "Coesão Sequencial"
+          ]
+        },
+        {
+          "start": 26,
+          "end": 30,
+          "headings": [
+            "Coesão Referencial",
+            "Emprego de Tempos e Modos Verbais"
+          ]
+        },
+        {
+          "start": 31,
+          "end": 39,
+          "headings": [
+            "Reescrita"
+          ]
+        },
+        {
+          "start": 40,
+          "end": 47,
+          "headings": [
+            "Paralelismo"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 53,
+      "key": "01-T2-01",
+      "subject": "01",
+      "title": "Fonética, Acentuação e Ortografia",
+      "pages": 132,
+      "questions": 50,
+      "answer": 77,
+      "units": [
+        {
+          "start": 7,
+          "end": 13,
+          "headings": [
+            "Noções de Fonética, Ortografia e Acentuação Gráfica",
+            "Os Sons da Língua (Fonemas)"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 22,
+          "headings": [
+            "Acentuação Gráfica"
+          ]
+        },
+        {
+          "start": 23,
+          "end": 28,
+          "headings": [
+            "Acentuação Gráfica (continuação)"
+          ]
+        },
+        {
+          "start": 29,
+          "end": 37,
+          "headings": [
+            "Ortografia Oficial"
+          ]
+        },
+        {
+          "start": 38,
+          "end": 45,
+          "headings": [
+            "Ortografia Oficial (continuação)"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 51,
+      "key": "01-T2-02",
+      "subject": "01",
+      "title": "Estrutura e Formação de Palavras",
+      "pages": 97,
+      "questions": 40,
+      "answer": 61,
+      "units": [
+        {
+          "start": 4,
+          "end": 10,
+          "headings": [
+            "Estrutura e Processos de Formação de Palavras",
+            "Níveis de Análise: Fonologia e Morfologia",
+            "Raiz, Radical, Vogal Temática e Tema",
+            "Afixos: Prefixos e Sufixos"
+          ]
+        },
+        {
+          "start": 11,
+          "end": 16,
+          "headings": [
+            "Flexão: Desinências Nominais e Verbais"
+          ]
+        },
+        {
+          "start": 17,
+          "end": 25,
+          "headings": [
+            "Processos de Formação de Palavra",
+            "Derivação"
+          ]
+        },
+        {
+          "start": 26,
+          "end": 34,
+          "headings": [
+            "Composição",
+            "Outros Processos de Formação de Palavras",
+            "Hibridismo, Neologismo e Estrangeirismo",
+            "Arcaísmo e Latinismo",
+            "Abreviação"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "01-T2-03",
+      "subject": "01",
+      "title": "Classes Gramaticais - Parte I",
+      "pages": 118,
+      "questions": 46,
+      "answer": 75,
+      "units": [
+        {
+          "start": 4,
+          "end": 7,
+          "headings": [
+            "Emprego e Sentido das Classes Gramaticais – Parte I",
+            "As Classes Gramaticais",
+            "Classes Abertas e Classes Fechadas",
+            "Classes Variáveis e Classes Invariáveis",
+            "Classes Lexicais e Classes Gramaticais (Funcionais)",
+            "Classificação Morfológica (Classe de Palavra) e Função Sintática",
+            "Emprego e Sentido das Classes Gramaticais"
+          ]
+        },
+        {
+          "start": 8,
+          "end": 15,
+          "headings": [
+            "Substantivo"
+          ]
+        },
+        {
+          "start": 16,
+          "end": 23,
+          "headings": [
+            "Adjetivo",
+            "Artigo"
+          ]
+        },
+        {
+          "start": 24,
+          "end": 32,
+          "headings": [
+            "Numeral",
+            "Pronome"
+          ]
+        },
+        {
+          "start": 33,
+          "end": 38,
+          "headings": [
+            "O Quantificador “Todo”"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "01-T2-04",
+      "subject": "01",
+      "title": "Classes Gramaticais - Parte II",
+      "pages": 117,
+      "questions": 53,
+      "answer": 78,
+      "units": [
+        {
+          "start": 4,
+          "end": 12,
+          "headings": [
+            "Emprego e Sentido das Classes Gramaticais – Parte II",
+            "Introdução",
+            "Verbo"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 20,
+          "headings": [
+            "Verbo (continuação)"
+          ]
+        },
+        {
+          "start": 21,
+          "end": 27,
+          "headings": [
+            "Advérbio",
+            "Palavras e Locuções Denotativas (Expletivas)",
+            "Interjeição"
+          ]
+        },
+        {
+          "start": 28,
+          "end": 36,
+          "headings": [
+            "Classes Conectoras: Conjunções e Preposições"
+          ]
+        },
+        {
+          "start": 37,
+          "end": 41,
+          "headings": [
+            "Classes Conectoras: Conjunções e Preposições (continuação)"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "01-T2-05",
+      "subject": "01",
+      "title": "Período Simples - Parte I",
+      "pages": 96,
+      "questions": 43,
+      "answer": 63,
+      "units": [
+        {
+          "start": 4,
+          "end": 12,
+          "headings": [
+            "A Sintaxe do Período Simples – Parte I",
+            "Introdução",
+            "Frase: Conceito e Classificação",
+            "Oração: Conceito e Classificação",
+            "Ordem dos Constituintes"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 20,
+          "headings": [
+            "A Estrutura do Período",
+            "A Estrutura do Parágrafo",
+            "A Noção de Sintagma",
+            "Sujeito",
+            "O Sujeito Determinado Simples",
+            "O Sujeito Determinado Composto",
+            "O Sujeito Indeterminado"
+          ]
+        },
+        {
+          "start": 21,
+          "end": 29,
+          "headings": [
+            "A Oração sem Sujeito",
+            "Predicado: Nominal, Verbal e Verbo-Nominal",
+            "Predicado Nominal",
+            "Predicado Verbal"
+          ]
+        },
+        {
+          "start": 30,
+          "end": 35,
+          "headings": [
+            "Predicado Verbo-Nominal",
+            "Predicativo do Sujeito e Predicativo do Objeto",
+            "Aposto"
+          ]
+        },
+        {
+          "start": 36,
+          "end": 39,
+          "headings": [
+            "Vocativo"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "01-T2-06",
+      "subject": "01",
+      "title": "Período Simples - Parte II",
+      "pages": 109,
+      "questions": 30,
+      "answer": 63,
+      "units": [
+        {
+          "start": 5,
+          "end": 13,
+          "headings": [
+            "A Sintaxe do Período Simples – Parte II",
+            "Complemento Nominal",
+            "Adjunto Adnominal",
+            "Adjunto Adverbial",
+            "Vozes Verbais",
+            "Voz Ativa"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 17,
+          "headings": [
+            "Voz Passiva"
+          ]
+        },
+        {
+          "start": 18,
+          "end": 23,
+          "headings": [
+            "Reflexividade e Reciprocidade"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "01-T2-07",
+      "subject": "01",
+      "title": "Período Composto",
+      "pages": 146,
+      "questions": 53,
+      "answer": 92,
+      "units": [
+        {
+          "start": 5,
+          "end": 12,
+          "headings": [
+            "A Sintaxe do Período Composto – Coordenação e Subordinação",
+            "Período Composto por Coordenação",
+            "Orações Coordenadas Sindéticas e Assindéticas",
+            "Valores semânticos das Conjunções (Coordenadas Sindéticas)",
+            "Aditivas",
+            "Adversativas",
+            "Alternativas"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 21,
+          "headings": [
+            "Conclusiva",
+            "Explicativa",
+            "Período Composto por Subordinação"
+          ]
+        },
+        {
+          "start": 22,
+          "end": 27,
+          "headings": [
+            "As orações Subordinadas Substantivas",
+            "Oração Subordinada Substantiva Subjetiva",
+            "Oração Subordinada Substantiva Objetiva Direta",
+            "Oração Subordinada Substantiva Objetiva Indireta",
+            "Oração Subordinada Substantiva Completiva Nominal",
+            "Oração Subordinada Substantiva Predicativa",
+            "Oração Subordinada Substantiva Apositiva"
+          ]
+        },
+        {
+          "start": 28,
+          "end": 35,
+          "headings": [
+            "As orações Subordinadas Adjetivas"
+          ]
+        },
+        {
+          "start": 36,
+          "end": 43,
+          "headings": [
+            "As orações Subordinadas Adverbiais",
+            "Orações Subordinadas Adverbiais Condicionais",
+            "Orações Subordinadas Adverbiais Concessivas",
+            "Orações Subordinadas Adverbiais Conformativas",
+            "Orações Subordinadas Adverbiais Consecutivas",
+            "Orações Subordinadas Adverbiais Finais",
+            "Orações Subordinadas Adverbiais Causais",
+            "Orações Subordinadas Adverbiais Comparativas",
+            "Orações Subordinadas Adverbiais Proporcionais",
+            "Orações Subordinadas Adverbiais Temporais"
+          ]
+        },
+        {
+          "start": 44,
+          "end": 49,
+          "headings": [
+            "Funções do “que” e do “se”",
+            "Funções do “que”",
+            "Funções do “se”"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "01-T2-08",
+      "subject": "01",
+      "title": "Concordância, Regência, Colocação, Crase e Pontuação",
+      "pages": 117,
+      "questions": 53,
+      "answer": 80,
+      "units": [
+        {
+          "start": 5,
+          "end": 13,
+          "headings": [
+            "Concordância, Regência, Colocação, Crase e Pontuação",
+            "Sintaxe de Concordância",
+            "Concordância Verbal",
+            "Concordância Nominal"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 22,
+          "headings": [
+            "Sintaxe de Regência",
+            "Sintaxe de Colocação (Colocação Pronominal)"
+          ]
+        },
+        {
+          "start": 23,
+          "end": 26,
+          "headings": [
+            "Fatores de Próclise (em Relação a um Único Verbo)",
+            "Fatores de Mesóclise (em Relação a um Único Verbo)",
+            "Fatores de Ênclise (em Relação a um Único Verbo)"
+          ]
+        },
+        {
+          "start": 27,
+          "end": 35,
+          "headings": [
+            "Emprego do Sinal Indicativo de Crase",
+            "Emprego e Sentido dos Sinais de Pontuação",
+            "Ponto (.)",
+            "Ponto de Interrogação (?)",
+            "Ponto de Exclamação (!)",
+            "Reticências […]",
+            "Parênteses ((Parênteses)) e Travessão (Duplo)"
+          ]
+        },
+        {
+          "start": 36,
+          "end": 40,
+          "headings": [
+            "Aspas (“Aspas”)",
+            "Dois-Pontos (:)",
+            "Ponto e Vírgula (;)",
+            "Vírgula (,)"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 79,
+      "key": "02-01",
+      "subject": "02",
+      "title": "Operadores Lógicos Fundamentais",
+      "pages": 125,
+      "questions": 60,
+      "answer": 73,
+      "units": [
+        {
+          "start": 5,
+          "end": 13,
+          "headings": [
+            "Operadores Lógicos Fundamentais",
+            "1. Princípios de Lógica",
+            "1.1. Princípio do Terceiro Excluído",
+            "1.2. Princípio da Não Contradição",
+            "1.3. Princípio da Identidade",
+            "2. Proposições Lógicas",
+            "2.1. Proposições Simples e Compostas"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 19,
+          "headings": [
+            "2.2. Proposições Categóricas"
+          ]
+        },
+        {
+          "start": 20,
+          "end": 28,
+          "headings": [
+            "2.3. Marcos Temporais",
+            "3. Operadores Lógicos Fundamentais",
+            "3.1. Negação",
+            "3.2. Conjunção (“E”)"
+          ]
+        },
+        {
+          "start": 29,
+          "end": 37,
+          "headings": [
+            "3.3. Disjunção Inclusiva (“OU”)",
+            "3.4. Negação dos Operadores E e OU"
+          ]
+        },
+        {
+          "start": 38,
+          "end": 46,
+          "headings": [
+            "4. Propriedades dos Operadores E e OU",
+            "4.1. Propriedades Matemáticas",
+            "4.2. Conclusões Lógicas com E e OU",
+            "4.3. Deduções e Equivalências Lógicas"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 105,
+      "key": "02-02",
+      "subject": "02",
+      "title": "Operador Condicional",
+      "pages": 134,
+      "questions": 51,
+      "answer": 71,
+      "units": [
+        {
+          "start": 5,
+          "end": 13,
+          "headings": [
+            "Operador Condicional",
+            "1. Condicional (SE… ENTÃO)",
+            "1.1. Negação",
+            "1.2. Deduções Lógicas"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 22,
+          "headings": [
+            "1.3. Equivalências Lógicas"
+          ]
+        },
+        {
+          "start": 23,
+          "end": 29,
+          "headings": [
+            "1.4. Necessidade e Suficiência"
+          ]
+        },
+        {
+          "start": 30,
+          "end": 36,
+          "headings": [
+            "1.5. Relação com os Quantificadores Universais",
+            "2. Outros Operadores Lógicos",
+            "2.1. Número de Linhas de Tabelas-Verdade",
+            "2.2. Disjunção Exclusiva (OU… MAS NÃO AMBOS)",
+            "2.3. Bicondicional (SE… E SOMENTE SE)"
+          ]
+        },
+        {
+          "start": 37,
+          "end": 40,
+          "headings": [
+            "2.4. Propriedades do OU Exclusivo e do Bicondicional"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 82,
+      "key": "02-03",
+      "subject": "02",
+      "title": "Lógica de Argumentação",
+      "pages": 140,
+      "questions": 56,
+      "answer": 75,
+      "units": [
+        {
+          "start": 5,
+          "end": 13,
+          "headings": [
+            "Lógica de Argumentação",
+            "1. Tautologia, Contradição e Contingência",
+            "1.1. Tautologia",
+            "1.2. Contradição",
+            "1.3. Contingência"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 20,
+          "headings": [
+            "2. Lógica de Argumentação",
+            "2.1. Argumento Válido",
+            "2.2. Argumento Inválido"
+          ]
+        },
+        {
+          "start": 21,
+          "end": 29,
+          "headings": [
+            "2.3. Argumentos Válidos no Operador Condicional",
+            "2.4. Silogismo"
+          ]
+        },
+        {
+          "start": 30,
+          "end": 38,
+          "headings": [
+            "2.5. Tabelas Cruzadas",
+            "3. Verdades e Mentiras",
+            "3.1. Paradoxo do Mentiroso"
+          ]
+        },
+        {
+          "start": 39,
+          "end": 44,
+          "headings": [
+            "3.2. Redução ao Absurdo",
+            "3.3. Duas Pessoas em Contradição"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 51,
+      "key": "02-04",
+      "subject": "02",
+      "title": "Medidas de Posição",
+      "pages": 158,
+      "questions": 79,
+      "answer": 99,
+      "units": [
+        {
+          "start": 4,
+          "end": 9,
+          "headings": [
+            "Medidas de Posição",
+            "1. Introdução à Estatística",
+            "1.1. Conceitos Básicos",
+            "1.2. Ramos da Estatística",
+            "1.3. Variáveis Estatísticas",
+            "1.4. Principais Formas de Apresentação dos Dados"
+          ]
+        },
+        {
+          "start": 10,
+          "end": 14,
+          "headings": [
+            "1.5. Medidas de Posição e de Variabilidade"
+          ]
+        },
+        {
+          "start": 15,
+          "end": 19,
+          "headings": [
+            "2. Média Aritmética"
+          ]
+        },
+        {
+          "start": 20,
+          "end": 28,
+          "headings": [
+            "2.1. Média Ponderada"
+          ]
+        },
+        {
+          "start": 29,
+          "end": 37,
+          "headings": [
+            "2.2. Propriedades da Média"
+          ]
+        },
+        {
+          "start": 38,
+          "end": 46,
+          "headings": [
+            "2.3. Outros Tipos de Médias",
+            "3. Moda"
+          ]
+        },
+        {
+          "start": 47,
+          "end": 51,
+          "headings": [
+            "3.1. Distribuições Multimodais",
+            "3.2. Moda em Distribuições de Frequências",
+            "3.3. Propriedades da Moda"
+          ]
+        },
+        {
+          "start": 52,
+          "end": 59,
+          "headings": [
+            "3.4. Moda em Dados Categorizados"
+          ]
+        },
+        {
+          "start": 60,
+          "end": 66,
+          "headings": [
+            "4. Mediana",
+            "4.1. Mediana em Distribuições de Frequências",
+            "4.2. Robustez da Mediana"
+          ]
+        },
+        {
+          "start": 67,
+          "end": 74,
+          "headings": [
+            "4.3. Mediana em Dados Categorizados",
+            "4.4. Relação de Pearson"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 87,
+      "key": "02-05",
+      "subject": "02",
+      "title": "Variáveis Estatísticas",
+      "pages": 170,
+      "questions": 83,
+      "answer": 109,
+      "units": [
+        {
+          "start": 6,
+          "end": 12,
+          "headings": [
+            "1. Tabelas Estatísticas",
+            "1.1. Séries Simples",
+            "1.2. Séries Mistas",
+            "1.3. Normas para a Apresentação Tabular"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 20,
+          "headings": [
+            "2. Gráficos Estatísticos",
+            "2.1. Frequências",
+            "2.2. Gráficos de Barras ou Colunas"
+          ]
+        },
+        {
+          "start": 21,
+          "end": 25,
+          "headings": [
+            "2.3. Gráfico de Setores",
+            "3. Distribuição de Frequências"
+          ]
+        },
+        {
+          "start": 26,
+          "end": 31,
+          "headings": [
+            "3.1. Classes"
+          ]
+        },
+        {
+          "start": 32,
+          "end": 40,
+          "headings": [
+            "3.2. Tamanho Ideal de uma Classe",
+            "3.3. Frequências Acumuladas Decrescentes"
+          ]
+        },
+        {
+          "start": 41,
+          "end": 49,
+          "headings": [
+            "3.4. Histogramas com Classes de Amplitude Desiguais",
+            "3.5. Polígono de Frequências",
+            "3.6. Histograma x Diagrama de Barras"
+          ]
+        },
+        {
+          "start": 50,
+          "end": 56,
+          "headings": [
+            "4. Outros Diagramas Estatísticos",
+            "4.1. Diagrama de Ramos e Folhas",
+            "4.2. Linha de Tendência",
+            "4.3. Histogramas ou Diagramas de Colunas Multivariados",
+            "4.4. Gráficos de Linha e Dispersão"
+          ]
+        },
+        {
+          "start": 57,
+          "end": 65,
+          "headings": [
+            "5. Separatrizes",
+            "5.1. Cálculo de Quantis em Dados Categorizados"
+          ]
+        },
+        {
+          "start": 66,
+          "end": 70,
+          "headings": [
+            "5.2. Diagrama Box Plot"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 56,
+      "key": "02-06",
+      "subject": "02",
+      "title": "Variância e Desvio-Padrão",
+      "pages": 87,
+      "questions": 33,
+      "answer": 48,
+      "units": [
+        {
+          "start": 4,
+          "end": 12,
+          "headings": [
+            "Variância e Desvio-Padrão",
+            "1. Medidas de Variabilidade",
+            "1.1. Variância e Desvio Padrão Populacional"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 18,
+          "headings": [
+            "1.2. Variância e Desvio Padrão Amostral"
+          ]
+        },
+        {
+          "start": 19,
+          "end": 27,
+          "headings": [
+            "1.3. Propriedades da Variância e do Desvio padrão",
+            "1.5. Normalização"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 68,
+      "key": "02-07",
+      "subject": "02",
+      "title": "Probabilidades",
+      "pages": 106,
+      "questions": 39,
+      "answer": 54,
+      "units": [
+        {
+          "start": 5,
+          "end": 11,
+          "headings": [
+            "Probabilidades",
+            "1. Noções sobre Conjuntos",
+            "2. Axiomas de Kolgomorov",
+            "3. Conceitos",
+            "3.1. Conceito Clássico",
+            "3.2. Conceito Frequencial",
+            "4. Categorias Especiais de Eventos",
+            "4.1. Eventos Independentes"
+          ]
+        },
+        {
+          "start": 12,
+          "end": 20,
+          "headings": [
+            "4.2. Eventos Mutuamente Exclusivos",
+            "4.3. Eventos Complementares",
+            "5. Probabilidade da União",
+            "6. Probabilidade Condicional"
+          ]
+        },
+        {
+          "start": 21,
+          "end": 29,
+          "headings": [
+            "6.1. Teorema de Bayes"
+          ]
+        },
+        {
+          "start": 30,
+          "end": 31,
+          "headings": [
+            "6.1. Teorema de Bayes (continuação)"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 64,
+      "key": "02-08",
+      "subject": "02",
+      "title": "Distribuição Normal e Binomial",
+      "pages": 125,
+      "questions": 79,
+      "answer": 89,
+      "units": [
+        {
+          "start": 5,
+          "end": 12,
+          "headings": [
+            "Distribuição Normal e Binomial",
+            "1. Distribuições de Probabilidade",
+            "1.1. Distribuições Discretas"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 20,
+          "headings": [
+            "1.2. Estimador de Máxima Verossimilhança",
+            "2. Distribuição de Bernoulli",
+            "3. Distribuição Binomial",
+            "3.1. Números Binomiais"
+          ]
+        },
+        {
+          "start": 21,
+          "end": 29,
+          "headings": [
+            "3.2. Distribuição de Probabilidade"
+          ]
+        },
+        {
+          "start": 30,
+          "end": 38,
+          "headings": [
+            "3.3. Diferença entre as Distribuições de Bernoulli e Binomial",
+            "4. Distribuição Normal",
+            "4.1. O que é uma Densidade de Probabilidade?"
+          ]
+        },
+        {
+          "start": 39,
+          "end": 43,
+          "headings": [
+            "4.2. Densidade de Probabilidade Acumulada"
+          ]
+        },
+        {
+          "start": 44,
+          "end": 48,
+          "headings": [
+            "4.3. Normalização"
+          ]
+        },
+        {
+          "start": 49,
+          "end": 57,
+          "headings": [
+            "4.4. Simetria da Normal"
+          ]
+        },
+        {
+          "start": 58,
+          "end": 66,
+          "headings": [
+            "4.5. Aproximação Binomial Normal"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 30,
+      "key": "02-09",
+      "subject": "02",
+      "title": "Outras Distribuições de Probabilidade",
+      "pages": 51,
+      "questions": null,
+      "answer": 50,
+      "units": [
+        {
+          "start": 4,
+          "end": 12,
+          "headings": [
+            "Outras Distribuições de Probabilidade",
+            "1. Distribuição Uniforme",
+            "1.1. Distribuição de Probabilidades Discreta",
+            "1.2. Distribuição de Probabilidades Contínua",
+            "2. Distribuição Geométrica"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 17,
+          "headings": [
+            "2.1. Condição de Validade",
+            "2.2. Média e Variância",
+            "2.3. Probabilidade Acumulada"
+          ]
+        },
+        {
+          "start": 18,
+          "end": 24,
+          "headings": [
+            "2.4. Esquecimento"
+          ]
+        },
+        {
+          "start": 25,
+          "end": 33,
+          "headings": [
+            "3. Distribuição de Poisson"
+          ]
+        },
+        {
+          "start": 34,
+          "end": 38,
+          "headings": [
+            "4. Outras Distribuições Contínuas"
+          ]
+        },
+        {
+          "start": 39,
+          "end": 44,
+          "headings": [
+            "4.1. Distribuição Uniforme"
+          ]
+        },
+        {
+          "start": 45,
+          "end": 48,
+          "headings": [
+            "4.2. Distribuição Exponencial"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "03-T1-01",
+      "subject": "03",
+      "title": "Atos Administrativos",
+      "pages": 101,
+      "questions": 58,
+      "answer": 73,
+      "units": [
+        {
+          "start": 6,
+          "end": 12,
+          "headings": [
+            "Atos Administrativos",
+            "1. Conceito de Ato Administrativo",
+            "e Atos da Administração",
+            "3. O Silêncio Administrativo",
+            "4. Requisitos"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 21,
+          "headings": [
+            "4.1. Competência",
+            "4.2. Finalidade",
+            "4.3. Forma",
+            "4.4. Motivo"
+          ]
+        },
+        {
+          "start": 22,
+          "end": 29,
+          "headings": [
+            "4.5. Objeto",
+            "5. Mérito Administrativo",
+            "6. Atributos do Ato Administrativo",
+            "6.1. Presunção de Legitimidade",
+            "6.2. Autoexecutoriedade",
+            "6.3. Imperatividade"
+          ]
+        },
+        {
+          "start": 30,
+          "end": 38,
+          "headings": [
+            "6.4. Tipicidade",
+            "7. Invalidação e Controle Judicial dos Atos Administrativos",
+            "7.1. Anulação",
+            "7.2. Revogação",
+            "7.3. Convalidação"
+          ]
+        },
+        {
+          "start": 39,
+          "end": 47,
+          "headings": [
+            "7.4. Cassação",
+            "7.5. Caducidade",
+            "7.6. Contraposição",
+            "7.7. Extinção Natural",
+            "7.8. Extinção Objetiva",
+            "7.9. Extinção Subjetiva",
+            "8. Espécies de Atos Administrativos",
+            "8.1. Punitivos",
+            "8.2. Enunciativos",
+            "8.3. Ordinatórios",
+            "8.4. Normativos",
+            "8.5. Negociais",
+            "9. Classificação dos Atos Administrativos",
+            "9.1. Perfeição, Validade e Eficácia"
+          ]
+        },
+        {
+          "start": 48,
+          "end": 52,
+          "headings": [
+            "9.2. Atos Vinculados e Atos Discricionários",
+            "9.3. Atos de Império, Atos de Gestão e Atos de Expediente",
+            "9.4. Atos Simples, Atos Compostos e Atos Complexos",
+            "9.5. Atos Gerais e Atos Individuais"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 58,
+      "key": "03-T1-02",
+      "subject": "03",
+      "title": "Princípios da Administração Pública",
+      "pages": 98,
+      "questions": 52,
+      "answer": 67,
+      "units": [
+        {
+          "start": 6,
+          "end": 14,
+          "headings": [
+            "Princípios da Administração Pública",
+            "1. Introdução aos Princípios",
+            "2. Diferenças entre os Princípios, as Normas e as Regras",
+            "3. Supraprincípios ou Superprincípios",
+            "3.1. Princípio da Supremacia do Interesse Público",
+            "3.2. Princípio da Indisponibilidade do Interesse Público",
+            "4. Princípios Constitucionais da Administração Pública"
+          ]
+        },
+        {
+          "start": 15,
+          "end": 22,
+          "headings": [
+            "4.1. Princípio da Legalidade",
+            "4.2. Princípio da Impessoalidade"
+          ]
+        },
+        {
+          "start": 23,
+          "end": 28,
+          "headings": [
+            "4.3. Princípio da Moralidade",
+            "4.4. Princípio da Publicidade"
+          ]
+        },
+        {
+          "start": 29,
+          "end": 37,
+          "headings": [
+            "4.5. Princípio da Eficiência",
+            "5. Demais Princípios",
+            "5.1. Princípio da Autotutela",
+            "5.2. Princípio da Segurança Jurídica",
+            "5.3. Princípios da Razoabilidade e da Proporcionalidade"
+          ]
+        },
+        {
+          "start": 38,
+          "end": 46,
+          "headings": [
+            "5.4. Princípio da Continuidade dos Serviços Públicos",
+            "5.5. Princípio da Especialidade ou Descentralização",
+            "5.6. Princípio da Motivação",
+            "5.7. Princípio da Sindicabilidade",
+            "5.8. Princípio da Responsividade",
+            "5.9. Princípio da Sancionabilidade",
+            "5.10. Princípio da Subsidiariedade",
+            "5.11. Princípio da Intranscendência Subjetiva das sanções"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 111,
+      "key": "03-T1-03",
+      "subject": "03",
+      "title": "Organização Administrativa",
+      "pages": 161,
+      "questions": 62,
+      "answer": 95,
+      "units": [
+        {
+          "start": 6,
+          "end": 14,
+          "headings": [
+            "Organização Administrativa",
+            "1. Entidades Políticas e Entidades Administrativas",
+            "2. Sentidos da Administração Pública",
+            "2.1. Administração Pública em Sentido Amplo",
+            "2.2. Administração Pública em Sentido Estrito",
+            "2.3. Administração Pública em Sentido Material, Objetivo e Funcional",
+            "2.4. Administração Pública em Sentido Formal, Orgânico e Subjetivo",
+            "3. Centralização e Descentralização Administrativa",
+            "3.1. Centralização",
+            "3.2. Descentralização",
+            "4. Concentração e Desconcentração Administrativa",
+            "4.1. Concentração",
+            "4.2. Desconcentração"
+          ]
+        },
+        {
+          "start": 15,
+          "end": 23,
+          "headings": [
+            "Desconcentração",
+            "6. Órgãos Públicos",
+            "6.1. Características",
+            "6.2. Classificação",
+            "7. Administração Direta"
+          ]
+        },
+        {
+          "start": 24,
+          "end": 32,
+          "headings": [
+            "8. Administração Indireta",
+            "8.1. Disposições Constitucionais",
+            "8.2. Características Comuns das Entidades da Administração Indireta",
+            "8.3. Autarquias"
+          ]
+        },
+        {
+          "start": 33,
+          "end": 36,
+          "headings": [
+            "8.3. Autarquias (continuação)"
+          ]
+        },
+        {
+          "start": 37,
+          "end": 42,
+          "headings": [
+            "8.4. Fundações"
+          ]
+        },
+        {
+          "start": 43,
+          "end": 51,
+          "headings": [
+            "8.5. Empresas Públicas e Sociedades de Economia Mista"
+          ]
+        },
+        {
+          "start": 52,
+          "end": 52,
+          "headings": [
+            "8.5. Empresas Públicas e Sociedades de Economia Mista (continuação)"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 75,
+      "key": "03-T1-04",
+      "subject": "03",
+      "title": "Poderes Administrativos",
+      "pages": 116,
+      "questions": 55,
+      "answer": 76,
+      "units": [
+        {
+          "start": 6,
+          "end": 13,
+          "headings": [
+            "Poderes Administrativos",
+            "1. Introdução",
+            "2. Poder Vinculado",
+            "3. Poder Discricionário",
+            "3.1. Conceitos Jurídicos Indeterminados",
+            "4. Poder Hierárquico"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 22,
+          "headings": [
+            "5. Poder Disciplinar",
+            "6. Poder Regulamentar",
+            "6.1. Decretos Autônomos",
+            "7. Poder de Polícia"
+          ]
+        },
+        {
+          "start": 23,
+          "end": 31,
+          "headings": [
+            "7.1. Poder de Polícia em Sentido Amplo e Restrito",
+            "7.2. Diferença entre Polícia Administrativa e Polícia Judiciária",
+            "7.3. Formas de Exercício",
+            "7.4. Atributos",
+            "7.5. Competência"
+          ]
+        },
+        {
+          "start": 32,
+          "end": 40,
+          "headings": [
+            "7.6. Poder de Polícia Originário e Derivado",
+            "7.7. Ciclo de Polícia",
+            "7.8. Prescrição",
+            "8. Uso e Abuso de Poder",
+            "8.1. Excesso de Poder",
+            "8.2. Desvio de Poder",
+            "9. Deveres do Administrador Público",
+            "9.1. Poder-Dever de Agir"
+          ]
+        },
+        {
+          "start": 41,
+          "end": 42,
+          "headings": [
+            "9.2. Dever de Prestar Contas",
+            "9.3. Dever de Probidade",
+            "9.4. Dever de Eficiência"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "03-T1-05",
+      "subject": "03",
+      "title": "Serviços Públicos",
+      "pages": 98,
+      "questions": 54,
+      "answer": 68,
+      "units": [
+        {
+          "start": 6,
+          "end": 14,
+          "headings": [
+            "Serviços Públicos",
+            "1. Conceito de Serviço Público",
+            "1.1. Critério Subjetivo ou Orgânico",
+            "1.2. Critério Material",
+            "1.3. Critério Formal",
+            "2. Titularidade dos Serviços Públicos",
+            "3. Formas de Prestação dos Serviços Públicos",
+            "4. Classificação",
+            "4.1. Quanto à Destinação",
+            "4.2. Quanto à Essencialidade"
+          ]
+        },
+        {
+          "start": 15,
+          "end": 22,
+          "headings": [
+            "4.3. Quanto à Adequação",
+            "4.4. Quanto à Exclusividade",
+            "5. Princípios (Serviço Público Adequado)",
+            "5.1. Regularidade",
+            "5.2. Continuidade",
+            "5.3. Eficiência",
+            "5.4. Seguridade",
+            "5.5. Atualidade",
+            "5.6. Generalidade",
+            "5.7. Cortesia",
+            "5.8. Modicidade de Tarifas",
+            "6. Concessão e Permissão de Serviço Público"
+          ]
+        },
+        {
+          "start": 23,
+          "end": 26,
+          "headings": [
+            "6.1. Diferenças entre Concessão e Permissão",
+            "6.2. Equilíbrio Econômico-Financeiro",
+            "6.3. Intervenção"
+          ]
+        },
+        {
+          "start": 27,
+          "end": 35,
+          "headings": [
+            "6.4. Licitação e Contrato"
+          ]
+        },
+        {
+          "start": 36,
+          "end": 44,
+          "headings": [
+            "6.5. O Usuário dos Serviços Públicos",
+            "7. Extinção da Concessão ou Permissão",
+            "7.1. Advento do Termo Contratual",
+            "7.2. Encampação",
+            "7.3. Caducidade",
+            "7.4. Rescisão",
+            "7.5. Anulação",
+            "7.6. Falência ou Extinção da Empresa",
+            "8. Autorização de Serviço Público"
+          ]
+        },
+        {
+          "start": 45,
+          "end": 48,
+          "headings": [
+            "9. Parcerias Público-Privadas (PPP)",
+            "9.1. Modalidades",
+            "9.2. Vedações à Celebração",
+            "9.3. Características das PPPs",
+            "9.4. Diretrizes, Cláusulas Contratuais e Garantias"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "03-T1-06",
+      "subject": "03",
+      "title": "Agentes Públicos",
+      "pages": 107,
+      "questions": 60,
+      "answer": 74,
+      "units": [
+        {
+          "start": 5,
+          "end": 13,
+          "headings": [
+            "Agentes Públicos",
+            "1. Conceito de Agentes Públicos",
+            "2. Classificações dos Agentes",
+            "2.1. Classificação de Hely Lopes Meirelles"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 20,
+          "headings": [
+            "2.2. Classificação de Maria Sylvia Zanella Di Pietro",
+            "3. Regime Jurídico",
+            "3.1. Regime Jurídico Estatutário",
+            "3.2. Regime Jurídico Celetista",
+            "4. Disposições Constitucionais sobre os Agentes Públicos",
+            "4.1. Servidores Públicos em Sentido Amplo e Restrito"
+          ]
+        },
+        {
+          "start": 21,
+          "end": 29,
+          "headings": [
+            "4.2. Acesso a Cargos, Empregos e Funções Públicas"
+          ]
+        },
+        {
+          "start": 30,
+          "end": 38,
+          "headings": [
+            "4.3. Estabilidade e Perda do Cargo Público",
+            "4.4. Remuneração dos Agentes Públicos",
+            "4.5. Teto Remuneratório"
+          ]
+        },
+        {
+          "start": 39,
+          "end": 44,
+          "headings": [
+            "4.6. Acumulação de Cargos, Empregos e Funções",
+            "4.7. Direito de Greve e de Associação Sindical",
+            "4.8. Mandato Eletivo"
+          ]
+        },
+        {
+          "start": 45,
+          "end": 52,
+          "headings": [
+            "4.9. Aposentadoria dos Servidores Públicos",
+            "4.10. Direitos Sociais Atribuídos aos Servidores"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "03-T1-07",
+      "subject": "03",
+      "title": "Lei 8429 - Improbidade Administrativa",
+      "pages": 93,
+      "questions": 60,
+      "answer": 69,
+      "units": [
+        {
+          "start": 5,
+          "end": 12,
+          "headings": [
+            "Lei n. 8.429/1992 – Improbidade Administrativa",
+            "1. Conceito de Improbidade e Disposições Constitucionais",
+            "1.1. Disposições Gerais",
+            "2. Sujeitos da Ação de Improbidade",
+            "2.1. Sujeitos Ativos"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 19,
+          "headings": [
+            "2.2. Sujeitos Passivos",
+            "3. Atos de Improbidade Administrativa",
+            "3.1. Atos que Importam Enriquecimento Ilícito",
+            "3.2. Atos que Causam Prejuízo ao Erário"
+          ]
+        },
+        {
+          "start": 20,
+          "end": 28,
+          "headings": [
+            "3.3. Atos que Atentam Contra os Princípios da Administração Pública",
+            "4. Características dos Atos de Improbidade Administrativa",
+            "5. Indisponibilidade dos Bens"
+          ]
+        },
+        {
+          "start": 29,
+          "end": 35,
+          "headings": [
+            "6. Penas Aplicáveis",
+            "7. Declaração de Bens",
+            "8. Procedimento Administrativo e Judicial"
+          ]
+        },
+        {
+          "start": 36,
+          "end": 43,
+          "headings": [
+            "8.1. Propositura da Ação"
+          ]
+        },
+        {
+          "start": 44,
+          "end": 49,
+          "headings": [
+            "9. Prescrição",
+            "10. Irretroatividade",
+            "11. Entendimentos Jurisprudenciais"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "03-T1-08",
+      "subject": "03",
+      "title": "Lei 12527 - Acesso à Informação",
+      "pages": 72,
+      "questions": 32,
+      "answer": 44,
+      "units": [
+        {
+          "start": 5,
+          "end": 8,
+          "headings": [
+            "Lei n. 12.527/2011 – Lei de Acesso à Informação",
+            "1. Introdução",
+            "2. Princípio da Publicidade e Base Constitucional"
+          ]
+        },
+        {
+          "start": 9,
+          "end": 14,
+          "headings": [
+            "3. Transparência Ativa e Passiva"
+          ]
+        },
+        {
+          "start": 15,
+          "end": 22,
+          "headings": [
+            "4. Prazo de Sigilo das Informações",
+            "5. Procedimento de Solicitação de Informações"
+          ]
+        },
+        {
+          "start": 23,
+          "end": 25,
+          "headings": [
+            "5.1. Responsabilidades e Sanções"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 91,
+      "key": "03-T1-09",
+      "subject": "03",
+      "title": "Lei 8112 - Estatuto dos Servidores",
+      "pages": 166,
+      "questions": 85,
+      "answer": 111,
+      "units": [
+        {
+          "start": 6,
+          "end": 14,
+          "headings": [
+            "Lei n. 8.112/1990 – Estatuto dos Servidores Públicos da União",
+            "1. Abrangência e Linha do Tempo",
+            "1.1. Concurso Público",
+            "1.2. Provimento"
+          ]
+        },
+        {
+          "start": 15,
+          "end": 23,
+          "headings": [
+            "1.3. Posse",
+            "1.4. Exercício",
+            "1.5. Estágio Probatório",
+            "1.6. Estabilidade"
+          ]
+        },
+        {
+          "start": 24,
+          "end": 32,
+          "headings": [
+            "1.7. Vacância",
+            "2. Remoção, Redistribuição e Substituição",
+            "2.1. Remoção",
+            "2.2. Redistribuição",
+            "2.3. Substituição"
+          ]
+        },
+        {
+          "start": 33,
+          "end": 40,
+          "headings": [
+            "3. Direitos e Vantagens",
+            "3.1. Vencimento e Remuneração",
+            "3.2. Indenizações"
+          ]
+        },
+        {
+          "start": 41,
+          "end": 47,
+          "headings": [
+            "3.3. Gratificações e Adicionais",
+            "3.4. Férias"
+          ]
+        },
+        {
+          "start": 48,
+          "end": 56,
+          "headings": [
+            "3.5. Licenças",
+            "3.6. Afastamentos",
+            "3.7. Concessões",
+            "3.8. Direito de Petição"
+          ]
+        },
+        {
+          "start": 57,
+          "end": 65,
+          "headings": [
+            "4. Regime Disciplinar",
+            "4.1. Deveres",
+            "4.2. Proibições",
+            "4.3. Acumulação de Cargos",
+            "4.4. Responsabilidades"
+          ]
+        },
+        {
+          "start": 66,
+          "end": 69,
+          "headings": [
+            "4.5. Penalidades"
+          ]
+        },
+        {
+          "start": 70,
+          "end": 78,
+          "headings": [
+            "5. Processo Administrativo Disciplinar"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "03-T1-10",
+      "subject": "03",
+      "title": "Código de Ética do Poder Executivo Federal",
+      "pages": 73,
+      "questions": 27,
+      "answer": 42,
+      "units": [
+        {
+          "start": 5,
+          "end": 13,
+          "headings": [
+            "Código de Ética dos Servidores do Poder Executivo Federal",
+            "1. Ética, Moral, Valores e Virtudes",
+            "2. A Importância da Ética no Serviço Público",
+            "3. Código de Ética",
+            "3.1. Regras Deontológicas"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 21,
+          "headings": [
+            "3.2. Deveres do Servidor Público",
+            "3.3. Vedações ao Servidor Público"
+          ]
+        },
+        {
+          "start": 22,
+          "end": 23,
+          "headings": [
+            "3.4. Comissões de Ética"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 31,
+      "key": "03-T1-11",
+      "subject": "03",
+      "title": "Lei 11813 - Conflito de Interesses",
+      "pages": 58,
+      "questions": 26,
+      "answer": 36,
+      "units": [
+        {
+          "start": 5,
+          "end": 11,
+          "headings": [
+            "Lei n. 11.813/2013 – Código de Conduta e Conflito de Interesses",
+            "1. Código de Conduta da Alta Administração Pública Federal",
+            "1.1. Finalidades e Campo de Aplicação",
+            "1.2. Regras Observáveis durante o Exercício da Atividade Pública",
+            "1.3. Obrigações Após o Desligamento do Cargo Público",
+            "1.4. Providências em Caso de Violação das Regras Éticas"
+          ]
+        },
+        {
+          "start": 12,
+          "end": 19,
+          "headings": [
+            "2. Tratamento de Conflito de Interesses",
+            "2.1. Disposições Gerais",
+            "2.2. Situações que Configuram Conflito de Interesse",
+            "2.3. Fiscalização e Avaliação do Conflito de Interesses",
+            "2.4. Disposições Finais"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "03-T2-01",
+      "subject": "03",
+      "title": "LGPD",
+      "pages": 162,
+      "questions": 64,
+      "answer": 87,
+      "units": [
+        {
+          "start": 4,
+          "end": 12,
+          "headings": [
+            "Lei n. 13.709/2018 – Lei Geral de Proteção de Dados Pessoais – LGPD",
+            "I – Introdução",
+            "II – Estrutura da LGPD",
+            "A. Capítulo 1. (Arts. 1º ao 6º)"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 21,
+          "headings": [
+            "A. Capítulo 1. (Arts. 1º ao 6º) (continuação)"
+          ]
+        },
+        {
+          "start": 22,
+          "end": 29,
+          "headings": [
+            "B. Capítulo 2. (Arts. 7º a 16)",
+            "C. Capítulo 3. (Arts. 17 a 22)",
+            "D. Capítulo 4. (Arts. 23 a 32)"
+          ]
+        },
+        {
+          "start": 30,
+          "end": 36,
+          "headings": [
+            "E. Capítulo 5. (Arts. 33 a 36)",
+            "F. Capítulo 6. (Arts. 37 a 45)",
+            "G. Capítulo 7. (Arts. 46 a 51)"
+          ]
+        },
+        {
+          "start": 37,
+          "end": 45,
+          "headings": [
+            "H. Capítulo 8. (Arts. 52 a 54)",
+            "I. Capítulo 9. (Arts. 55 a 59)"
+          ]
+        },
+        {
+          "start": 46,
+          "end": 47,
+          "headings": [
+            "J. Capítulo 10. (Arts. 60 a 65)"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 148,
+      "key": "04-01",
+      "subject": "04",
+      "title": "Contas Nacionais",
+      "pages": 207,
+      "questions": 66,
+      "answer": 120,
+      "units": [
+        {
+          "start": 5,
+          "end": 13,
+          "headings": [
+            "Contas Nacionais",
+            "1. Contabilidade Real Versus Contabilidade Nominal"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 18,
+          "headings": [
+            "1. Contabilidade Real Versus Contabilidade Nominal (continuação)"
+          ]
+        },
+        {
+          "start": 19,
+          "end": 24,
+          "headings": [
+            "2. Sistemas de Contas Nacionais (Referência 2010)"
+          ]
+        },
+        {
+          "start": 25,
+          "end": 33,
+          "headings": [
+            "3. Contas Nacionais",
+            "3.1. Tabela de Recursos e Usos (TRU)"
+          ]
+        },
+        {
+          "start": 34,
+          "end": 41,
+          "headings": [
+            "3.2. Contas Econômicas Integradas (CEI)"
+          ]
+        },
+        {
+          "start": 42,
+          "end": 50,
+          "headings": [
+            "4. Contas Nacionais e as Identidades Contábeis"
+          ]
+        },
+        {
+          "start": 51,
+          "end": 59,
+          "headings": [
+            "5. Matriz Insumo-Produto"
+          ]
+        },
+        {
+          "start": 60,
+          "end": 60,
+          "headings": [
+            "5. Matriz Insumo-Produto (continuação)"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 60,
+      "key": "04-02",
+      "subject": "04",
+      "title": "Agregados Monetários",
+      "pages": 76,
+      "questions": 23,
+      "answer": 41,
+      "units": [
+        {
+          "start": 5,
+          "end": 12,
+          "headings": [
+            "Agregados Monetários",
+            "Multiplicador Monetário"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 19,
+          "headings": [
+            "2. Teorias de Demanda por Moeda",
+            "3. Multiplicador Monetário"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 61,
+      "key": "04-03",
+      "subject": "04",
+      "title": "Balanço de Pagamentos",
+      "pages": 101,
+      "questions": 47,
+      "answer": 66,
+      "units": [
+        {
+          "start": 5,
+          "end": 11,
+          "headings": [
+            "Balanço de Pagamentos",
+            "1. Balanço de Pagamentos: Uma Contextualização",
+            "2. Balanço de Pagamentos: Conceitos Iniciais"
+          ]
+        },
+        {
+          "start": 12,
+          "end": 20,
+          "headings": [
+            "3. Balanço de Pagamentos: Estrutura Básica"
+          ]
+        },
+        {
+          "start": 21,
+          "end": 27,
+          "headings": [
+            "4. Exemplos de Lançamentos do Balanço de Pagamentos"
+          ]
+        },
+        {
+          "start": 28,
+          "end": 31,
+          "headings": [
+            "5. Saldo em Conta-Corrente e Posição Internacional de Investimento"
+          ]
+        },
+        {
+          "start": 32,
+          "end": 37,
+          "headings": [
+            "6. Principais Mudanças entre o BPM5 e o BPM6"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 57,
+      "key": "04-04",
+      "subject": "04",
+      "title": "Introdução à Microeconomia",
+      "pages": 86,
+      "questions": 33,
+      "answer": 49,
+      "units": [
+        {
+          "start": 5,
+          "end": 11,
+          "headings": [
+            "Introdução à Microeconomia",
+            "1. Introdução ao Conceito de Economia, Escassez e Escolha",
+            "2. Problemas Econômicos",
+            "3. Formas de Organização da Atividade Econômica"
+          ]
+        },
+        {
+          "start": 12,
+          "end": 16,
+          "headings": [
+            "4. Papel dos Preços e o Custo de Oportunidade"
+          ]
+        },
+        {
+          "start": 17,
+          "end": 25,
+          "headings": [
+            "5. Determinação das Curvas de Oferta e Demanda"
+          ]
+        },
+        {
+          "start": 26,
+          "end": 30,
+          "headings": [
+            "5. Determinação das Curvas de Oferta e Demanda (continuação)"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 57,
+      "key": "04-05",
+      "subject": "04",
+      "title": "Custo de Oportunidade",
+      "pages": 120,
+      "questions": 46,
+      "answer": 65,
+      "units": [
+        {
+          "start": 5,
+          "end": 12,
+          "headings": [
+            "Noções de Economia – Custo de Oportunidade",
+            "1. Papel dos Preços e o Custo de Oportunidade",
+            "das Possibilidades de Produção)"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 21,
+          "headings": [
+            "3. Determinação das Curvas de Oferta e Demanda"
+          ]
+        },
+        {
+          "start": 22,
+          "end": 30,
+          "headings": [
+            "3. Determinação das Curvas de Oferta e Demanda (continuação)"
+          ]
+        },
+        {
+          "start": 31,
+          "end": 39,
+          "headings": [
+            "3. Determinação das Curvas de Oferta e Demanda (continuação)"
+          ]
+        },
+        {
+          "start": 40,
+          "end": 40,
+          "headings": [
+            "3. Determinação das Curvas de Oferta e Demanda (continuação)"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "04-06",
+      "subject": "04",
+      "title": "Escassez",
+      "pages": 57,
+      "questions": 17,
+      "answer": 28,
+      "units": [
+        {
+          "start": 5,
+          "end": 12,
+          "headings": [
+            "Noções de Economia - Escassez",
+            "1. Conceitos muito Importantes: Economia, Escassez e Escolha",
+            "2. Conceitos muito Importantes: Problemas Econômicos",
+            "3. Formas de Organização da Atividade Econômica"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "headings": [
+            "4. Papel dos Preços e o Custo de Oportunidade"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 71,
+      "key": "04-07",
+      "subject": "04",
+      "title": "Monopólio",
+      "pages": 85,
+      "questions": 23,
+      "answer": 42,
+      "units": [
+        {
+          "start": 5,
+          "end": 12,
+          "headings": [
+            "Estrutura de Mercado – Monopólio",
+            "1. Estruturas de Mercado e Lucro",
+            "2. Concorrência Perfeita"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 19,
+          "headings": [
+            "3. Monopólio",
+            "4. Monopólio Natural"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 51,
+      "key": "04-08",
+      "subject": "04",
+      "title": "Oligopólio",
+      "pages": 71,
+      "questions": 24,
+      "answer": 41,
+      "units": [
+        {
+          "start": 5,
+          "end": 10,
+          "headings": [
+            "Estrutura de Mercado – Oligopólio",
+            "1. Custo Social do Monopólio e Regulação",
+            "2. Discriminação de Preço Monopolista",
+            "3. Concorrência Monopolística"
+          ]
+        },
+        {
+          "start": 11,
+          "end": 18,
+          "headings": [
+            "4. Oligopólio: Cournot, Bertrand e Stackelberg"
+          ]
+        },
+        {
+          "start": 19,
+          "end": 21,
+          "headings": [
+            "5. Modelo de Sweezy"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 84,
+      "key": "04-09",
+      "subject": "04",
+      "title": "Teoria do Consumidor - Parte I",
+      "pages": 100,
+      "questions": 30,
+      "answer": 50,
+      "units": [
+        {
+          "start": 5,
+          "end": 13,
+          "headings": [
+            "Teoria do Consumidor – Parte I",
+            "1. Teoria do Consumidor: Uma Introdução",
+            "2. Restrição Orçamentária"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 20,
+          "headings": [
+            "3. Preferências do Consumidor"
+          ]
+        },
+        {
+          "start": 21,
+          "end": 27,
+          "headings": [
+            "4. Tipos de Preferências do Consumidor"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "04-10",
+      "subject": "04",
+      "title": "Teoria do Consumidor - Parte II",
+      "pages": 106,
+      "questions": 33,
+      "answer": 52,
+      "units": [
+        {
+          "start": 5,
+          "end": 9,
+          "headings": [
+            "Teoria do Consumidor – Parte II",
+            "1. Utilidade"
+          ]
+        },
+        {
+          "start": 10,
+          "end": 16,
+          "headings": [
+            "2. Escolha do Consumidor"
+          ]
+        },
+        {
+          "start": 17,
+          "end": 24,
+          "headings": [
+            "3. Curva de Renda-Consumo, Curva de Engel e Curva de Preço-Consumo"
+          ]
+        },
+        {
+          "start": 25,
+          "end": 29,
+          "headings": [
+            "4. Efeito Renda e Efeito Substituição – Equação de Slutsky"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 64,
+      "key": "04-11",
+      "subject": "04",
+      "title": "Elasticidades",
+      "pages": 80,
+      "questions": 24,
+      "answer": 39,
+      "units": [
+        {
+          "start": 5,
+          "end": 13,
+          "headings": [
+            "Elasticidades",
+            "1. Conceito de Elasticidade",
+            "2. Elasticidade-Preço da Demanda"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 21,
+          "headings": [
+            "3. Elasticidade-Preço Cruzada da Demanda",
+            "4. Elasticidade-Renda da Demanda",
+            "5. Elasticidade-Preço da Oferta"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 40,
+      "key": "05-T1-01",
+      "subject": "05",
+      "title": "Inteligência Artificial",
+      "pages": 89,
+      "questions": 52,
+      "answer": 60,
+      "units": [
+        {
+          "start": 6,
+          "end": 13,
+          "headings": [
+            "Inteligência Artificial",
+            "Visão Geral da Inteligência Artificial (IA)",
+            "IA, IoT, Big Data",
+            "IA e a Ciência de Dados",
+            "IA nas Organizações"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 21,
+          "headings": [
+            "O Teste de Turing",
+            "Agente em IA: a Entidade Inteligente",
+            "Linha do Tempo e Evolução da IA ao Longo da História",
+            "Anos 50 e 60: Surgimento da IA e Primeiros Fundamentos",
+            "Anos 70 e 80: Era dos Sistemas Especialistas",
+            "Anos 90: IA Aplicada e Popularização",
+            "Anos 2000: Renascimento da IA com Aprendizado Profundo"
+          ]
+        },
+        {
+          "start": 22,
+          "end": 30,
+          "headings": [
+            "2020 – Presente: Ascensão dos Modelos Generativos",
+            "Estrutura da IA",
+            "Principais Ramos e Subcampos da Inteligência Artificial",
+            "Aprendizado de Máquina (Machine Learning)",
+            "Aprendizado Profundo (Deep Learning)",
+            "Processamento de Linguagem Natural (PLN)",
+            "Visão Computacional",
+            "Robótica Inteligente",
+            "Inteligência Computacional e Computação Cognitiva",
+            "Sistemas de Raciocínio e Sistemas Especialistas",
+            "IA Generativa",
+            "IA Forte versus IA Fraca",
+            "IA Forte (Inteligência Artificial Geral – AGI)",
+            "IA Fraca (Inteligência Artificial Estreita)"
+          ]
+        },
+        {
+          "start": 31,
+          "end": 37,
+          "headings": [
+            "A Importância de Prompts Bem Estruturados",
+            "Técnicas Avançadas para Engenharia de Prompts",
+            "Benefícios de uma Engenharia de Prompts Bem-sucedida",
+            "Governança e Ética na Inteligência Artificial",
+            "Princípios Fundamentais para a IA Responsável",
+            "Desafios Éticos e Implicações Sociais"
+          ]
+        },
+        {
+          "start": 38,
+          "end": 45,
+          "headings": [
+            "Promovendo uma IA Ética e Inclusiva: Diretrizes e Governança",
+            "Principais IAs Generativas",
+            "Modelos de Linguagem Abrangentes (LLMs)",
+            "Geradores de Imagem e Vídeo",
+            "Ferramentas de Suporte e Automação Generativa",
+            "Projeto de Lei n. 2.338/2023"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 8,
+      "key": "05-T1-02",
+      "subject": "05",
+      "title": "Processamento de Linguagem Natural",
+      "pages": 35,
+      "questions": 24,
+      "answer": 26,
+      "units": [
+        {
+          "start": 5,
+          "end": 12,
+          "headings": [
+            "Processamento de Linguagem Natural",
+            "Introdução",
+            "Níveis de Processamento de Linguagem Natural",
+            "Relacionamento da PLN com Aspectos da Comunicação Humana",
+            "Estágios da Análise no PLN",
+            "Tokenização",
+            "Análise Léxica",
+            "Análise Sintática",
+            "Análise Semântica",
+            "Análise Pragmática"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 19,
+          "headings": [
+            "Exemplo de Uso da PLN",
+            "Técnicas Relacionadas a PLN",
+            "Nuvens de Palavras",
+            "Modelos n-gramas",
+            "Gramáticas",
+            "Word Embedding",
+            "Modelagem de Tópicos"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 22,
+      "key": "05-T1-03",
+      "subject": "05",
+      "title": "Aprendizado de Máquina",
+      "pages": 57,
+      "questions": 35,
+      "answer": 40,
+      "units": [
+        {
+          "start": 6,
+          "end": 11,
+          "headings": [
+            "Aprendizado de Máquina",
+            "Visão Geral",
+            "Exemplos de Aplicações do Machine Learning",
+            "Tipos de Aprendizado de Máquina",
+            "Aprendizado Supervisionado",
+            "Aprendizado não Supervisionado",
+            "Aprendizado Semisupervisionado",
+            "Aprendizado por Reforço"
+          ]
+        },
+        {
+          "start": 12,
+          "end": 20,
+          "headings": [
+            "Overfitting (Sobreajuste) e Underfitting (Sub-Ajuste) em Machine Learning",
+            "Visão Geral dos Algoritmos de Machine Learning",
+            "Regressão Linear",
+            "Regressão Logística",
+            "Regressão Logística Binominal",
+            "Regressão Logística Ordinal",
+            "Regressão Logística Multinomial",
+            "Análise Discriminante Linear (LDA)",
+            "Árvores de Classificação e Regressão"
+          ]
+        },
+        {
+          "start": 21,
+          "end": 27,
+          "headings": [
+            "Naive Bayes",
+            "KNN (K-Nearest Neighbors – Algoritmo do Vizinho mais Próximo)",
+            "LVQ (Learning Vector Quantization)",
+            "SVM (Support Vector Machine)",
+            "Random Forest",
+            "Técnicas e Etapas de Construção do Modelo de Machine Learning"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "05-T1-04",
+      "subject": "05",
+      "title": "IA e Machine Learning",
+      "pages": 97,
+      "questions": 48,
+      "answer": 64,
+      "units": [
+        {
+          "start": 6,
+          "end": 13,
+          "headings": [
+            "IA e Machine Learning – Aprendizado de Máquina",
+            "1. Termos, Definições e Abreviaturas",
+            "2. Fundamentos de Inteligência Artificial e Aprendizado de Máquina",
+            "2.1. O Que é Inteligência Artificial (IA)?",
+            "2.2. O Que é Aprendizado de Máquina (Machine Learning – ML)?",
+            "2.3. Principais Paradigmas de Aprendizado"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 20,
+          "headings": [
+            "3. Modelos Preditivos",
+            "3.1. Fundamentos do Aprendizado Supervisionado",
+            "3.2. Tarefas de Aprendizado Supervisionado",
+            "3.3. Diferenciação entre Classificação e Regressão",
+            "4. Modelos Descritivos",
+            "4.1. Fundamentos do Aprendizado Não Supervisionado"
+          ]
+        },
+        {
+          "start": 21,
+          "end": 29,
+          "headings": [
+            "4.2. Tarefas de Aprendizado Não Supervisionado",
+            "4.3. Diferenciação entre Agrupamento e Classificação",
+            "5. Avaliação de Modelos",
+            "5.1. Importância da Avaliação",
+            "5.2. Divisão de Dados",
+            "5.3. Técnicas de Validação",
+            "5.4. Hiperparâmetros"
+          ]
+        },
+        {
+          "start": 30,
+          "end": 38,
+          "headings": [
+            "6. Overfitting e Underfitting",
+            "6.1. Overfitting (Sobreajuste)",
+            "6.2. Underfitting (Subajuste)",
+            "6.3. Equilíbrio entre Overfitting e Underfitting",
+            "7. Métricas de Avaliação",
+            "7.1. Introdução às Métricas de Avaliação",
+            "7.2. Matriz de Confusão (Confusion Matrix)",
+            "7.3. Acurácia (Accuracy)"
+          ]
+        },
+        {
+          "start": 39,
+          "end": 44,
+          "headings": [
+            "7.4. Precisão (Precision)",
+            "7.5. Recall (Sensibilidade/Cobertura)",
+            "7.6. Trade-off entre Precisão e Recall",
+            "7.7. F1-Score (Média Harmônica)",
+            "7.8. Curva ROC (Receiver Operating Characteristic)",
+            "7.9. Comparação de Métricas"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 14,
+      "key": "05-T1-05",
+      "subject": "05",
+      "title": "Ciência de Dados",
+      "pages": 114,
+      "questions": 89,
+      "answer": 95,
+      "units": [
+        {
+          "start": 5,
+          "end": 13,
+          "headings": [
+            "Análise da Banca FGV",
+            "Ciência de Dados",
+            "Banco de Dados"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 21,
+          "headings": [
+            "Banco de Dados (continuação)"
+          ]
+        },
+        {
+          "start": 22,
+          "end": 30,
+          "headings": [
+            "Álgebra Relacional, Normalização, SQL"
+          ]
+        },
+        {
+          "start": 31,
+          "end": 38,
+          "headings": [
+            "Álgebra Relacional, Normalização, SQL (continuação)"
+          ]
+        },
+        {
+          "start": 39,
+          "end": 44,
+          "headings": [
+            "Big Data",
+            "NoSQL (Not Only SQL – Não Só SQL)"
+          ]
+        },
+        {
+          "start": 45,
+          "end": 50,
+          "headings": [
+            "Banco de Dados NoSQL"
+          ]
+        },
+        {
+          "start": 51,
+          "end": 59,
+          "headings": [
+            "Data Warehousing e Tópicos Relacionados"
+          ]
+        },
+        {
+          "start": 60,
+          "end": 68,
+          "headings": [
+            "Data Warehousing e Tópicos Relacionados (continuação)"
+          ]
+        },
+        {
+          "start": 69,
+          "end": 74,
+          "headings": [
+            "Mineração de Dados",
+            "Linguagem R"
+          ]
+        },
+        {
+          "start": 75,
+          "end": 82,
+          "headings": [
+            "Linguagem Python",
+            "Aprendizado de Máquina (Machine Learning)"
+          ]
+        },
+        {
+          "start": 83,
+          "end": 88,
+          "headings": [
+            "Tratamento de Dados",
+            "Processamento de Linguagem Natural"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 47,
+      "key": "05-T2-01",
+      "subject": "06",
+      "title": "NIST Cybersecurity Framework e CIS Controls",
+      "pages": 100,
+      "questions": 58,
+      "answer": 69,
+      "units": [
+        {
+          "start": 5,
+          "end": 13,
+          "headings": [
+            "Segurança da Informação: NIST Cybersecurity Framework e CIS Controls",
+            "1. MITRE ATT&CK",
+            "1.1. Componentes Principais do MITRE ATT&CK",
+            "1.2. Domínios Tecnológicos do ATT&CK",
+            "1.3. Táticas da Matriz ATT&CK para Enterprise"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 22,
+          "headings": [
+            "1.4. Aplicações Práticas do MITRE ATT&CK"
+          ]
+        },
+        {
+          "start": 23,
+          "end": 31,
+          "headings": [
+            "2. NIST Cybersecurity Framework (CSF)",
+            "2.1. Objetivo e Público-Alvo",
+            "2.2. O que É o Framework Core?"
+          ]
+        },
+        {
+          "start": 32,
+          "end": 35,
+          "headings": [
+            "2.3. Framework Implementation Tiers (Níveis de Implementação)",
+            "2.4. Framework Profile (Perfil)"
+          ]
+        },
+        {
+          "start": 36,
+          "end": 44,
+          "headings": [
+            "3. CIS Controls",
+            "3.1. Estrutura dos 18 Controles"
+          ]
+        },
+        {
+          "start": 45,
+          "end": 52,
+          "headings": [
+            "3.2. Implementation Groups (IG1, IG2, IG3)",
+            "3.3. Guia Complementar de Privacidade"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 30,
+      "key": "06-T1-01",
+      "subject": "06",
+      "title": "Gestão de Identidade e Acesso",
+      "pages": 48,
+      "questions": 28,
+      "answer": 33,
+      "units": [
+        {
+          "start": 6,
+          "end": 13,
+          "headings": [
+            "Gestão de Identidade e Acesso",
+            "1. Introdução ao Gerenciamento de Acesso e Identidade",
+            "1.1. Definição e Importância",
+            "1.2. Componentes Principais",
+            "1.3. Conceitos de Identidade, Autenticação e Autorização",
+            "2. Modelos de Controle de Acesso",
+            "2.1. Controle de Acesso Discricionário (DAC)",
+            "2.2. Controle de Acesso Obrigatório (MAC)",
+            "2.3. Controle de Acesso Baseado em Função (RBAC)",
+            "2.4. Controle de Acesso Baseado em Atributos (ABAC)",
+            "3. Tecnologias de Autenticação",
+            "3.1. Senhas e PINs"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 22,
+          "headings": [
+            "3.2. Autenticação de Dois Fatores (2FA)",
+            "3.3. Autenticação Biométrica",
+            "3.4. Certificados Digitais e PKI",
+            "4. Protocolos de Autenticação e Autorização",
+            "4.1. LDAP",
+            "4.2. SAML",
+            "4.3. OAuth 2.0",
+            "4.4. OpenID Connect",
+            "5. Single Sign-On (SSO)",
+            "5.1. Conceito e Funcionamento",
+            "5.2. Vantagens e Desvantagens",
+            "5.3. Federação",
+            "5.4. Implementação Prática",
+            "6. Gestão de Identidades",
+            "6.1. Ciclo de Vida da Identidade",
+            "6.2. Provisionamento e Desprovisionamento",
+            "6.3. Sincronização de Identidades",
+            "7. Governança de Acesso",
+            "7.1. Políticas de Acesso",
+            "7.2. Auditoria e Conformidade",
+            "7.3. Ferramentas de Gerenciamento de Acesso e Identidade",
+            "8. Tendências e Inovações",
+            "8.1. Identidade como Serviço (IDaaS)",
+            "8.2. Blockchain para Identidade"
+          ]
+        },
+        {
+          "start": 23,
+          "end": 23,
+          "headings": [
+            "8.3. Futuro do Gerenciamento de Identidade"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "06-T1-02",
+      "subject": "06",
+      "title": "Segurança da Informação",
+      "pages": 107,
+      "questions": 51,
+      "answer": 65,
+      "units": [
+        {
+          "start": 7,
+          "end": 12,
+          "headings": [
+            "Segurança da Informação",
+            "Conceitos Gerais de Segurança da Informação",
+            "O que é Segurança?",
+            "Ativos de Segurança",
+            "Vulnerabilidades de Segurança",
+            "Ameaças à Segurança",
+            "Riscos",
+            "Cibersegurança",
+            "Controles Lógicos x Controles Físicos",
+            "Ciclo da Segurança"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 21,
+          "headings": [
+            "Princípios ou Atributos Básicos da Segurança da Informação",
+            "Malwares (Softwares Maliciosos)",
+            "Vírus",
+            "Worms"
+          ]
+        },
+        {
+          "start": 22,
+          "end": 30,
+          "headings": [
+            "Bots (“Robôs”)",
+            "Trojan Horse (Cavalo de Troia)",
+            "Exploits",
+            "Spyware",
+            "Ransomware (Pede Resgate!)",
+            "Backdoors (Abre Portas!)",
+            "Fraudware)",
+            "Doxware (Ameaça Divulgar Informações Se Não For Pago o Resgate)",
+            "Bolware (Vírus de Boleto)",
+            "Rootkit (Busca Alterar a Ação do Sistema Operacional!)"
+          ]
+        },
+        {
+          "start": 31,
+          "end": 39,
+          "headings": [
+            "Crack (Quebra Senhas e Licenças de Softwares)",
+            "Sniffers (Farejadores ou Capturadores de Pacotes)",
+            "APT (Advanced Persistent Threat – Ameaça Persistente Avançada)",
+            "Principais Golpes Aplicados na Internet",
+            "Hoaxes (Boatos)",
+            "Engenharia Social",
+            "Phishing, Scam ou Phishing Scam",
+            "Spear Phishing",
+            "Pharming",
+            "Golpe de Sextorsão",
+            "Ataques na Internet",
+            "Interceptação de Tráfego (Sniffing)",
+            "Denial of Service (DoS)"
+          ]
+        },
+        {
+          "start": 40,
+          "end": 43,
+          "headings": [
+            "Distributed Denial of Service (DDoS) – São os Ataques Coordenados!",
+            "Smurf",
+            "Ataques de Amplificação",
+            "Ataques Fileless, ou “Sem Arquivo”",
+            "Ataque de Força Bruta (Brute Force)",
+            "Pichação ou Desfiguração de Página (Defacement)",
+            "Spoofing",
+            "Varredura em Redes, ou Scan",
+            "Session Hijacking (Sequestro de Sessão)",
+            "Cross Site Request Forgery (XSRF)"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 39,
+      "key": "06-T1-03",
+      "subject": "06",
+      "title": "Criptografia",
+      "pages": 75,
+      "questions": 28,
+      "answer": 40,
+      "units": [
+        {
+          "start": 4,
+          "end": 12,
+          "headings": [
+            "Segurança da Informação: Criptografia",
+            "Noções sobre Criptografia",
+            "Criptografia de Chave Simétrica",
+            "Criptografia de Chave Assimétrica",
+            "Características dos Principais Protocolos Criptográficos",
+            "Hashes Criptográficos",
+            "Assinatura Digital",
+            "Entendendo os Componentes da Infraestrutura de Chaves Públicas (ICP)"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 20,
+          "headings": [
+            "Autoridade de Registro (AR)",
+            "Certificado Digital",
+            "Emissão de um Certificado Digital",
+            "Certificação Digital",
+            "PIN e PUK"
+          ]
+        },
+        {
+          "start": 21,
+          "end": 25,
+          "headings": [
+            "Esteganografia",
+            "Segurança em Conexões Web"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 62,
+      "key": "06-T1-04",
+      "subject": "06",
+      "title": "Procedimentos de Segurança",
+      "pages": 125,
+      "questions": 71,
+      "answer": 85,
+      "units": [
+        {
+          "start": 5,
+          "end": 10,
+          "headings": [
+            "Procedimentos de Segurança",
+            "1. Adotar Estratégias para Redução de Spams",
+            "2. Cuidados com Contas e Senhas",
+            "3. Política de Segurança da Informação (PSI)",
+            "4. Cuidados com Malware"
+          ]
+        },
+        {
+          "start": 11,
+          "end": 17,
+          "headings": [
+            "5. Backup (Cópia de Segurança)",
+            "6. Autenticação"
+          ]
+        },
+        {
+          "start": 18,
+          "end": 22,
+          "headings": [
+            "7. Plano de Segurança da Informação",
+            "8. Classificação das Informações"
+          ]
+        },
+        {
+          "start": 23,
+          "end": 31,
+          "headings": [
+            "9. Aplicativos e Mecanismos de Segurança"
+          ]
+        },
+        {
+          "start": 32,
+          "end": 40,
+          "headings": [
+            "9. Aplicativos e Mecanismos de Segurança (continuação)"
+          ]
+        },
+        {
+          "start": 41,
+          "end": 49,
+          "headings": [
+            "9. Aplicativos e Mecanismos de Segurança (continuação)"
+          ]
+        },
+        {
+          "start": 50,
+          "end": 58,
+          "headings": [
+            "9. Aplicativos e Mecanismos de Segurança (continuação)"
+          ]
+        },
+        {
+          "start": 59,
+          "end": 61,
+          "headings": [
+            "9. Aplicativos e Mecanismos de Segurança (continuação)"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 42,
+      "key": "06-T1-05",
+      "subject": "06",
+      "title": "LGPD",
+      "pages": 90,
+      "questions": 50,
+      "answer": 60,
+      "units": [
+        {
+          "start": 6,
+          "end": 13,
+          "headings": [
+            "Lei Geral de Proteção de Dados Pessoais – LGPD",
+            "Capítulo I – Das Disposições Preliminares"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 21,
+          "headings": [
+            "Capítulo II – Do Tratamento de Dados Pessoais",
+            "Seção I – Dos Requisitos para o Tratamento de Dados Pessoais",
+            "Seção II – Do Tratamento de Dados Pessoais Sensíveis",
+            "Seção III – Do Tratamento de Dados Pessoais de Crianças e de Adolescentes",
+            "Seção IV – Do Término do Tratamento de Dados"
+          ]
+        },
+        {
+          "start": 22,
+          "end": 30,
+          "headings": [
+            "Capítulo III – Dos Direitos do Titular",
+            "Capítulo IV – Do Tratamento de Dados Pessoais pelo Poder Público",
+            "Seção I – Das Regras",
+            "Seção II – Da Responsabilidade",
+            "Capítulo V – Da Transferência Internacional de Dados",
+            "Capítulo VI – Dos Agentes de Tratamento de Dados Pessoais",
+            "Seção I – Do Controlador e do Operador",
+            "Seção II – Do Encarregado pelo Tratamento de Dados Pessoais",
+            "Seção III – Da Responsabilidade e do Ressarcimento de Danos"
+          ]
+        },
+        {
+          "start": 31,
+          "end": 39,
+          "headings": [
+            "Capítulo VII – Da Segurança e das Boas Práticas",
+            "Seção I – Da Segurança e do Sigilo de Dados",
+            "Seção II – Das Boas Práticas e da Governança",
+            "Capítulo VIII – Da Fiscalização",
+            "Seção I – Das Sanções Administrativas",
+            "Conselho Nacional de Proteção de Dados Pessoais e da Privacidade",
+            "Seção I – Da Autoridade Nacional de Proteção de Dados (ANPD)"
+          ]
+        },
+        {
+          "start": 40,
+          "end": 42,
+          "headings": [
+            "Privacidade",
+            "Capítulo X – Disposições Finais e Transitórias"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 35,
+      "key": "06-T1-06",
+      "subject": "06",
+      "title": "Lei de Acesso à Informação",
+      "pages": 57,
+      "questions": 37,
+      "answer": 55,
+      "units": [
+        {
+          "start": 4,
+          "end": 12,
+          "headings": [
+            "Lei de Acesso à Informação"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 17,
+          "headings": [
+            "Lei de Acesso à Informação (continuação)"
+          ]
+        },
+        {
+          "start": 18,
+          "end": 26,
+          "headings": [
+            "Legislação Seca"
+          ]
+        },
+        {
+          "start": 27,
+          "end": 32,
+          "headings": [
+            "Legislação Seca (continuação)"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 52,
+      "key": "06-T1-07",
+      "subject": "06",
+      "title": "OWASP Top 10",
+      "pages": 73,
+      "questions": 38,
+      "answer": 48,
+      "units": [
+        {
+          "start": 6,
+          "end": 14,
+          "headings": [
+            "OWASP Top 10: 2025",
+            "1. O Que É OWASP?",
+            "2. O Que É OWASP Top 10?",
+            "3. Desenvolvimento Seguro com Foco em OWASP Top 10: 2025",
+            "4. Categorias Detalhadas no OWASP Top 10: 2025",
+            "4.1. A01:2025 – Controle de Acesso Quebrado (Broken Access Control)",
+            "4.2. A02:2025 – Configuração Insegura (Security Misconfiguration)",
+            "Supply Chain Failure)",
+            "4.4. A04:2025 – Falhas Criptográficas (Cryptographic Failures)",
+            "4.5. A05:2025 – Injeção (Injection)",
+            "4.6. A06:2025 – Design Inseguro (Insecure Design)",
+            "4.7. A07:2025 – Falhas de Autenticação (Authentication Failures)"
+          ]
+        },
+        {
+          "start": 15,
+          "end": 23,
+          "headings": [
+            "Data Integrity Failures)",
+            "And Alerting Failures)",
+            "Of Exceptional Conditions)",
+            "5. Lista de Verificação de Práticas de Programação Segura",
+            "5.1. Validação dos Dados de Entrada",
+            "5.2. Codificação de Dados de Saída",
+            "5.3. Autenticação e Gestão de Credenciais",
+            "5.4. Gestão de Sessões",
+            "5.5. Controle de Acessos",
+            "5.6. Práticas de Criptografia",
+            "5.7. Tratamento de Erros e Log"
+          ]
+        },
+        {
+          "start": 24,
+          "end": 30,
+          "headings": [
+            "5.8. Proteção de Dados",
+            "5.9. Segurança nas Comunicações",
+            "5.10. Configuração do Sistema",
+            "5.11. Segurança em Banco de Dados",
+            "5.12. Gestão de Arquivos",
+            "5.13. Gestão de Memória",
+            "5.14. Práticas Gerais de Programação"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "06-T2-01",
+      "subject": "06",
+      "title": "OWASP",
+      "pages": 91,
+      "questions": 35,
+      "answer": 51,
+      "units": [
+        {
+          "start": 5,
+          "end": 10,
+          "headings": [
+            "OWASP",
+            "OWASP – Open Worldwide Application Security Project",
+            "O que É a OWASP?",
+            "OWASP Top 10"
+          ]
+        },
+        {
+          "start": 11,
+          "end": 18,
+          "headings": [
+            "OWASP API Security Top 10 (2023)",
+            "OWASP SAMM (Software Assurance Maturity Model)"
+          ]
+        },
+        {
+          "start": 19,
+          "end": 25,
+          "headings": [
+            "Práticas Recomendadas pela OWASP",
+            "OWASP Testing Guide (WSTG)"
+          ]
+        },
+        {
+          "start": 26,
+          "end": 32,
+          "headings": [
+            "Ferramentas OWASP Mencionadas",
+            "Diferenças OWASP Top 10 vs SAMM"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "07-T1-01",
+      "subject": "07",
+      "title": "Linguagem Java",
+      "pages": 128,
+      "questions": 69,
+      "answer": 87,
+      "units": [
+        {
+          "start": 6,
+          "end": 14,
+          "headings": [
+            "Linguagem Java",
+            "1. Termos, Definições e Abreviaturas",
+            "2. Introdução ao Java",
+            "2.1. História",
+            "2.2. Características Principais",
+            "2.3. Funcionamento da JVM, Bytecode e Garbage Collector"
+          ]
+        },
+        {
+          "start": 15,
+          "end": 23,
+          "headings": [
+            "2.4. Ambiente de Desenvolvimento",
+            "2.5. Sintaxe Básica da Linguagem",
+            "3. Fundamentos da Linguagem",
+            "3.1. Variáveis e Tipos de Dados",
+            "3.2. Declaração e Inicialização de Variáveis",
+            "3.3. Operadores"
+          ]
+        },
+        {
+          "start": 24,
+          "end": 31,
+          "headings": [
+            "3.4. Entrada e Saída de Dados",
+            "4. Estruturas de Controle",
+            "4.1. Estruturas Condicionais",
+            "4.2. Estruturas de Repetição",
+            "4.3. Comandos de Controle de Fluxo"
+          ]
+        },
+        {
+          "start": 32,
+          "end": 39,
+          "headings": [
+            "5. Funções e Modularização",
+            "5.1. Definição e Chamada de Métodos",
+            "5.2. Parâmetros e Retorno de Métodos",
+            "5.3. Sobrecarga de Métodos",
+            "5.4. Escopo de Variáveis",
+            "6. Estruturas de Dados Básicas",
+            "6.1. Arrays"
+          ]
+        },
+        {
+          "start": 40,
+          "end": 46,
+          "headings": [
+            "6.2. Strings",
+            "6.3. Coleções (ArrayList)",
+            "7. Programação Orientada a Objetos (POO)",
+            "7.1. Conceitos Fundamentais"
+          ]
+        },
+        {
+          "start": 47,
+          "end": 54,
+          "headings": [
+            "7.2. Encapsulamento",
+            "7.3. Herança",
+            "7.4. Polimorfismo",
+            "7.5. Classes e Métodos Abstratos"
+          ]
+        },
+        {
+          "start": 55,
+          "end": 62,
+          "headings": [
+            "7.6. Interfaces",
+            "8. Tratamento de Exceções",
+            "8.1. Conceito",
+            "8.2. Blocos try-catch",
+            "8.3. Lançamento de Exceções",
+            "8.4. Exceções Comuns"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "07-T1-02",
+      "subject": "07",
+      "title": "Linguagem Python",
+      "pages": 76,
+      "questions": 33,
+      "answer": 44,
+      "units": [
+        {
+          "start": 5,
+          "end": 9,
+          "headings": [
+            "Linguagem Python",
+            "1. O que É o Python?",
+            "2. Características Principais da Linguagem",
+            "3. Sintaxe do Python",
+            "4. Indentação (ou Recuo)",
+            "5. Comentários e Docstrings"
+          ]
+        },
+        {
+          "start": 10,
+          "end": 18,
+          "headings": [
+            "6. Conhecendo Variáveis e Constantes",
+            "7. Conversões e Casting de Tipos de Dados em Python",
+            "8. Operadores",
+            "9. Strings",
+            "10. Coleções"
+          ]
+        },
+        {
+          "start": 19,
+          "end": 25,
+          "headings": [
+            "11. Lista",
+            "12. Dispersões (ou Dicionários)",
+            "13. Estruturas de Decisão",
+            "14. Estruturas de Repetição",
+            "15. Funções"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "07-T1-03",
+      "subject": "07",
+      "title": "Bibliotecas do Python",
+      "pages": 302,
+      "questions": 239,
+      "answer": 256,
+      "units": [
+        {
+          "start": 5,
+          "end": 8,
+          "headings": [
+            "Bibliotecas do Python",
+            "1. Introdução",
+            "1.1. O que É Python?"
+          ]
+        },
+        {
+          "start": 9,
+          "end": 17,
+          "headings": [
+            "1.2. A Biblioteca Padrão do Python (Standard Library)"
+          ]
+        },
+        {
+          "start": 18,
+          "end": 26,
+          "headings": [
+            "1.2. A Biblioteca Padrão do Python (Standard Library) (continuação)"
+          ]
+        },
+        {
+          "start": 27,
+          "end": 35,
+          "headings": [
+            "2. Bibliotecas de Análise e Ciências de Dados",
+            "2.1. NumPy (Numerical Python)"
+          ]
+        },
+        {
+          "start": 36,
+          "end": 42,
+          "headings": [
+            "2.1. NumPy (Numerical Python) (continuação)"
+          ]
+        },
+        {
+          "start": 43,
+          "end": 51,
+          "headings": [
+            "2.2. Pandas (Python Data Analysis Library)"
+          ]
+        },
+        {
+          "start": 52,
+          "end": 60,
+          "headings": [
+            "2.2. Pandas (Python Data Analysis Library) (continuação)"
+          ]
+        },
+        {
+          "start": 61,
+          "end": 69,
+          "headings": [
+            "2.3. SciPy (Scientific Python)"
+          ]
+        },
+        {
+          "start": 70,
+          "end": 77,
+          "headings": [
+            "2.3. SciPy (Scientific Python) (continuação)"
+          ]
+        },
+        {
+          "start": 78,
+          "end": 86,
+          "headings": [
+            "2.4. PySpark"
+          ]
+        },
+        {
+          "start": 87,
+          "end": 95,
+          "headings": [
+            "2.4. PySpark (continuação)"
+          ]
+        },
+        {
+          "start": 96,
+          "end": 104,
+          "headings": [
+            "3. Bibliotecas de Machine Learning e Inteligência Artificial",
+            "3.1. Scikit-learn"
+          ]
+        },
+        {
+          "start": 105,
+          "end": 110,
+          "headings": [
+            "3.2. TensorFlow"
+          ]
+        },
+        {
+          "start": 111,
+          "end": 116,
+          "headings": [
+            "3.3. Keras"
+          ]
+        },
+        {
+          "start": 117,
+          "end": 124,
+          "headings": [
+            "3.4. PyTorch"
+          ]
+        },
+        {
+          "start": 125,
+          "end": 130,
+          "headings": [
+            "3.5. NLTK (Natural Language Toolkit)"
+          ]
+        },
+        {
+          "start": 131,
+          "end": 139,
+          "headings": [
+            "3.6. spaCy",
+            "4. Outras Bibliotecas do Python"
+          ]
+        },
+        {
+          "start": 140,
+          "end": 148,
+          "headings": [
+            "4.1. Bibliotecas de Visualização de Dados"
+          ]
+        },
+        {
+          "start": 149,
+          "end": 157,
+          "headings": [
+            "4.1. Bibliotecas de Visualização de Dados (continuação)"
+          ]
+        },
+        {
+          "start": 158,
+          "end": 166,
+          "headings": [
+            "4.2. Bibliotecas de Desenvolvimento Web e APIs"
+          ]
+        },
+        {
+          "start": 167,
+          "end": 175,
+          "headings": [
+            "4.2. Bibliotecas de Desenvolvimento Web e APIs (continuação)"
+          ]
+        },
+        {
+          "start": 176,
+          "end": 184,
+          "headings": [
+            "4.2. Bibliotecas de Desenvolvimento Web e APIs (continuação)"
+          ]
+        },
+        {
+          "start": 185,
+          "end": 193,
+          "headings": [
+            "4.2. Bibliotecas de Desenvolvimento Web e APIs (continuação)"
+          ]
+        },
+        {
+          "start": 194,
+          "end": 202,
+          "headings": [
+            "4.3. Bibliotecas de Automação e Raspagem de Dados"
+          ]
+        },
+        {
+          "start": 203,
+          "end": 211,
+          "headings": [
+            "4.3. Bibliotecas de Automação e Raspagem de Dados (continuação)"
+          ]
+        },
+        {
+          "start": 212,
+          "end": 215,
+          "headings": [
+            "4.3. Bibliotecas de Automação e Raspagem de Dados (continuação)"
+          ]
+        },
+        {
+          "start": 216,
+          "end": 224,
+          "headings": [
+            "4.4. Bibliotecas de Testes de Software"
+          ]
+        },
+        {
+          "start": 225,
+          "end": 230,
+          "headings": [
+            "4.4. Bibliotecas de Testes de Software (continuação)"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 30,
+      "key": "07-T1-04",
+      "subject": "07",
+      "title": "Testes de Software",
+      "pages": 44,
+      "questions": 22,
+      "answer": 28,
+      "units": [
+        {
+          "start": 5,
+          "end": 9,
+          "headings": [
+            "Testes de Software",
+            "Visão Geral sobre os Testes de Software",
+            "Verificação e Validação",
+            "Defeitos, Erros e Falhas",
+            "Defeitos no Desenvolvimento de Software"
+          ]
+        },
+        {
+          "start": 10,
+          "end": 18,
+          "headings": [
+            "Principais Níveis de Teste de Software (Quando Testar)",
+            "Técnicas de Teste de Software (Como Testar)",
+            "Tipos de Teste de Software (O Que Testar)",
+            "Exemplos de Artefatos Produzidos no Processo de Teste"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 30,
+      "key": "07-T1-05",
+      "subject": "07",
+      "title": "DevOps e DevSecOps",
+      "pages": 43,
+      "questions": 25,
+      "answer": 29,
+      "units": [
+        {
+          "start": 5,
+          "end": 13,
+          "headings": [
+            "DevOps e DevSecOps",
+            "DevOps",
+            "Principais Características",
+            "Benefícios Proporcionados pelo DevOps",
+            "Práticas Relacionadas ao DevOps"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 19,
+          "headings": [
+            "Ferramentas Utilizadas no DevOps",
+            "DevSecOps"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 48,
+      "key": "07-T1-06",
+      "subject": "07",
+      "title": "Web Services",
+      "pages": 67,
+      "questions": 29,
+      "answer": 39,
+      "units": [
+        {
+          "start": 4,
+          "end": 12,
+          "headings": [
+            "Web Services. Padrões XML, XSLT, UDDI, WSDL, SOAP, REST e JSON",
+            "XML (Extensible Markup Language)",
+            "Web Services",
+            "UDDI (Universal Description, Discovery and Integration)"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 21,
+          "headings": [
+            "WSDL (Web Services Description Language)",
+            "SOAP (Simple Object Access Protocol)",
+            "CORBA (Common Object Request Broker Architecture)",
+            "Arquitetura Orientada a Serviço (SOA)",
+            "REST (Representational State Transfer)"
+          ]
+        },
+        {
+          "start": 22,
+          "end": 22,
+          "headings": [
+            "Aplicação Web"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "07-T2-01",
+      "subject": "07",
+      "title": "Desenvolvimento Seguro",
+      "pages": 86,
+      "questions": 35,
+      "answer": 50,
+      "units": [
+        {
+          "start": 5,
+          "end": 13,
+          "headings": [
+            "Práticas de Desenvolvimento Seguro",
+            "Introdução",
+            "O Ciclo de Vida de Desenvolvimento Seguro (SSDLC)",
+            "Fases Essenciais do SSDLC"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 17,
+          "headings": [
+            "Testes de Segurança de Aplicação (AST)"
+          ]
+        },
+        {
+          "start": 18,
+          "end": 25,
+          "headings": [
+            "Princípios e Práticas Essenciais de Segurança"
+          ]
+        },
+        {
+          "start": 26,
+          "end": 31,
+          "headings": [
+            "Vulnerabilidades, Ataques e Defesas"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "07-T2-02",
+      "subject": "07",
+      "title": "Servidores HTTP",
+      "pages": 73,
+      "questions": 23,
+      "answer": 38,
+      "units": [
+        {
+          "start": 5,
+          "end": 13,
+          "headings": [
+            "Servidores HTTP",
+            "Introdução aos Servidores HTTP",
+            "Principais Componentes e Arquivos de Configuração",
+            "Apache HTTP Server",
+            "NGINX",
+            "IIS (Internet Information Services)",
+            "Virtual Hosts",
+            "Métodos HTTP: GET e POST",
+            "Códigos de Status HTTP",
+            "Acesso ao Servidor Localmente: Endereço de Loopback (127.0.0.1)",
+            "Balanceamento de Carga e Proxy Reverso",
+            "Balanceamento de Carga (Load Balancing)"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 20,
+          "headings": [
+            "Proxy Reverso",
+            "Logs de Acesso",
+            "Cache e Cookies",
+            "Cache",
+            "Cookie",
+            "Portas e Serviços Relacionados",
+            "Comparação entre Servidores Web: Apache, NGINX e IIS",
+            "Casos de Uso Comuns"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "07-T2-03",
+      "subject": "07",
+      "title": "Interoperabilidade",
+      "pages": 99,
+      "questions": 56,
+      "answer": 68,
+      "units": [
+        {
+          "start": 5,
+          "end": 9,
+          "headings": [
+            "Interoperabilidade - REST, SOAP, WebSocket, Webhook, gRPC, WebRTC e GraphQL",
+            "SOAP (Simple Object Access Protocol)"
+          ]
+        },
+        {
+          "start": 10,
+          "end": 17,
+          "headings": [
+            "REST (Representational State Transfer)"
+          ]
+        },
+        {
+          "start": 18,
+          "end": 24,
+          "headings": [
+            "SOAP vs. REST: Comparativo"
+          ]
+        },
+        {
+          "start": 25,
+          "end": 33,
+          "headings": [
+            "GraphQL"
+          ]
+        },
+        {
+          "start": 34,
+          "end": 38,
+          "headings": [
+            "WebSocket"
+          ]
+        },
+        {
+          "start": 39,
+          "end": 45,
+          "headings": [
+            "gRPC (Google Remote Procedure Call)"
+          ]
+        },
+        {
+          "start": 46,
+          "end": 51,
+          "headings": [
+            "WebRTC (Web Real-Time Communication)"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 45,
+      "key": "07-T2-04",
+      "subject": "07",
+      "title": "Cliente-Servidor e REST",
+      "pages": 73,
+      "questions": 25,
+      "answer": 40,
+      "units": [
+        {
+          "start": 5,
+          "end": 11,
+          "headings": [
+            "Arquitetura Cliente-Servidor e Arquitetura REST",
+            "Arquitetura Cliente-Servidor",
+            "Introdução à Arquitetura Cliente-Servidor",
+            "Características da Arquitetura Cliente-Servidor",
+            "Componentes da Arquitetura Cliente-Servidor",
+            "Vantagens e Desvantagens da Arquitetura Cliente-Servidor",
+            "Casos de Uso da Arquitetura Cliente-Servidor"
+          ]
+        },
+        {
+          "start": 12,
+          "end": 20,
+          "headings": [
+            "Arquitetura REST",
+            "Introdução à Arquitetura REST",
+            "Princípios Fundamentais do REST",
+            "Métodos HTTP em REST",
+            "Vantagens e Desvantagens da Arquitetura REST",
+            "Casos de Uso da Arquitetura REST"
+          ]
+        },
+        {
+          "start": 21,
+          "end": 22,
+          "headings": [
+            "Comparação entre Arquitetura REST e Arquitetura Cliente-Servidor"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "07-T2-05",
+      "subject": "07",
+      "title": "MVC e 3 Camadas",
+      "pages": 80,
+      "questions": 23,
+      "answer": 40,
+      "units": [
+        {
+          "start": 5,
+          "end": 12,
+          "headings": [
+            "Arquitetura MVC e Arquitetura em 3 Camadas",
+            "Arquitetura MVC",
+            "Funcionamento do MVC",
+            "Vantagens e Desvantagens do Padrão MVC",
+            "Aplicação em Linguagens e Frameworks",
+            "Arquitetura em 3 Camadas",
+            "Componentes da Arquitetura em 3 Camadas"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 20,
+          "headings": [
+            "Fluxo de Dados na Arquitetura em 3 Camadas",
+            "Benefícios da Arquitetura em 3 Camadas",
+            "Comparação entre MVC e Arquitetura em 3 Camadas",
+            "Exemplo Prático de Implementação (MVC + 3 Camadas)"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 31,
+      "key": "07-T2-06",
+      "subject": "07",
+      "title": "Monolito e Microsserviços",
+      "pages": 68,
+      "questions": 30,
+      "answer": 42,
+      "units": [
+        {
+          "start": 5,
+          "end": 11,
+          "headings": [
+            "Conceitos de Arquitetura Monolítica e Microsserviços",
+            "Introdução à Arquitetura Monolítica",
+            "Vantagens",
+            "Desvantagens",
+            "Arquitetura de Camadas em Sistemas Monolíticos",
+            "Funcionamento da Arquitetura Monolítica em Camadas"
+          ]
+        },
+        {
+          "start": 12,
+          "end": 20,
+          "headings": [
+            "Desafios da Arquitetura Monolítica",
+            "Microsserviços",
+            "Introdução aos Microsserviços",
+            "Vantagens",
+            "Desvantagens"
+          ]
+        },
+        {
+          "start": 21,
+          "end": 27,
+          "headings": [
+            "Arquitetura de Microsserviços na Prática",
+            "Desenvolvimento Independente",
+            "Isolamento de Falhas",
+            "Arquitetura Monolítica vs Microsserviços",
+            "Arquitetura Monolítica vs SOA (Service-Oriented Architecture)",
+            "Arquitetura Monolítica vs Microsserviços vs SOA"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 45,
+      "key": "07-T2-07",
+      "subject": "07",
+      "title": "Mensageria com Kafka e RabbitMQ",
+      "pages": 92,
+      "questions": 46,
+      "answer": 58,
+      "units": [
+        {
+          "start": 5,
+          "end": 13,
+          "headings": [
+            "Mensageria com Apache Kafka e RabbitMQ",
+            "Conceito Geral de Mensageria",
+            "Apache Kafka",
+            "Visão Geral",
+            "Modelo de Log Particionado",
+            "Componentes",
+            "Casos de Uso"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 22,
+          "headings": [
+            "Características Técnicas",
+            "RabbitMQ",
+            "Visão Geral",
+            "Componentes"
+          ]
+        },
+        {
+          "start": 23,
+          "end": 31,
+          "headings": [
+            "Mecanismos",
+            "Casos de Uso",
+            "Comparação Kafka vs RabbitMQ"
+          ]
+        },
+        {
+          "start": 32,
+          "end": 40,
+          "headings": [
+            "Aplicações Práticas e Arquitetura",
+            "Microsserviços",
+            "PDPJ-Br",
+            "API Gateway + Kafka",
+            "Protocolos e Integrações",
+            "MQTT / STOMP / HTTP (RabbitMQ com Plugin)",
+            "Kafka Connect"
+          ]
+        },
+        {
+          "start": 41,
+          "end": 42,
+          "headings": [
+            "Segurança"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 45,
+      "key": "07-T2-08",
+      "subject": "07",
+      "title": "Usabilidade e Acessibilidade",
+      "pages": 78,
+      "questions": 28,
+      "answer": 44,
+      "units": [
+        {
+          "start": 5,
+          "end": 12,
+          "headings": [
+            "Usabilidade e Acessibilidade: UX, UI, eMAG e WCAG",
+            "1. Introdução",
+            "2. User Experience (UX): a Percepção Holística da Interação",
+            "2.1. Características Fundamentais do UX",
+            "3. Design Thinking: uma Abordagem para Inovação em UX",
+            "3.1. As Cinco Etapas do Design Thinking",
+            "4. Power Rangers e as 5 Etapas do Design Thinking"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 21,
+          "headings": [
+            "5. Conceitos e Ferramentas em UX",
+            "6. User Interface (UI): a Ponte Visual e Interativa",
+            "6.1. Aspectos-Chave do UI Design",
+            "7. Acessibilidade: Projetando para Todos",
+            "8. eMAG: O Modelo de Acessibilidade do Governo Brasileiro",
+            "8.1. Recomendações do eMAG",
+            "9. WCAG: As Diretrizes Internacionais de Acessibilidade"
+          ]
+        },
+        {
+          "start": 22,
+          "end": 26,
+          "headings": [
+            "9.1. Os 4 Princípios do WCAG (POUR)"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "07-T2-09",
+      "subject": "07",
+      "title": "Padrões de Projeto GOF GRASP POSA",
+      "pages": 93,
+      "questions": 40,
+      "answer": 53,
+      "units": [
+        {
+          "start": 5,
+          "end": 12,
+          "headings": [
+            "Padrões de Projeto – GOF, GRASP, POSA",
+            "Introdução aos Padrões de Projeto",
+            "GOF (Gang of Four)",
+            "Padrões Criacionais",
+            "Padrões Estruturais"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 21,
+          "headings": [
+            "Padrões Comportamentais"
+          ]
+        },
+        {
+          "start": 22,
+          "end": 30,
+          "headings": [
+            "GRASP (General Responsibility Assignment Software Patterns)",
+            "Padrões GRASP",
+            "POSA (Pattern-Oriented Software Architecture)",
+            "Padrões Arquiteturais de Alto Nível",
+            "Padrões de Componentes e Conectores"
+          ]
+        },
+        {
+          "start": 31,
+          "end": 37,
+          "headings": [
+            "Padrões de Distribuição"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "07-T2-10",
+      "subject": "07",
+      "title": "Git, GitHub e GitLab",
+      "pages": 98,
+      "questions": 48,
+      "answer": 61,
+      "units": [
+        {
+          "start": 6,
+          "end": 14,
+          "headings": [
+            "Git, Github e Gitlab",
+            "Git",
+            "O que É Git?",
+            "Principais Comandos",
+            "Branches e Operações Relacionadas",
+            "Git Stash",
+            "Status dos Arquivos"
+          ]
+        },
+        {
+          "start": 15,
+          "end": 23,
+          "headings": [
+            "Conflitos de Merge",
+            "Github",
+            "O Github",
+            "Funcionalidades da Plataforma",
+            "Repositórios",
+            "Pull Requests",
+            "Issues",
+            "Gists",
+            "GitHub Pages",
+            "Markdown e Arquivos README.md",
+            "GitHub Actions",
+            "Exemplo Básico de Workflow"
+          ]
+        },
+        {
+          "start": 24,
+          "end": 32,
+          "headings": [
+            "Assistência com IA",
+            "Hospedagem de Sites",
+            "Boas Práticas no GitHub",
+            "Gitlab",
+            "Visão Geral",
+            "GitLab CI/CD",
+            "Workflow e Triggers"
+          ]
+        },
+        {
+          "start": 33,
+          "end": 40,
+          "headings": [
+            "Permissões e Acesso",
+            "Snippets e Reutilização de Código",
+            "Segurança e Logs",
+            "Integrações Externas"
+          ]
+        },
+        {
+          "start": 41,
+          "end": 45,
+          "headings": [
+            "Comparativo entre Git, GitHub e GitLab",
+            "Análise Detalhada por Característica"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 55,
+      "key": "07-T3-01",
+      "subject": "07",
+      "title": "API RESTful",
+      "pages": 81,
+      "questions": 63,
+      "answer": 68,
+      "units": [
+        {
+          "start": 5,
+          "end": 10,
+          "headings": [
+            "API RESTFul",
+            "1. API",
+            "1.1. Introdução e Conceituação",
+            "1.2. Analogia do Restaurante",
+            "1.3. Três Abordagens para Lançamento de API’s",
+            "1.4. Exemplos de API’s no Mercado"
+          ]
+        },
+        {
+          "start": 11,
+          "end": 14,
+          "headings": [
+            "1.5. Benefícios ou Vantagens"
+          ]
+        },
+        {
+          "start": 15,
+          "end": 21,
+          "headings": [
+            "1.6. API RESTFul",
+            "2. REST",
+            "2.1. Conceituação e Principais Pontos"
+          ]
+        },
+        {
+          "start": 22,
+          "end": 29,
+          "headings": [
+            "2.2. RESTFul Web Services e XML Web Services",
+            "2.3. Identificação dos Recursos"
+          ]
+        },
+        {
+          "start": 30,
+          "end": 38,
+          "headings": [
+            "2.4. Métodos de Requisições HTTP para Manipulação dos Recursos"
+          ]
+        },
+        {
+          "start": 39,
+          "end": 42,
+          "headings": [
+            "2.5. Suporte a Representações"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 51,
+      "key": "07-T3-02",
+      "subject": "07",
+      "title": "Padrões de Projetos",
+      "pages": 104,
+      "questions": 90,
+      "answer": 102,
+      "units": [
+        {
+          "start": 6,
+          "end": 10,
+          "headings": [
+            "Padrões de Projetos",
+            "1. Introdução e Conceituação"
+          ]
+        },
+        {
+          "start": 11,
+          "end": 19,
+          "headings": [
+            "2. Padrões de Projetos GoF",
+            "3. Padrões Criacionais",
+            "3.1. Visão geral"
+          ]
+        },
+        {
+          "start": 20,
+          "end": 28,
+          "headings": [
+            "3.2. Factory Method",
+            "3.3. Abstract Factory",
+            "3.4. Builder",
+            "3.5. Prototype"
+          ]
+        },
+        {
+          "start": 29,
+          "end": 36,
+          "headings": [
+            "3.6. Singleton",
+            "4. Padrões Estruturais",
+            "4.1. Visão geral",
+            "4.2. Bridge"
+          ]
+        },
+        {
+          "start": 37,
+          "end": 45,
+          "headings": [
+            "4.3. Adapter",
+            "4.4. Composite",
+            "4.5. Decorator",
+            "4.6. Façade",
+            "4.7. Flyweight"
+          ]
+        },
+        {
+          "start": 46,
+          "end": 54,
+          "headings": [
+            "4.8. Proxy",
+            "5. Padrões Comportamentais",
+            "5.1. Visão geral",
+            "5.2. Chain of Responsibility",
+            "5.3. Observer"
+          ]
+        },
+        {
+          "start": 55,
+          "end": 60,
+          "headings": [
+            "5.4. Strategy",
+            "5.5. Command",
+            "5.6. Mediator"
+          ]
+        },
+        {
+          "start": 61,
+          "end": 66,
+          "headings": [
+            "5.7. Memento",
+            "5.8. Template Method"
+          ]
+        },
+        {
+          "start": 67,
+          "end": 70,
+          "headings": [
+            "5.9. Outros Padrões Comportamentais"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 60,
+      "key": "08-T1-01",
+      "subject": "08",
+      "title": "Redes de Computadores",
+      "pages": 137,
+      "questions": 88,
+      "answer": 100,
+      "units": [
+        {
+          "start": 6,
+          "end": 12,
+          "headings": [
+            "Redes de Computadores",
+            "O Conceito de Rede",
+            "Classificação das Redes Quanto à Dimensão ou Localização Geográfica",
+            "TAN (Tiny Area Network)",
+            "PAN (Personal Area Network)",
+            "LAN (Local Area Network)",
+            "CAN (Campus Area Network)",
+            "MAN (Metropolitan Area Network)",
+            "WAN (Wide Area Network)",
+            "GAN (Global Area Network)",
+            "IAN (Interplanetary Area Network)",
+            "Servidores x Clientes",
+            "Tipos de Redes Quanto à Forma de Interação",
+            "Redes Ponto-a-Ponto",
+            "Rede Cliente-Servidor",
+            "Rede Híbrida"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 16,
+          "headings": [
+            "Componentes de uma Rede",
+            "Protocolos",
+            "HTTP e HTTPS"
+          ]
+        },
+        {
+          "start": 17,
+          "end": 24,
+          "headings": [
+            "DNS"
+          ]
+        },
+        {
+          "start": 25,
+          "end": 33,
+          "headings": [
+            "SNMP",
+            "DHCP",
+            "POP3",
+            "IMAP",
+            "SMTP",
+            "ARP e RARP",
+            "UDP e TCP",
+            "FTP e TPFT",
+            "ICMP"
+          ]
+        },
+        {
+          "start": 34,
+          "end": 42,
+          "headings": [
+            "IP"
+          ]
+        },
+        {
+          "start": 43,
+          "end": 51,
+          "headings": [
+            "Comunicação de Dados",
+            "Transmissão de Dados em uma Rede de Computadores",
+            "Fluxo de Dados",
+            "Tipos de Ligações",
+            "Modos de Transmissão de Dados",
+            "Problemas na Transmissão de Dados",
+            "Comutação de Circuitos, de Mensagens e de Pacotes",
+            "Comutação de Circuitos",
+            "Comutação de Mensagens",
+            "Comutação de Pacotes"
+          ]
+        },
+        {
+          "start": 52,
+          "end": 59,
+          "headings": [
+            "Transferência de Arquivos",
+            "Como Funciona uma Rede (Modelo OSI e TCP/IP)",
+            "O Modelo de Rede OSI"
+          ]
+        },
+        {
+          "start": 60,
+          "end": 66,
+          "headings": [
+            "O Modelo TCP/IP"
+          ]
+        },
+        {
+          "start": 67,
+          "end": 71,
+          "headings": [
+            "Equipamentos de Interconexão de Redes",
+            "Como as Redes Enviam Dados"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 57,
+      "key": "08-T1-02",
+      "subject": "08",
+      "title": "Redes de Computadores - Parte II",
+      "pages": 119,
+      "questions": 52,
+      "answer": 67,
+      "units": [
+        {
+          "start": 6,
+          "end": 12,
+          "headings": [
+            "Redes de Computadores – Parte II",
+            "1. Projetando a Topologia (Layout) da Rede",
+            "1.1. Topologia Ponto a Ponto (Peer to Peer)",
+            "1.2. Topologia de Rede em Barramento (ou Linear)",
+            "1.3. Topologia em Anel (Ring)",
+            "1.4. Topologia em Estrela (Star ou Hub-and-Spoke)",
+            "1.5. Rede em Malha (Mesh)",
+            "1.6. Estrela Hierárquica ou Árvore (Tree)"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 16,
+          "headings": [
+            "1.7. Híbrida",
+            "2. Topologia Física x Topologia Lógica",
+            "3. Meios de Transmissão"
+          ]
+        },
+        {
+          "start": 17,
+          "end": 25,
+          "headings": [
+            "3.1. Meios de Transmissão Guiados"
+          ]
+        },
+        {
+          "start": 26,
+          "end": 34,
+          "headings": [
+            "4. Tecnologias de Redes Locais Ethernet/Fast Ethernet/Gibabit Ethernet",
+            "5. Endereçamento TCP/IP",
+            "5.1. Sistemas de Numeração",
+            "5.2. Máscara de Sub-Rede e Sub-Redes"
+          ]
+        },
+        {
+          "start": 35,
+          "end": 42,
+          "headings": [
+            "5.3. Faixas de Endereços que Têm Usos Específicos e Regras Especiais",
+            "5.4. Transmissão de Dados em uma Rede",
+            "5.5. Utilização dos IPs da Sub-Rede",
+            "5.6. Gateway e Default-Gateway",
+            "5.7. Endereçamento e Roteamento",
+            "6. Autenticação e Login",
+            "7. Alguns Comandos de Redes"
+          ]
+        },
+        {
+          "start": 43,
+          "end": 44,
+          "headings": [
+            "8. Velocidade de Conexão",
+            "9. Taxa de Transferência"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 37,
+      "key": "08-T1-03",
+      "subject": "08",
+      "title": "RAID, SNMP, SMB e NFS",
+      "pages": 54,
+      "questions": 26,
+      "answer": 32,
+      "units": [
+        {
+          "start": 4,
+          "end": 7,
+          "headings": [
+            "RAID, SNMP, Protocolos SMB e NFS",
+            "Independentes)",
+            "Protocolo SMB (Server Message Block – Bloco de Mensagens do Servidor)"
+          ]
+        },
+        {
+          "start": 8,
+          "end": 15,
+          "headings": [
+            "Tecnologias DAS, NAS e SAN, Protocolos NFS"
+          ]
+        },
+        {
+          "start": 16,
+          "end": 22,
+          "headings": [
+            "Gerenciamento de Redes"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 70,
+      "key": "08-T1-04",
+      "subject": "08",
+      "title": "Computação em Nuvem",
+      "pages": 129,
+      "questions": 51,
+      "answer": 70,
+      "units": [
+        {
+          "start": 6,
+          "end": 13,
+          "headings": [
+            "Computação em Nuvem",
+            "Conceitos Gerais",
+            "Exemplos de Utilização",
+            "Computação Tradicional x Computação em Nuvem",
+            "Atributos da Computação em Nuvem",
+            "Ambientes de Computação em Nuvem"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 22,
+          "headings": [
+            "Modelos de Implantação de Computação em Nuvem",
+            "Modelos de Serviços de Computação em Nuvem",
+            "Papéis dos Envolvidos nos Modelos de Serviços de Computação em Nuvem"
+          ]
+        },
+        {
+          "start": 23,
+          "end": 31,
+          "headings": [
+            "Arquitetura de Nuvem",
+            "Workloads na Nuvem",
+            "Big Data e Cloud Computing – Desafios e Oportunidades",
+            "Estratégias de Migração de Aplicações para a Nuvem"
+          ]
+        },
+        {
+          "start": 32,
+          "end": 40,
+          "headings": [
+            "Modelo dos 12 Fatores",
+            "Armazenamento de Dados na Nuvem (Cloud Storage)"
+          ]
+        },
+        {
+          "start": 41,
+          "end": 43,
+          "headings": [
+            "OwnCloud",
+            "Apache CloudStack",
+            "Microsoft Office 365",
+            "Governança",
+            "Computação Serverless",
+            "Segurança Compartilhada",
+            "Tendências e Observações Finais"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 30,
+      "key": "08-T1-05",
+      "subject": "08",
+      "title": "Virtualização",
+      "pages": 52,
+      "questions": 28,
+      "answer": 34,
+      "units": [
+        {
+          "start": 4,
+          "end": 12,
+          "headings": [
+            "Virtualização",
+            "1. Sistemas de Backups",
+            "1.1. Procedimento de Backup (Cópia de Segurança)"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 20,
+          "headings": [
+            "2. Virtualização"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 45,
+      "key": "08-T1-06",
+      "subject": "08",
+      "title": "Linux",
+      "pages": 78,
+      "questions": 53,
+      "answer": 59,
+      "units": [
+        {
+          "start": 6,
+          "end": 14,
+          "headings": [
+            "Linux",
+            "Introdução ao Linux",
+            "Licença GPL",
+            "Ambientes Gráficos",
+            "Distribuições (Distros) GNU/LINUX",
+            "Principais Características do Linux",
+            "Kernel (Núcleo do Sistema Operacional)",
+            "Shell (Interpretador de Comandos)",
+            "Usuários e Grupos do Linux"
+          ]
+        },
+        {
+          "start": 15,
+          "end": 21,
+          "headings": [
+            "Arquivos",
+            "Identificação de Discos do GNU/Linux",
+            "Estrutura de Diretórios do GNU/Linux",
+            "Uso de Consoles no Linux"
+          ]
+        },
+        {
+          "start": 22,
+          "end": 30,
+          "headings": [
+            "Comandos do Linux"
+          ]
+        },
+        {
+          "start": 31,
+          "end": 39,
+          "headings": [
+            "Comandos do Linux (continuação)"
+          ]
+        },
+        {
+          "start": 40,
+          "end": 45,
+          "headings": [
+            "Wildcards (Caracteres Curinga)",
+            "Conexão de Comandos",
+            "Redirecionamento de E/S (Entrada/Saída) de Dados",
+            "Concatenação de Comandos",
+            "Instalação de Aplicativos",
+            "Instalar e Configurar o DNS",
+            "Navegadores Web Utilizados no Linux"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 45,
+      "key": "08-T2-01",
+      "subject": "08",
+      "title": "Ansible e Terraform",
+      "pages": 91,
+      "questions": 40,
+      "answer": 54,
+      "units": [
+        {
+          "start": 5,
+          "end": 12,
+          "headings": [
+            "Automação de Infraestrutura – Ansible e Terraform",
+            "Ansible",
+            "O que É?",
+            "Componentes",
+            "Características Importantes"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 18,
+          "headings": [
+            "Boas Práticas",
+            "Terraform",
+            "O que É?"
+          ]
+        },
+        {
+          "start": 19,
+          "end": 23,
+          "headings": [
+            "Componentes"
+          ]
+        },
+        {
+          "start": 24,
+          "end": 30,
+          "headings": [
+            "Boas Práticas"
+          ]
+        },
+        {
+          "start": 31,
+          "end": 36,
+          "headings": [
+            "Integração Terraform + Ansible"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "08-T2-02",
+      "subject": "08",
+      "title": "Docker e Kubernetes",
+      "pages": 89,
+      "questions": 35,
+      "answer": 50,
+      "units": [
+        {
+          "start": 5,
+          "end": 13,
+          "headings": [
+            "Docker e Kubernetes",
+            "Docker",
+            "O que É o Docker?",
+            "Benefícios do Docker",
+            "Comandos Essenciais do Docker"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 21,
+          "headings": [
+            "Kubernetes",
+            "O que É o Kubernetes?",
+            "Benefícios do Kubernetes",
+            "Componentes do Kubernetes"
+          ]
+        },
+        {
+          "start": 22,
+          "end": 30,
+          "headings": [
+            "Comandos Essenciais do Kubernetes",
+            "Docker vs Kubernetes",
+            "Docker Compose e Docker Swarm"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 23,
+      "key": "08-T3-01",
+      "subject": "08",
+      "title": "Conteinerização e Docker",
+      "pages": 69,
+      "questions": 41,
+      "answer": 48,
+      "units": [
+        {
+          "start": 5,
+          "end": 13,
+          "headings": [
+            "Conteinerização e Docker",
+            "1. Introdução",
+            "1.1. Casos de Uso",
+            "1.2. Estrutura",
+            "1.3. Características Principais",
+            "2. Docker"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 20,
+          "headings": [
+            "2.1. Imagens Docker",
+            "2.2. Arquitetura do Docker",
+            "2.3. Docker Daemon"
+          ]
+        },
+        {
+          "start": 21,
+          "end": 29,
+          "headings": [
+            "2.4. Dockerfiles",
+            "2.5. Docker Hub",
+            "2.6. Docker Swarm",
+            "2.7. Docker Client",
+            "2.8. Docker Desktop",
+            "2.9. Docker Compose"
+          ]
+        },
+        {
+          "start": 30,
+          "end": 37,
+          "headings": [
+            "2.10. Segurança",
+            "2.11. Principais Comandos"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 37,
+      "key": "09-01",
+      "subject": "09",
+      "title": "Banco de Dados - Parte I",
+      "pages": 107,
+      "questions": 61,
+      "answer": 70,
+      "units": [
+        {
+          "start": 6,
+          "end": 14,
+          "headings": [
+            "Banco de Dados – Parte I",
+            "O que é um Banco de Dados?",
+            "Tipos de Armazenamento Utilizados na Administração de Banco de Dados",
+            "Principais Tipos de Banco de Dados",
+            "i) Quanto ao Número de Usuários (Monousuário/Multiusuário)",
+            "ii) Quanto à Localização de Dados (Centralizado/Distribuído)",
+            "Warehouse etc.)"
+          ]
+        },
+        {
+          "start": 15,
+          "end": 22,
+          "headings": [
+            "Sistemas de Gerenciamento de Banco de Dados (SGBDs)",
+            "Por Que Usar um SGBD?",
+            "(SGBDs)"
+          ]
+        },
+        {
+          "start": 23,
+          "end": 30,
+          "headings": [
+            "Interação de Pessoas com o SGBD",
+            "Os Módulos Componentes de um SGBD",
+            "Sistema de Banco de Dados",
+            "Abstração de Dados e a Arquitetura de Três Níveis"
+          ]
+        },
+        {
+          "start": 31,
+          "end": 38,
+          "headings": [
+            "Independência de Dados",
+            "Esquemas e Instâncias"
+          ]
+        },
+        {
+          "start": 39,
+          "end": 47,
+          "headings": [
+            "Metadados de Arquivos",
+            "Dicionário de Dados",
+            "Gerenciamento de Transação",
+            "Projeto de um Banco de Dados"
+          ]
+        },
+        {
+          "start": 48,
+          "end": 51,
+          "headings": [
+            "do Banco)",
+            "Projeto Conceitual (ou Modelo Conceitual)",
+            "Projeto Lógico (ou Modelo Lógico)",
+            "Projeto Físico (ou Modelo Físico)"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 46,
+      "key": "09-02",
+      "subject": "09",
+      "title": "Banco de Dados - Parte II",
+      "pages": 106,
+      "questions": 47,
+      "answer": 62,
+      "units": [
+        {
+          "start": 6,
+          "end": 13,
+          "headings": [
+            "Banco de Dados – Parte II",
+            "Modelos de Dados",
+            "Principais Modelos de Dados",
+            "Modelo Hierárquico ou de Árvore",
+            "Modelo em Rede",
+            "Modelo Relacional",
+            "Modelo Orientados a Grafos",
+            "Modelo Orientado a Objetos",
+            "Modelagem Conceitual",
+            "Modelo Entidade-Relacionamento (Exemplo de Modelo Conceitual)",
+            "Entidades"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 20,
+          "headings": [
+            "Atributos",
+            "Relacionamentos",
+            "Grau de um Relacionamento"
+          ]
+        },
+        {
+          "start": 21,
+          "end": 29,
+          "headings": [
+            "Cardinalidade de Relacionamento",
+            "Cardinalidade de Atributos",
+            "Generalização/Especialização"
+          ]
+        },
+        {
+          "start": 30,
+          "end": 37,
+          "headings": [
+            "Entidade Fraca",
+            "Entidade Associativa",
+            "Diagrama Entidade – Relacionamento (DER)",
+            "Outros Modelos Conceituais",
+            "Bachman",
+            "Notação de Setas",
+            "Notação James Martin (ou Pé de Galinha – Crow’s Foot)",
+            "Notação IDEF1X"
+          ]
+        },
+        {
+          "start": 38,
+          "end": 39,
+          "headings": [
+            "Recapitulando as Fases da Modelagem de Dados"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 54,
+      "key": "09-03",
+      "subject": "09",
+      "title": "Banco de Dados - Parte III",
+      "pages": 99,
+      "questions": 34,
+      "answer": 49,
+      "units": [
+        {
+          "start": 5,
+          "end": 12,
+          "headings": [
+            "Banco de Dados – Parte III",
+            "Recapitulando as Fases da Modelagem de Dados",
+            "Relação, Tuplas e Atributos",
+            "Características das Relações",
+            "Identidade",
+            "Atomicidade",
+            "Unicidade",
+            "Ordenação"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 21,
+          "headings": [
+            "Chaves",
+            "Restrições de Integridade"
+          ]
+        },
+        {
+          "start": 22,
+          "end": 26,
+          "headings": [
+            "Especificação de Banco de Dados Relacional",
+            "Regras de Codd para Bancos de Dados Relacionais"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 47,
+      "key": "09-04",
+      "subject": "09",
+      "title": "Banco de Dados - Parte IV",
+      "pages": 66,
+      "questions": 28,
+      "answer": 38,
+      "units": [
+        {
+          "start": 6,
+          "end": 14,
+          "headings": [
+            "Banco de Dados – Parte IV",
+            "Álgebra Relacional",
+            "Dependência Funcional",
+            "Normalização de Dados"
+          ]
+        },
+        {
+          "start": 15,
+          "end": 22,
+          "headings": [
+            "Primeira Forma Normal (1FN)",
+            "Segunda Forma Normal (2FN)",
+            "Terceira Forma Normal (3FN)",
+            "Forma Normal de Boyce-Codd (BCNF)",
+            "Quarta Forma Normal (4FN)",
+            "Quinta Forma Normal (5FN)"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 82,
+      "key": "09-05",
+      "subject": "09",
+      "title": "Banco de Dados - Parte V",
+      "pages": 194,
+      "questions": 86,
+      "answer": 117,
+      "units": [
+        {
+          "start": 7,
+          "end": 12,
+          "headings": [
+            "Banco de Dados – Parte V",
+            "SQL (Linguagem de Consulta Estruturada)",
+            "Terminologia Utilizada nesta Aula",
+            "Regras Básicas para Escrever Comandos SQL"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 21,
+          "headings": [
+            "Estrutura Básica do Comando Create Table",
+            "Nomeando Restrições",
+            "Alteração de Tabelas"
+          ]
+        },
+        {
+          "start": 22,
+          "end": 30,
+          "headings": [
+            "Exclusão de Tabelas",
+            "Boas Práticas na Criação de Tabelas",
+            "Use Nomes Significativos",
+            "Aplique a Normalização",
+            "Implemente Restrições de Integridade",
+            "Documente seu Código SQL",
+            "Inserção e Atualização de Dados das Tabelas",
+            "Removendo Tabelas e Limpando Tabelas",
+            "Consultando os Dados",
+            "Estrutura de uma Consulta Simples"
+          ]
+        },
+        {
+          "start": 31,
+          "end": 38,
+          "headings": [
+            "Expressões Tabulares (Cláusulas)",
+            "Operadores Like e Not Like em SQL",
+            "Operador Like",
+            "Operador Not Like",
+            "Criação de Visões",
+            "Comando Grant – Concessão de Privilégios a Tabelas e Visões",
+            "Restrições de Integridade",
+            "Cláusula Where"
+          ]
+        },
+        {
+          "start": 39,
+          "end": 47,
+          "headings": [
+            "Cláusula Order By",
+            "Junção de Tabelas",
+            "Inner Join",
+            "Left Join",
+            "Right Join",
+            "Full Outer Join",
+            "Funções de Grupo",
+            "Cláusula Group By"
+          ]
+        },
+        {
+          "start": 48,
+          "end": 56,
+          "headings": [
+            "Cláusula Having",
+            "Subqueries (Subconsultas)",
+            "Operadores Any e All",
+            "Operadores In e Not In"
+          ]
+        },
+        {
+          "start": 57,
+          "end": 65,
+          "headings": [
+            "Operadores de Conjuntos",
+            "Operadores Exists e Not Exists",
+            "Tipos de Domínio na SQL",
+            "Linguagens de Banco de Dados",
+            "DDL – Data Definition Language ou Linguagem de Definição de Dados",
+            "DML – Data Manipulation Language ou Linguagem de Manipulação de Dados"
+          ]
+        },
+        {
+          "start": 66,
+          "end": 74,
+          "headings": [
+            "DQL – Data Query Language ou Linguagem de Consulta de Dados",
+            "DCL – Data Control Language ou Linguagem de Controle de Dados",
+            "DTL – Data Transaction Language ou Linguagem de Transação de Dados",
+            "Armazenamento",
+            "VDL – View Definition Language ou Linguagem de Definição de Visões",
+            "Índices"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 80,
+      "key": "09-06",
+      "subject": "09",
+      "title": "SQL Avançado",
+      "pages": 181,
+      "questions": 79,
+      "answer": 107,
+      "units": [
+        {
+          "start": 7,
+          "end": 12,
+          "headings": [
+            "SQL Avançado",
+            "SQL (Linguagem de Consulta Estruturada)",
+            "Terminologia Utilizada nesta Aula",
+            "Regras Básicas para Escrever Comandos SQL"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 21,
+          "headings": [
+            "Estrutura Básica do Comando CREATE TABLE",
+            "Nomeando Restrições",
+            "Alteração de Tabelas"
+          ]
+        },
+        {
+          "start": 22,
+          "end": 30,
+          "headings": [
+            "Exclusão de Tabelas",
+            "Boas Práticas na Criação de Tabelas",
+            "Use Nomes Significativos",
+            "Aplique a Normalização",
+            "Implemente Restrições de Integridade",
+            "Documente seu Código SQL",
+            "Inserção e Atualização de Dados das Tabelas",
+            "Removendo Tabelas e Limpando Tabelas",
+            "Consultando os Dados",
+            "Seleção de Colunas Específicas",
+            "Seleção de Todas as Colunas",
+            "Eliminação de Duplicações",
+            "Utilização de Pseudônimos",
+            "Estrutura de uma Consulta Simples",
+            "Expressões Tabulares (Cláusulas)"
+          ]
+        },
+        {
+          "start": 31,
+          "end": 39,
+          "headings": [
+            "Operadores LIKE e NOT LIKE em SQL",
+            "Operador LIKE",
+            "Operador NOT LIKE",
+            "Criação de Visões",
+            "Comando GRANT – Concessão de Privilégios a Tabelas e Visões",
+            "Principais Aspectos do Comando GRANT",
+            "Considerações de Segurança",
+            "Restrições de Integridade",
+            "Cláusula WHERE",
+            "Cláusula ORDER BY",
+            "Junção de Tabelas"
+          ]
+        },
+        {
+          "start": 40,
+          "end": 45,
+          "headings": [
+            "Inner Join",
+            "Left Join",
+            "Rigth Join",
+            "Full Outer Join",
+            "Funções de Grupo",
+            "Cláusula Group By",
+            "Cláusula Having"
+          ]
+        },
+        {
+          "start": 46,
+          "end": 54,
+          "headings": [
+            "Subqueries (Subconsultas)",
+            "Operadores ANY e ALL",
+            "Operadores IN e NOT IN"
+          ]
+        },
+        {
+          "start": 55,
+          "end": 60,
+          "headings": [
+            "Operadores de Conjuntos",
+            "Operadores EXISTS e NOT EXISTS",
+            "Tipos de Domínio na SQL",
+            "Linguagens de Banco de Dados",
+            "DDL – Data Definition Language ou Linguagem de Definição de Dados",
+            "DML – Data Manipulation Language ou Linguagem de Manipulação de Dados",
+            "DQL – Data Query Language ou Linguagem de Consulta de Dados"
+          ]
+        },
+        {
+          "start": 61,
+          "end": 67,
+          "headings": [
+            "DCL – Data Control Language ou Linguagem de Controle de Dados",
+            "DTL – Data Transaction Language ou Linguagem de Transação de Dados",
+            "Armazenamento",
+            "VDL – View Definition Language ou Linguagem de Definição de Visões",
+            "Índices"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "09-07",
+      "subject": "09",
+      "title": "SQL DDL",
+      "pages": 91,
+      "questions": 39,
+      "answer": 55,
+      "units": [
+        {
+          "start": 6,
+          "end": 14,
+          "headings": [
+            "SQL (DDL)",
+            "1. Termos, Definições e Abreviações",
+            "2. Introdução ao SQL (DDL)",
+            "2.1. O Que É SQL",
+            "2.2. DDL e Seus Principais Comandos",
+            "3. Trabalhando com Banco de Dados",
+            "3.1. Criação de Bancos de Dados",
+            "3.2. Visualização e Exclusão",
+            "4. Trabalhando com Tabelas",
+            "4.1. Criação de Tabelas"
+          ]
+        },
+        {
+          "start": 15,
+          "end": 23,
+          "headings": [
+            "4.2. CREATE TABLE com SELECT",
+            "4.3. Alteração de Tabelas",
+            "4.4. Exclusão de Tabelas",
+            "5. Restrições (Constraints)",
+            "5.1. Not Null",
+            "5.2. Unique",
+            "5.3. Primary Key",
+            "5.4. Foreign Key",
+            "5.5. Check",
+            "5.6. Default",
+            "6. Trabalhando com Visões (Views)",
+            "6.1. Criação de Views",
+            "6.2. Alteração de Views"
+          ]
+        },
+        {
+          "start": 24,
+          "end": 31,
+          "headings": [
+            "6.3. Exclusão de Views",
+            "6.4. Views Atualizáveis",
+            "7. Trabalhando com Índices",
+            "7.1. Clustered vs. Non-Clustered Indexes",
+            "7.2. Tipos de Estruturas e Classificação de Índices",
+            "7.3. Criação de Índices",
+            "7.4. Exclusão de Índices",
+            "7.5. Performance e Boas Práticas",
+            "8. Tópicos Avançados",
+            "8.1. Stored Procedures (Procedimentos Armazenados)",
+            "8.2. Triggers (Gatilhos)",
+            "8.3. Functions (Funções)"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "09-08",
+      "subject": "09",
+      "title": "SQL DML",
+      "pages": 130,
+      "questions": 74,
+      "answer": 89,
+      "units": [
+        {
+          "start": 5,
+          "end": 11,
+          "headings": [
+            "SQL (DML)",
+            "Termos, Definições e Abreviaturas",
+            "Introdução"
+          ]
+        },
+        {
+          "start": 12,
+          "end": 20,
+          "headings": [
+            "SQL (DML): Fundamentos da Consulta de Dados"
+          ]
+        },
+        {
+          "start": 21,
+          "end": 28,
+          "headings": [
+            "Análise de Dados: Funções Agregadas e Agrupamentos"
+          ]
+        },
+        {
+          "start": 29,
+          "end": 37,
+          "headings": [
+            "Relacionamentos entre Tabelas: JOINs e Operações de Conjunto"
+          ]
+        },
+        {
+          "start": 38,
+          "end": 46,
+          "headings": [
+            "Relacionamentos entre Tabelas: JOINs e Operações de Conjunto (continuação)"
+          ]
+        },
+        {
+          "start": 47,
+          "end": 50,
+          "headings": [
+            "Relacionamentos entre Tabelas: JOINs e Operações de Conjunto (continuação)"
+          ]
+        },
+        {
+          "start": 51,
+          "end": 57,
+          "headings": [
+            "Comandos de Manipulação: INSERT, UPDATE e DELETE"
+          ]
+        },
+        {
+          "start": 58,
+          "end": 66,
+          "headings": [
+            "Lógica de Três Estados e Tratamento de NULL"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 26,
+      "key": "09-09",
+      "subject": "09",
+      "title": "NoSQL",
+      "pages": 55,
+      "questions": 29,
+      "answer": 35,
+      "units": [
+        {
+          "start": 4,
+          "end": 10,
+          "headings": [
+            "Banco de Dados NoSQL",
+            "Propriedade BASE (Basically Available, Soft state, Eventually Consistency)",
+            "Teorema CAP (ou Teorema de Brewer)",
+            "Principais Características dos Bancos de Dados NoSQL"
+          ]
+        },
+        {
+          "start": 11,
+          "end": 18,
+          "headings": [
+            "Técnicas para Implementação de Funcionalidades do NoSQL",
+            "Principais Modelos de Banco de Dados NoSQL",
+            "Modelo NoSQL Chave-Valor (Key-Value)",
+            "Modelo NoSQL Orientado a Documentos",
+            "Modelo Orientado a Colunas (ou Colunar)"
+          ]
+        },
+        {
+          "start": 19,
+          "end": 21,
+          "headings": [
+            "Modelo NoSQL Orientado a Grafos"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 23,
+      "key": "09-10",
+      "subject": "09",
+      "title": "Business Intelligence e Pipeline - Parte I",
+      "pages": 89,
+      "questions": 80,
+      "answer": 86,
+      "units": [
+        {
+          "start": 5,
+          "end": 12,
+          "headings": [
+            "Business Intelligence e Pipeline de Dados – Parte I",
+            "Conceitos Principais",
+            "Data Warehouse",
+            "Processo de Data Warehousing"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 21,
+          "headings": [
+            "Data Warehouse (DW) x Visões",
+            "Data Mart (DM)",
+            "Data Mining (Mineração de Dados)",
+            "Data Storage (Armazenamento de Dados)",
+            "Abordagens para o Projeto de DW"
+          ]
+        },
+        {
+          "start": 22,
+          "end": 30,
+          "headings": [
+            "Pipeline de Dados",
+            "em DW",
+            "em DW"
+          ]
+        },
+        {
+          "start": 31,
+          "end": 34,
+          "headings": [
+            "Dados"
+          ]
+        },
+        {
+          "start": 35,
+          "end": 43,
+          "headings": [
+            "Projeto do Data Warehouse",
+            "Visão Geral"
+          ]
+        },
+        {
+          "start": 44,
+          "end": 50,
+          "headings": [
+            "Visão Geral (continuação)"
+          ]
+        },
+        {
+          "start": 51,
+          "end": 59,
+          "headings": [
+            "Esquemas Multidimensionais",
+            "Esquema Estrela x Esquema Floco de Neve",
+            "Constelação de Fatos"
+          ]
+        },
+        {
+          "start": 60,
+          "end": 67,
+          "headings": [
+            "Sete Passos para Construir um DW"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 60,
+      "key": "09-11",
+      "subject": "09",
+      "title": "Business Intelligence - Parte II",
+      "pages": 112,
+      "questions": 68,
+      "answer": 78,
+      "units": [
+        {
+          "start": 5,
+          "end": 10,
+          "headings": [
+            "Business Intelligence – Parte II",
+            "Business Intelligence (BI)",
+            "Definição",
+            "Principais Objetivos do BI",
+            "Ferramentas de BI"
+          ]
+        },
+        {
+          "start": 11,
+          "end": 19,
+          "headings": [
+            "Self-Service BI: Conceitos e Principais Ferramentas"
+          ]
+        },
+        {
+          "start": 20,
+          "end": 27,
+          "headings": [
+            "Self-Service BI: Conceitos e Principais Ferramentas (continuação)"
+          ]
+        },
+        {
+          "start": 28,
+          "end": 33,
+          "headings": [
+            "Arquitetura de BI",
+            "OLTP (On-Line Transaction Processing) x OLAP (On-Line Analytical Processing)",
+            "Sistemas OLTP"
+          ]
+        },
+        {
+          "start": 34,
+          "end": 40,
+          "headings": [
+            "Sistemas OLAP",
+            "Segurança no OLAP"
+          ]
+        },
+        {
+          "start": 41,
+          "end": 48,
+          "headings": [
+            "Características da Análise OLAP",
+            "Tipos ou Variações OLAP"
+          ]
+        },
+        {
+          "start": 49,
+          "end": 57,
+          "headings": [
+            "Operações OLAP"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "09-12",
+      "subject": "09",
+      "title": "Pipeline de Dados",
+      "pages": 111,
+      "questions": 57,
+      "answer": 72,
+      "units": [
+        {
+          "start": 6,
+          "end": 13,
+          "headings": [
+            "Pipeline de Dados",
+            "1. Termos, Definições e Abreviaturas",
+            "2. Fundamentos de Pipeline de Dados",
+            "2.1. O Que É um Pipeline de Dados?",
+            "2.2. Arquitetura de Pipeline"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 21,
+          "headings": [
+            "2.3. ETL vs. ELT",
+            "2.4. Pipeline em Arquitetura de Computadores",
+            "3. ETL (Extract, Transform, Load)",
+            "3.1. Extração (Extract)"
+          ]
+        },
+        {
+          "start": 22,
+          "end": 30,
+          "headings": [
+            "3.2. Transformação (Transform)",
+            "3.3. Carregamento (Load)",
+            "3.4. Staging Area",
+            "4. Orquestração de Pipelines",
+            "4.1. Automação, Agendamento e Monitoramento de Fluxos de Trabalho",
+            "4.2. Ferramentas de Orquestração"
+          ]
+        },
+        {
+          "start": 31,
+          "end": 36,
+          "headings": [
+            "4.3. Melhores Práticas em Orquestração",
+            "4.4. Desafios da Orquestração",
+            "5. Integração de Dados e Modelagem",
+            "5.1. Integração de Dados",
+            "5.2. Data Warehouse vs. Data Lake"
+          ]
+        },
+        {
+          "start": 37,
+          "end": 42,
+          "headings": [
+            "5.3. Modelagem de Dados para Data Warehouse",
+            "5.4. Modelagem para Data Lake e Data Mesh"
+          ]
+        },
+        {
+          "start": 43,
+          "end": 50,
+          "headings": [
+            "6. Ferramentas e Tecnologias",
+            "6.1. Ferramentas de Processamento e Ingestão",
+            "6.3. Ferramentas de Orquestração e Monitoramento",
+            "6.4. Ferramentas de Visualização e Análise",
+            "7. DataOps e Boas Práticas"
+          ]
+        },
+        {
+          "start": 51,
+          "end": 53,
+          "headings": [
+            "7.1. O Que É DataOps?",
+            "7.2. Boas Práticas em Pipelines de Dados"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 15,
+      "key": "10-01",
+      "subject": "10",
+      "title": "Scrum e Kanban",
+      "pages": 47,
+      "questions": 31,
+      "answer": 34,
+      "units": [
+        {
+          "start": 4,
+          "end": 11,
+          "headings": [
+            "Metodologias Ágeis de Desenvolvimento: Scrum e Kanban",
+            "Scrum",
+            "Conceitos Básicos",
+            "Três Pilares Fundamentais do Scrum",
+            "Papéis do Scrum (ou Time Scrum)"
+          ]
+        },
+        {
+          "start": 12,
+          "end": 20,
+          "headings": [
+            "Artefatos do Scrum",
+            "Fluxo de Trabalho no Scrum",
+            "Eventos"
+          ]
+        },
+        {
+          "start": 21,
+          "end": 25,
+          "headings": [
+            "Kanban",
+            "Conceitos Básicos",
+            "Fluxo de Trabalho no Kanban",
+            "Scrumban",
+            "Conceitos Básicos"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 50,
+      "key": "10-02",
+      "subject": "10",
+      "title": "Governança de Dados",
+      "pages": 93,
+      "questions": 60,
+      "answer": 67,
+      "units": [
+        {
+          "start": 5,
+          "end": 13,
+          "headings": [
+            "Governança de Dados",
+            "1. Dado, Informação, Conhecimento e Sabedoria",
+            "1.1. Dado",
+            "1.2. Informação"
+          ]
+        },
+        {
+          "start": 14,
+          "end": 19,
+          "headings": [
+            "1.3. Conhecimento"
+          ]
+        },
+        {
+          "start": 20,
+          "end": 28,
+          "headings": [
+            "1.4. Sabedoria",
+            "2. O Ciclo de Vida dos Dados"
+          ]
+        },
+        {
+          "start": 29,
+          "end": 37,
+          "headings": [
+            "3. Fundamentos da Governança de Dados",
+            "3.1. Conceito de Governança de Dados",
+            "3.2. O Programa de Governança de Dados",
+            "3.3. Princípios da Governança de Dados",
+            "3.4. Componentes Principais da Governança de Dados"
+          ]
+        },
+        {
+          "start": 38,
+          "end": 45,
+          "headings": [
+            "3.6. Arquitetura de Dados",
+            "3.7. Qualidade de Dados",
+            "3.8. Os 8 Pilares da Qualidade de Dados na Governança Contemporânea",
+            "3.9. A Roda Dama (Dama Wheel)"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 0,
+      "key": "11-01",
+      "subject": "11",
+      "title": "Redação Discursiva - Parte I",
+      "pages": 49,
+      "questions": null,
+      "answer": null,
+      "units": [
+        {
+          "start": 5,
+          "end": 12,
+          "headings": [
+            "Redação Discursiva – Parte I",
+            "1. Apresentação Textual e Estrutura Textual",
+            "1.1. Legibilidade",
+            "1.2. Respeito às Margens",
+            "1.3. Indicação de Parágrafos"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 21,
+          "headings": [
+            "2. Aspectos da Produção Textual",
+            "2.1. Tipologia Textual",
+            "2.2. Argumentação",
+            "2.3. Coerência e Coesão Textuais"
+          ]
+        },
+        {
+          "start": 22,
+          "end": 29,
+          "headings": [
+            "2.4. Intertextualidade",
+            "2.5. O Parágrafo",
+            "2.6. Organização Tópica"
+          ]
+        },
+        {
+          "start": 30,
+          "end": 38,
+          "headings": [
+            "2.7. Como Criar Ideias"
+          ]
+        },
+        {
+          "start": 39,
+          "end": 45,
+          "headings": [
+            "3. Recursos Gramaticais para a Produção Textual",
+            "3.1. Frase, período e oração",
+            "3.2. A ordem dos Termos",
+            "3.3. Voz Ativa e Voz Passiva",
+            "3.4. O Sujeito",
+            "3.5. A Pontuação",
+            "3.6. O Vocabulário – Denotação e Conotação"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 0,
+      "key": "11-02",
+      "subject": "11",
+      "title": "Redação Discursiva - Parte II",
+      "pages": 27,
+      "questions": null,
+      "answer": null,
+      "units": [
+        {
+          "start": 4,
+          "end": 12,
+          "headings": [
+            "Redação Discursiva – Aula II",
+            "1. Planejamento da Produção Textual",
+            "1.1. Primeiro Passo",
+            "1.2. Segundo Passo",
+            "1.3. Terceiro Passo"
+          ]
+        },
+        {
+          "start": 13,
+          "end": 21,
+          "headings": [
+            "1.4. A Importância do Rascunho",
+            "1.5. A Revisão",
+            "1.6. O Mérito da Prática",
+            "2. Recurso de Prova Discursiva",
+            "2.1. Procedimento",
+            "2.2. O Espelho de Correção"
+          ]
+        },
+        {
+          "start": 22,
+          "end": 23,
+          "headings": [
+            "2.3. A Produção do Recurso"
+          ]
+        }
+      ]
+    },
+    {
+      "total": 0,
+      "key": "11-03",
+      "subject": "11",
+      "title": "Redação Discursiva - Parte III",
+      "pages": 53,
+      "questions": null,
+      "answer": null,
+      "units": [
+        {
+          "start": 6,
+          "end": 14,
+          "headings": [
+            "Redação Discursiva – Parte III"
+          ]
+        },
+        {
+          "start": 15,
+          "end": 23,
+          "headings": [
+            "Redação Discursiva – Parte III (continuação)"
+          ]
+        },
+        {
+          "start": 24,
+          "end": 32,
+          "headings": [
+            "Redação Discursiva – Parte III (continuação)"
+          ]
+        },
+        {
+          "start": 33,
+          "end": 41,
+          "headings": [
+            "Redação Discursiva – Parte III (continuação)"
+          ]
+        },
+        {
+          "start": 42,
+          "end": 50,
+          "headings": [
+            "Redação Discursiva – Parte III (continuação)"
+          ]
+        },
+        {
+          "start": 51,
+          "end": 52,
+          "headings": [
+            "Redação Discursiva – Parte III (continuação)"
+          ]
+        }
+      ]
+    }
+  ]
+}

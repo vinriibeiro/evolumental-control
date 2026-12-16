@@ -52,7 +52,7 @@ import { CopyBlocksModal } from '@/pages/calendar/CopyBlocksModal'
 import { BlockDetails } from './BlockDetails'
 import { MonthView } from './MonthView'
 import { ReplanDialog } from './ReplanDialog'
-import { ActiveCycleCard, ContinueCard, ContinueCourseCard, InboxCard, WeekSummary } from './SidePanels'
+import { ActiveCycleCard, ContinueCard, InboxCard, WeekSummary } from './SidePanels'
 import { TaskDialog, type TaskDraft } from './TaskDialog'
 import { TimeGrid } from './TimeGrid'
 import { WeekTools } from './WeekTools'
@@ -235,12 +235,14 @@ export default function PlanningPage() {
     a.source === 'plan' ? run(() => backend.update('study_plan_items', [eq('id', a.refId)], { status: a.done ? 'pending' : 'done' }), ['study_plan_items']) : run(() => setTaskDone(backend, a.refId, !a.done))
 
   const startActivity = (a: PlanActivity) => {
+    const origin = a.source === 'plan' ? null : taskById.get(a.refId)?.origin_key
+    if (origin?.startsWith('bacen:')) return navigate('/?janela=' + a.refId)
     const label = a.title
     if (a.source === 'plan') {
       const it = itemById.get(a.refId)
-      return void study.start({ subject_id: a.subjectId, topic_id: a.topicId, activity_type: it?.activity_type, plan_item_id: a.refId, minutes: a.duration, source: { kind: 'task', id: a.refId, label, href: '/' } })
+      return void study.start({ subject_id: a.subjectId, topic_id: a.topicId, activity_type: it?.activity_type, plan_item_id: a.refId, minutes: a.duration, source: { kind: 'task', id: a.refId, label, href: '/cronograma' } })
     }
-    return void study.start({ subject_id: a.subjectId, topic_id: a.topicId, task_id: a.refId, project_id: taskById.get(a.refId)?.project_id ?? null, minutes: a.duration, source: { kind: 'task', id: a.refId, label, href: '/' } })
+    return void study.start({ subject_id: a.subjectId, topic_id: a.topicId, task_id: a.refId, project_id: taskById.get(a.refId)?.project_id ?? null, minutes: a.duration, source: { kind: 'task', id: a.refId, label, href: '/cronograma' } })
   }
 
   const addQuick = async () => {
@@ -600,7 +602,6 @@ export default function PlanningPage() {
 
           <div className="space-y-5 xl:col-start-2 xl:row-start-2">
             <ActiveCycleCard />
-            <ContinueCourseCard />
             <ContinueCard tz={tz} />
             <InboxCard onOrganize={organize} />
             <WeekSummary activities={weekActivities} overdue={weekActivities.filter((a) => overdueIds.has(a.id)).length} studiedBySubject={weekStats.stats.bySubject} studiedTotal={weekStats.stats.total} availableMinutes={availableMinutes} onAvailability={() => void ensurePlanThenEdit()} />

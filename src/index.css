@@ -2,71 +2,58 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* VLM Control 2.0 — branco, preto e vermelho. O vermelho aparece só em ações principais, seleção e pontos de atenção. */
+/* Paleta do painel de concursos */
 :root {
-  --bg: #ffffff;
+  --bg: #f3f7f9;
   --surface: #ffffff;
-  --surface-2: #f7f7f7;
-  --border: #e5e7eb;
-  --muted: #6b6b6b;
-  --ink: #171717;
-  --accent: #b91c1c;
-  --accent-strong: #991b1b;
+  --surface-2: #edf4f6;
+  --border: #dce7eb;
+  --muted: #557080;
+  --ink: #15334a;
+  --accent: #087866;
+  --accent-strong: #006455;
   --accent-ink: #ffffff;
-  --wheat: #ffffff;
-  --success: #171717;
-  --danger: #b91c1c;
-  --warning: #b91c1c;
-  --info: #525252;
-  --overlay: rgba(23, 23, 23, 0.45);
-  --sidebar: #f7f7f7;
-  --sidebar-ink: #171717;
-  --sidebar-muted: #6b6b6b;
-  --card-shadow: none;
-  --track: #ececec;
-  /* Séries dos gráficos: vermelho para o destaque, tons neutros para o restante (ordem fixa) */
-  --series-1: #b91c1c;
-  --series-2: #171717;
-  --series-3: #6b6b6b;
-  --series-4: #a3a3a3;
-  --series-5: #d4d4d4;
-  --series-6: #404040;
-  --series-7: #8a8a8a;
-  --series-8: #e3a8a8;
-  --chart-grid: #ececec;
+  --wheat: #effaf7;
+  --success: #087866;
+  --danger: #bb3544;
+  --warning: #9e5b08;
+  --info: #2466a8;
+  --overlay: rgba(9, 38, 54, .52);
+  --sidebar: #103548;
+  --sidebar-ink: #f7ffff;
+  --sidebar-muted: #bed3dc;
+  --card-shadow: 0 3px 12px #10354806;
+  --track: #e1ebef;
+  --series-1: #138574;
+  --series-2: #387fc0;
+  --series-3: #7668c6;
+  --series-4: #d99032;
+  --series-5: #47a6c1;
+  --series-6: #253e69;
+  --series-7: #6ba465;
+  --series-8: #ad709e;
+  --chart-grid: #dce7eb;
   color-scheme: light;
 }
-
 .dark {
-  --bg: #0f0f0f;
-  --surface: #171717;
-  --surface-2: #212121;
-  --border: #2e2e2e;
-  --muted: #a3a3a3;
-  --ink: #f5f5f5;
-  --accent: #dc2626;
-  --accent-strong: #f87171;
+  --bg: #0a1c28;
+  --surface: #122c3b;
+  --surface-2: #1b3b4b;
+  --border: #2a4857;
+  --muted: #a1bdc9;
+  --ink: #edf8fa;
+  --accent: #117e71;
+  --accent-strong: #70e3c5;
   --accent-ink: #ffffff;
-  --wheat: #ffffff;
-  --success: #f5f5f5;
-  --danger: #f87171;
-  --warning: #f87171;
-  --info: #b5b5b5;
-  --overlay: rgba(0, 0, 0, 0.6);
-  --sidebar: #141414;
-  --sidebar-ink: #f5f5f5;
-  --sidebar-muted: #a3a3a3;
-  --card-shadow: none;
-  --track: #2a2a2a;
-  --series-1: #ef4444;
-  --series-2: #f5f5f5;
-  --series-3: #a3a3a3;
-  --series-4: #737373;
-  --series-5: #525252;
-  --series-6: #d4d4d4;
-  --series-7: #8a8a8a;
-  --series-8: #7f1d1d;
-  --chart-grid: #2e2e2e;
+  --wheat: #143b39;
+  --success: #72dfba;
+  --danger: #ff92a2;
+  --warning: #f6c675;
+  --info: #a5ceff;
+  --sidebar: #091a26;
+  --track: #254453;
+  --series-1: #5bd0b8;
+  --chart-grid: #2a4857;
   color-scheme: dark;
 }
 
@@ -115,13 +102,25 @@ button:not(:disabled), a, summary { cursor: pointer; }
 .app-sidebar .brand-wordmark { color: var(--sidebar-ink); }
 .app-sidebar .brand-subtitle { color: var(--sidebar-muted); }
 .evl-sidebar-link { color: var(--sidebar-muted); position: relative; }
-.evl-sidebar-link:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); color: var(--sidebar-ink); }
-.evl-sidebar-link[aria-current='page'] { background: var(--bg); color: var(--sidebar-ink); box-shadow: 0 0 0 1px var(--border); }
-.evl-sidebar-link[aria-current='page']::before { content: ''; position: absolute; left: -12px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: var(--accent); }
+.app-sidebar .text-muted, .app-sidebar button { color: var(--sidebar-muted); }
+.app-sidebar .border-line { border-color: #ffffff20; }
+.app-sidebar button:hover,.evl-sidebar-link:hover { background: #ffffff10; color: white; }
+.evl-sidebar-link[aria-current='page'] { background: #a3ebd9; color: #103548; font-weight: 650; }
+.app-sidebar .evl-sidebar-link { min-height: 44px; }
+.app-top header { background: var(--surface); }
+.app-tabs { width: fit-content; max-width: 100%; padding: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+.app-tabs a { margin: 0; padding: 7px 14px; border: none; border-radius: 10px; }
+.app-tabs a[aria-current=page] { background: var(--surface-2); color: var(--accent-strong); font-weight: 650; }
+.bacen-cycle { background: radial-gradient(ellipse at 100% 0%, #147f79, transparent 75%), linear-gradient(125deg,#10394f,#12485c); }
+.bacen-cycle button { color: #103548; background: #a3ebd9; }
+.bacen-cycle button:hover { background: #c3f9e9; }
+.bacen-figures > div { padding: 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); }
+.bacen-figures svg { stroke: var(--accent-strong); }
+input { accent-color: var(--accent); }
 .evl-hero { background: var(--surface-2); color: var(--ink); }
 .planning-focus {
-  background: radial-gradient(ellipse at 100% 0%, #432825, transparent 65%), #211c1b;
-  border-color: #49312e;
+  background: radial-gradient(ellipse at 100% 0%, #106d6c, transparent 65%), #143950;
+  border-color: #205672;
   color: #fff;
 }
 .course-cover { background-image: linear-gradient(135deg, var(--surface-2), color-mix(in srgb, var(--accent) 10%, var(--surface))); }

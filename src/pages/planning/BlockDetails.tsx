@@ -64,7 +64,7 @@ export function BlockDetails({ item, onClose, onEdit }: { item: StudyPlanItem | 
                 activity_type: item.activity_type,
                 plan_item_id: item.id,
                 minutes: item.duration_minutes,
-                source: { kind: 'task', id: item.id, label: item.topic_id ? `${title} · ${lookups.topicName(item.topic_id)}` : title, href: '/' },
+                source: { kind: 'task', id: item.id, label: item.topic_id ? `${title} · ${lookups.topicName(item.topic_id)}` : title, href: '/cronograma' },
               })
             }}
           >

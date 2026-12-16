@@ -34,7 +34,7 @@ const clockSeconds = async () => {
 await step('abre o app em modo local', async () => {
   await page.goto(BASE)
   await page.getByText('Modo local:').waitFor()
-  await page.getByRole('heading', { level: 1, name: /Bom dia|Boa tarde|Boa noite|Boa madrugada/ }).waitFor()
+  await page.getByRole('heading', { level: 1, name: /BACEN · Auditor TI/ }).waitFor()
 })
 
 await step('cria matéria', async () => {
@@ -85,13 +85,13 @@ await step('cronômetro: iniciar, pausar, continuar, recarregar e finalizar', as
 await step('histórico e tela inicial refletem a sessão salva', async () => {
   await page.goto(`${BASE}/sala/historico`)
   await page.getByText('Direito Administrativo').first().waitFor()
-  await page.goto(BASE)
+  await page.goto(`${BASE}/cronograma`)
   await page.getByText('Continuar de onde parei').waitFor()
 })
 
 // ------------------------------------------------------------------ 2.0
 await step('planejamento: tarefa rápida só com título e com horário/duração no texto', async () => {
-  await page.goto(BASE)
+  await page.goto(`${BASE}/cronograma`)
   const quick = page.getByLabel('Adicionar tarefa rápida')
   await quick.fill('Pagar internet')
   await quick.press('Enter')
@@ -102,7 +102,7 @@ await step('planejamento: tarefa rápida só com título e com horário/duraçã
 })
 
 await step('fluxo C: tarefa atrasada → prévia de replanejamento → confirmação → agenda atualizada', async () => {
-  await page.goto(BASE)
+  await page.goto(`${BASE}/cronograma`)
   await page.getByRole('button', { name: /Reorganizar minha semana/ }).first().click()
   const d = page.getByRole('dialog')
   await d.getByText('Novos horários sugeridos').waitFor()
@@ -179,7 +179,7 @@ await step('endereços das áreas removidas retornam ao planejamento', async () 
   }
 })
 
-const pages = ['/', '/revisoes', '/ciclos', '/materias', '/flashcards', '/biblioteca', '/cursos', '/cadernos', '/sala', '/sala/historico', '/metas', '/evolucao', '/relatorio-semanal', '/configuracoes']
+const pages = ['/', '/bacen/acervo', '/bacen/erros', '/cronograma', '/revisoes', '/ciclos', '/materias', '/flashcards', '/biblioteca', '/cursos', '/cadernos', '/sala', '/sala/historico', '/metas', '/evolucao', '/relatorio-semanal', '/configuracoes']
 for (const [label, vp] of [
   ['desktop', { width: 1366, height: 860 }],
   ['celular', { width: 390, height: 844 }],

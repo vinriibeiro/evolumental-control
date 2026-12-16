@@ -7,6 +7,7 @@ import { ConfirmProvider, Spinner, ToastProvider } from '@/components/ui/feedbac
 import { ForgotPasswordPage, LoginPage, ResetPasswordPage, SignUpPage } from '@/pages/auth/AuthPages'
 
 // Planejamento e revisões
+const BacenPage = lazy(() => import('@/features/bacen/BacenPage'))
 const PlanningPage = lazy(() => import('@/pages/planning/PlanningPage'))
 const ReviewsPage = lazy(() => import('@/pages/reviews/ReviewsPage'))
 const CyclePage = lazy(() => import('@/pages/cycles/CyclePage'))
@@ -77,11 +78,12 @@ export function App() {
                     }
                   >
                     {/* Planejamento */}
-                    <Route index element={<PlanningPage />} />
+                    <Route index element={<BacenPage />} />
+                    <Route path="bacen/:section" element={<BacenPage />} />
+                    <Route path="cronograma" element={<PlanningPage />} />
                     <Route path="revisoes" element={<ReviewsPage />} />
                     <Route path="ciclos" element={<CyclePage />} />
-                    <Route path="calendario" element={<Navigate to="/" replace />} />
-                    <Route path="cronograma" element={<Navigate to="/" replace />} />
+                    <Route path="calendario" element={<Navigate to="/cronograma" replace />} />
                     <Route path="espaco" element={<Navigate to="/" replace />} />
 
                     {/* Matérias e revisões pessoais */}

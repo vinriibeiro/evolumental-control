@@ -1,14 +1,13 @@
-# VLM Control
+# VLM Control · BACEN
 
-Planejamento pessoal para organizar cursos, leituras, sessões de estudo e anotações em um só lugar.
-
-![Logo](public/brand/logo-full.svg)
+Preparação para concursos por ciclo, com revisão ativa e acompanhamento por assunto. O plano usa referências de páginas para leitura externa e libera uma bateria por vez em cada disciplina.
 
 | Área | O que você faz |
 |---|---|
-| **Meu Planejamento** | Cria tarefas e matérias do zero, organiza a agenda por dia, semana ou mês, monta ciclos e agenda revisões. |
-| **Meus Cursos** | Importa cursos do Drive, reúne partes numeradas em pastas e abre aulas, PDFs e HTMLs dentro do app. [Guia de cursos](docs/CURSOS.md) |
-| **Meus Livros** | Lê EPUBs, ajusta fonte e tema, e retoma da última posição. [Guia da estante](docs/BIBLIOTECA.md) |
+| **Plano BACEN** | Configura o ciclo, consulta a próxima leitura e marca os tópicos estudados por fora. |
+| **Planejamento** | Organiza o cronograma, as disciplinas e a ordem dos blocos. |
+| **Revisões** | Resolve as baterias de 25 por disciplina, registra acertos do Gran e do Qconcursos e consulta os baralhos de flashcards. |
+| **Caderno de erros** | Busca os assuntos com mais erros, abre o Qconcursos e registra novas tentativas. |
 | **Meus Cadernos** | Cria páginas no caderno e seção escolhidos, retoma a edição e organiza anotações com tags, links, versões e revisões. [Guia de cadernos](docs/CADERNOS.md) |
 | **Sala de Estudos** | Registra tempo líquido com cronômetro, temporizador ou Pomodoro. Acompanha sessões, metas, evolução e relatório semanal. |
 
@@ -95,6 +94,7 @@ npm run check        # tudo acima + build de produção
 Testes de ponta a ponta no navegador (modo local; requer `npm run dev` em outro terminal):
 
 ```bash
+node e2e/bacen.mjs   # plano BACEN no servidor local da porta 5186
 npm run test:e2e     # fluxos reais + todas as páginas em desktop e celular
 npm run screenshots  # capturas de estados com dados de exemplo
 npm run test:e2e:videos # sala de estudos: timer, tela cheia, cinema, recarga e celular
@@ -102,7 +102,7 @@ npm run test:e2e:cursos # importação simulada, pastas, leitor HTML, PDF e celu
 npm run test:e2e:cadernos # editor, organização, revisões e exportação
 ```
 
-### Estudar com vídeos
+### Rotas antigas de vídeos
 
 Em **Meus Cursos → Vídeos**, informe a duração e clique em **Iniciar foco**. O temporizador vincula novas sessões à matéria e ao tópico da aula. Ao finalizar, use **Revisar e salvar sessão** para registrar o tempo no histórico.
 

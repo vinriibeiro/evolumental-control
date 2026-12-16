@@ -124,7 +124,7 @@ export function AppShell() {
       </a>
 
       {/* Barra lateral (desktop): compacta e recolhível */}
-      <aside className={cn('app-sidebar sticky top-0 hidden h-dvh shrink-0 flex-col transition-[width] duration-200 lg:flex', collapsed ? 'w-[64px]' : 'w-[224px]')} aria-label="Navegação principal">
+      <aside className={cn('app-sidebar sticky top-0 hidden h-dvh shrink-0 flex-col transition-[width] duration-200 lg:flex', collapsed ? 'w-[64px]' : 'w-[236px]')} aria-label="Navegação principal">
         <SidebarContent collapsed={collapsed} />
         <div className="border-t border-line p-2">
           <IconButton label={collapsed ? 'Expandir menu' : 'Recolher menu'} size="sm" onClick={() => setCollapsed((c) => !c)} className="w-full text-muted">
@@ -206,7 +206,7 @@ export function AppShell() {
       </div>
 
       <nav aria-label="Navegação rápida" className="evl-mobile-nav fixed inset-x-0 bottom-0 z-40 flex items-stretch justify-around border-t border-line bg-bg/95 px-1 pt-1.5 backdrop-blur lg:hidden">
-        {MENU.filter((item) => item.to !== '/configuracoes').map((item) => {
+        {MENU.filter((item) => !['/configuracoes','/cadernos'].includes(item.to)).map((item) => {
           const active = groupFor(location.pathname) === item
           return (
             <Link key={item.to} to={item.to} aria-current={active ? 'page' : undefined} className={cn('flex min-h-12 min-w-0 flex-1 flex-col items-center gap-1 rounded-lg px-1 py-1 text-[10px]', active ? 'font-semibold text-ink' : 'text-muted')}>
@@ -256,13 +256,13 @@ function SidebarContent({ collapsed, large }: { collapsed: boolean; large?: bool
   const current = groupFor(location.pathname)
   return (
     <>
-      <div className={cn('flex h-14 shrink-0 items-center', collapsed ? 'justify-center px-2' : 'px-4')}>
+      <div className={cn('flex h-[74px] shrink-0 items-center', collapsed ? 'justify-center px-2' : 'px-4')}>
         <Link to="/" aria-label="VLM Control — início">
           <Logo collapsed={collapsed} />
         </Link>
       </div>
       <nav aria-label="Menu principal" className="scroll-thin flex-1 overflow-y-auto px-3 py-3">
-        <ul className="flex flex-col gap-1">
+        <ul className="flex flex-col gap-2">
           {MENU.map((item) => {
             const isActive = current === item
             return (

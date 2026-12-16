@@ -27,6 +27,7 @@ export function FinishReview({ session: s }: { session: SessionWithPauses }) {
   const [activity, setActivity] = useState<ActivityType>(s.activity_type)
   const [notes, setNotes] = useState(s.notes ?? '')
   const [adjust, setAdjust] = useState('0')
+  const bacen = lookups.topicById.get(link.topicId ?? '')?.trail_key?.startsWith('bacen.')
   const [scheduleReviews, setScheduleReviews] = useState(settings.autoReviews)
   const [completeIds, setCompleteIds] = useState<string[]>([])
   const [cycleDecision, setCycleDecision] = useState<PartialDecision>('resume')
@@ -63,7 +64,7 @@ export function FinishReview({ session: s }: { session: SessionWithPauses }) {
         activity_type: activity,
         notes: notes.trim().slice(0, 4000) || null,
         adjustment_seconds: adjMin * 60,
-        scheduleReviews: scheduleReviews && link.topicId ? settings.reviewIntervals : [],
+        scheduleReviews: !bacen && scheduleReviews && link.topicId ? settings.reviewIntervals : [],
         completeReviewIds: completeIds,
         cycleDecision,
         timezone: settings.timezone,
@@ -140,7 +141,8 @@ export function FinishReview({ session: s }: { session: SessionWithPauses }) {
         </div>
         <Field label="Observações">{(id) => <Textarea id={id} rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={4000} />}</Field>
 
-        {link.topicId && (
+        {bacen && <p className="text-sm text-muted">Ao concluir a aula no plano BACEN, abra Revisões para resolver os grupos de questões.</p>}
+        {link.topicId && !bacen && (
           <div className="space-y-2 rounded-xl border border-line p-4">
             <Checkbox
               label={`Agendar revisões deste tópico em ${settings.reviewIntervals.join(', ')} dia(s)`}

@@ -76,7 +76,7 @@ export function TopicPanel({ topic, subject, allTopics, stats, nextReview, onClo
         footer={
           <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
             <div className="col-span-2 [&>button]:w-full sm:[&>button]:w-auto">
-              <StudiedButton topic={topic} />
+              {topic.trail_key?.startsWith('bacen.') ? <Button onClick={() => navigate('/bacen/acervo?ler=' + topic.trail_key)}>Abrir checklist</Button> : <StudiedButton topic={topic} />}
             </div>
             <Button className="w-full sm:w-auto" icon={<Pencil className="size-4" />} onClick={() => setEditing(true)}>
               Editar
@@ -116,7 +116,7 @@ export function TopicPanel({ topic, subject, allTopics, stats, nextReview, onClo
                 <Brain className="size-4 text-accent-strong" /> Revisões
               </h3>
               <div className="mb-2 flex flex-wrap gap-2">
-                {[1, 7, 30].map((d) => (
+                {!topic.trail_key?.startsWith('bacen.') && settings.reviewIntervals.map((d) => (
                   <Button key={d} size="sm" onClick={() => scheduleReview(d)} loading={insertReview.isPending}>
                     + em {d} dia{d > 1 ? 's' : ''}
                   </Button>

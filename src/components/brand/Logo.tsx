@@ -2,7 +2,7 @@ import { cn } from '@/lib/cn'
 
 /**
  * Símbolo VLM Control: livro aberto (conhecimento), relógio (tempo) e seta ascendente (evolução) — o ponteiro do
- * relógio é a própria seta. Identidade 2.0: preto e branco, com a seta em vermelho como único ponto de cor.
+ * relógio é a própria seta.
  */
 export function LogoMark({ variant = 'tile', className, title = 'VLM Control' }: { variant?: 'tile' | 'plain'; className?: string; title?: string }) {
   const base = (
@@ -24,16 +24,16 @@ export function LogoMark({ variant = 'tile', className, title = 'VLM Control' }:
       <title>{title}</title>
       {variant === 'tile' ? (
         <>
-          <rect width="64" height="64" rx="16" fill="#171717" />
+          <rect width="64" height="64" rx="16" fill="#087866" />
           <g transform="translate(6.4 6.4) scale(0.8)" fill="none" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round">
             <g stroke="#FFFFFF">{base}</g>
-            <g stroke="#EF4444">{arrow}</g>
+            <g stroke="#b0fedc">{arrow}</g>
           </g>
         </>
       ) : (
         <g fill="none" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
           <g stroke="currentColor">{base}</g>
-          <g stroke="#B91C1C">{arrow}</g>
+          <g stroke="#087866">{arrow}</g>
         </g>
       )}
     </svg>

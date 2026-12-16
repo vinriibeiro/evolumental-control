@@ -1,5 +1,6 @@
+import {groupOf,oldSchedule,reconcile} from '@/features/bacen/groups'
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Brain, CalendarClock, Check, Layers, Play, Plus, Trash2, X } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Field, Input, Textarea } from '@/components/ui/Field'
@@ -8,7 +9,7 @@ import { ActionMenu, MenuItem } from '@/components/ui/Menu'
 import { Modal } from '@/components/ui/Modal'
 import { EmptyState, QueryState, useConfirm, useToast } from '@/components/ui/feedback'
 import { SubjectTopicSelect } from '@/components/SubjectTopicSelect'
-import { useCount, useInsert, useList, useRemove, useUpdate } from '@/hooks/data'
+import { useTransaction, useCount, useInsert, useList, useRemove, useUpdate } from '@/hooks/data'
 import { useLookups } from '@/hooks/domain'
 import { useSettings } from '@/hooks/useSettings'
 import { eq, gt, inList, lt, lte } from '@/lib/data/types'
@@ -22,7 +23,9 @@ const PAGE = 30
 export default function ReviewsPage() {
   const settings = useSettings()
   const today = todayKey(settings.timezone)
-  const [tab, setTab] = useState<Tab>('pending')
+  const [params, setParams] = useSearchParams()
+  const day = params.get('dia')
+  const [tab, setTab] = useState<Tab>(day && day > today ? 'upcoming' : 'pending')
   const [limit, setLimit] = useState(PAGE)
   const [form, setForm] = useState<{ review: Review | null } | null>(null)
   const [postpone, setPostpone] = useState<Review | null>(null)
@@ -42,13 +45,16 @@ export default function ReviewsPage() {
         : tab === 'done'
           ? [eq('status', 'done')]
           : [eq('status', 'cancelled')]
-  const order = tab === 'done' ? [{ column: 'done_at', ascending: false }] : tab === 'cancelled' ? [{ column: 'updated_at', ascending: false }] : [{ column: 'scheduled_for' }]
+  if (day && /^\d{4}-\d{2}-\d{2}$/.test(day)) filters.push(eq('scheduled_for', day))
+  const order = tab === 'done' ? [{ column: 'done_at', ascending: false }] : tab === 'cancelled' ? [{ column: 'updated_at', ascending: false }] : [{ column: 'scheduled_for' },{column:'title'}]
   const reviews = useList('reviews', { filters, order, limit, count: true }, { keepPrevious: true })
   const overdue = useCount('reviews', [inList('status', ['planned', 'postponed']), lt('scheduled_for', today)])
   const dueToday = useCount('reviews', [inList('status', ['planned', 'postponed']), eq('scheduled_for', today)])
   const doneWeek = useCount('reviews', [eq('status', 'done'), { column: 'done_at', op: 'gte', value: minuteIso(-7 * 86400000) }])
   const cardsDue = useCount('flashcards', [inList('status', ['new', 'learning', 'review']), lte('due_at', minuteIso())])
 
+  const sync=useTransaction(['reviews'],async db=>reconcile(db,today))
+  const hasOld=reviews.data?.rows.some(r=>oldSchedule(r)&&lookups.topicById.get(r.topic_id??'')?.trail_key?.startsWith('bacen.'))
   const complete = (r: Review) =>
     update
       .mutateAsync({ id: r.id, patch: { status: 'done', done_at: new Date().toISOString() } })
@@ -59,7 +65,7 @@ export default function ReviewsPage() {
     <div>
       <PageHeader
         title="Revisões"
-        description="Revisões planejadas de tópicos e flashcards. Uma revisão só conta como feita quando você a registra."
+        description="Resolva 25 questões por grupo, do PDF mais antigo ao atual. Ao salvar o resultado, o próximo grupo da disciplina é liberado."
         actions={
           <>
             <Link to="/flashcards" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-line px-4 text-sm font-medium text-ink hover:bg-surface-2">
@@ -85,9 +91,14 @@ export default function ReviewsPage() {
           </Button>
         </Card>
       </div>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface p-4 text-sm">
+        <span className="min-w-48 flex-1">{hasOld?'Atualize a fila para cancelar os antigos lembretes automáticos pendentes do BACEN e liberar os grupos das aulas concluídas. O histórico será preservado.':'A e B usam o Gran. Complete o que faltar no Qconcursos. Para C e D, use o Qconcursos com prioridade para a FGV.'}</span>
+        <Button size="sm" loading={sync.isPending} onClick={()=>void sync.mutateAsync(undefined).then(n=>toast.success('Fila atualizada. Novos grupos · '+n)).catch(toast.error)}>Atualizar grupos</Button>
+      </div>
+      {day && <Button className="mb-3" onClick={() => setParams({})}>Limpar filtro de data · {day} ×</Button>}
       <Tabs
         value={tab}
-        onChange={setTab}
+        onChange={(v) => { setParams({}); setTab(v) }}
         tabs={[
           { value: 'pending', label: 'Pendentes' },
           { value: 'upcoming', label: 'Próximas' },
@@ -100,21 +111,23 @@ export default function ReviewsPage() {
           <EmptyState
             icon={<Brain className="size-8" />}
             title={tab === 'pending' ? 'Nenhuma revisão pendente' : tab === 'upcoming' ? 'Nenhuma revisão futura' : tab === 'done' ? 'Nenhuma revisão realizada ainda' : 'Nenhuma revisão cancelada'}
-            description={tab === 'pending' ? 'Ao salvar uma sessão com tópico, você pode agendar revisões automáticas (1, 7 e 30 dias).' : undefined}
+            description={tab === 'pending' ? 'Finalize todos os trechos de uma aula para liberar os grupos de questões.' : undefined}
           />
         ) : (
           <Card>
             <ul className="divide-y divide-line">
               {reviews.data!.rows.map((r) => {
+                const key = lookups.topicById.get(r.topic_id ?? '')?.trail_key
+                const group=groupOf(r)
                 const late = r.status !== 'done' && r.status !== 'cancelled' && r.scheduled_for < today
                 return (
                   <li key={r.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
                     <ColorDot color={lookups.subjectColor(r.subject_id)} />
-                    <div className="min-w-0 flex-1">
+                    <div className="min-w-[min(100%,240px)] flex-1">
                       <p className="truncate text-sm font-medium text-ink">{r.title}</p>
                       <p className="truncate text-xs text-muted">
                         {lookups.subjectName(r.subject_id)}
-                        {r.topic_id ? ` › ${lookups.topicName(r.topic_id)}` : ''}
+                        {r.topic_id && !group ? ` › ${lookups.topicName(r.topic_id)}` : ''}
                       </p>
                       <p className="mt-0.5 text-xs">
                         <span className={late ? 'font-medium text-danger' : 'text-muted'}>
@@ -124,22 +137,24 @@ export default function ReviewsPage() {
                         {r.done_at && <span className="text-success"> · Realizada em {formatDateTime(new Date(r.done_at).getTime(), settings.timezone, settings.hourFormat)}</span>}
                       </p>
                     </div>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       {r.origin === 'auto' && <Badge>automática</Badge>}
                       <Badge>{REVIEW_STATUS_LABELS[r.status]}</Badge>
                       {(r.status === 'planned' || r.status === 'postponed') && (
                         <>
-                          {r.topic_id && (
+                          {key?.startsWith('bacen.') ? (
+                            <Button size="sm" variant="primary" onClick={() => navigate('/bacen/acervo?ler=' + key + '&revisao=' + r.id)}>{group?'Resolver '+group:'Revisar trecho'}</Button>
+                          ) : r.topic_id && (
                             <Button size="sm" variant="ghost" icon={<Play className="size-3.5" />} onClick={() => navigate(`/sala?materia=${r.subject_id ?? ''}&topico=${r.topic_id}&atividade=review`)}>
                               Estudar
                             </Button>
                           )}
-                          <Button size="sm" icon={<Check className="size-3.5" />} onClick={() => complete(r)}>
+                          {!group&&<Button size="sm" icon={<Check className="size-3.5" />} onClick={() => complete(r)}>
                             Concluir
-                          </Button>
+                          </Button>}
                         </>
                       )}
-                      <ActionMenu label="Mais ações">
+                      {!group?<ActionMenu label="Mais ações">
                         {(close) => (
                           <>
                             {(r.status === 'planned' || r.status === 'postponed') && (
@@ -168,7 +183,7 @@ export default function ReviewsPage() {
                             </MenuItem>
                           </>
                         )}
-                      </ActionMenu>
+                      </ActionMenu>:['planned','postponed'].includes(r.status)?<Button size="sm" onClick={()=>setPostpone(r)}>Adiar</Button>:null}
                     </div>
                   </li>
                 )
