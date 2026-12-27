@@ -1,13 +1,13 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { ChevronsLeft, ChevronsRight, CloudOff, LogOut, Menu, Moon, Pause, Play, Search, Settings, Sun, X } from 'lucide-react'
-import { MENU, groupFor, tabsFor, titleFor } from './nav'
+import { ChevronsLeft, ChevronsRight, CloudOff, LogOut, Menu, MoreHorizontal, Pause, Play, Search, Settings, X } from 'lucide-react'
+import { MENU, SECTIONS, groupFor, tabsFor, titleFor } from './nav'
 import { useAuth } from './auth'
 import { Logo, LogoMark } from '@/components/brand/Logo'
 import { IconButton } from '@/components/ui/Button'
 import { Spinner, useToast } from '@/components/ui/feedback'
 import { cn } from '@/lib/cn'
-import { useProfile, useApplyTheme, useSettings, useUpdateSettings } from '@/hooks/useSettings'
+import { useProfile, useApplyTheme, useSettings } from '@/hooks/useSettings'
 import { useLiveSession, useSessionActions } from '@/features/timer/useLiveSession'
 import { ROOM_PATH } from '@/features/timer/useStartStudy'
 import { TimerAlerts } from '@/features/timer/TimerAlerts'
@@ -38,27 +38,15 @@ export function AppShell() {
   const [collapsed, setCollapsed] = useState(() => readFlag('evl:sidebar-collapsed'))
   const [mobileOpen, setMobileOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
-  const [systemDark, setSystemDark] = useState(() => window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false)
   const topRef = useRef<HTMLDivElement>(null)
   const mobileRef = useRef<HTMLElement>(null)
   const location = useLocation()
   const settings = useSettings()
-  const updateSettings = useUpdateSettings()
   const profileQuery = useProfile()
   const auth = useAuth()
-  const toast = useToast()
-  const dark = settings.theme === 'dark' || (settings.theme === 'system' && systemDark)
   useApplyTheme(profileQuery.isSuccess ? settings.theme : null)
 
   useEffect(() => setMobileOpen(false), [location.pathname])
-  useEffect(() => {
-    const media = window.matchMedia?.('(prefers-color-scheme: dark)')
-    if (!media) return
-    const changed = () => setSystemDark(media.matches)
-    changed()
-    media.addEventListener('change', changed)
-    return () => media.removeEventListener('change', changed)
-  }, [])
   useEffect(() => {
     const desktop = window.matchMedia?.('(min-width: 1024px)')
     if (!desktop) return
@@ -124,7 +112,7 @@ export function AppShell() {
       </a>
 
       {/* Barra lateral (desktop): compacta e recolhível */}
-      <aside className={cn('app-sidebar sticky top-0 hidden h-dvh shrink-0 flex-col transition-[width] duration-200 lg:flex', collapsed ? 'w-[64px]' : 'w-[236px]')} aria-label="Navegação principal">
+      <aside className={cn('app-sidebar sticky top-0 hidden h-dvh shrink-0 flex-col transition-[width] duration-200 lg:flex', collapsed ? 'w-[68px]' : 'w-[244px]')} aria-label="Navegação principal">
         <SidebarContent collapsed={collapsed} />
         <div className="border-t border-line p-2">
           <IconButton label={collapsed ? 'Expandir menu' : 'Recolher menu'} size="sm" onClick={() => setCollapsed((c) => !c)} className="w-full text-muted">
@@ -150,19 +138,22 @@ export function AppShell() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <div ref={topRef} className="app-top sticky top-0 z-30">
-          <header className="flex h-14 items-center gap-2 border-b border-line bg-bg/95 px-4 backdrop-blur max-[375px]:gap-1 max-[375px]:px-2 sm:gap-3 sm:px-6">
+          <header className="flex h-14 items-center gap-2 border-b border-line px-4 backdrop-blur-xl max-[375px]:gap-1 max-[375px]:px-2 sm:gap-3 sm:px-6">
             <IconButton label="Abrir menu" size="sm" className="lg:hidden" onClick={() => setMobileOpen(true)}>
               <Menu className="size-5" />
             </IconButton>
             <Link to="/" className="lg:hidden" aria-label="Início">
               <LogoMark className="size-7" />
             </Link>
-            <p className="min-w-0 flex-1 truncate text-sm font-semibold text-ink max-sm:sr-only">{titleFor(location.pathname)}</p>
+            <p className="min-w-0 flex-1 truncate text-sm font-medium text-muted max-sm:sr-only">
+              <span className="text-faint">BACEN · </span>
+              <span className="text-ink">{titleFor(location.pathname)}</span>
+            </p>
             <span className="flex-1 sm:hidden" />
             <LiveTimerChip />
             <button
               onClick={() => setSearchOpen(true)}
-              className="hidden h-9 w-52 items-center gap-2 rounded-lg border border-line bg-surface-2 px-3 text-xs text-muted transition-colors hover:border-ink/30 hover:text-ink md:flex xl:w-60"
+              className="hidden h-9 w-52 items-center gap-2 rounded-xl border border-line bg-white/[0.03] px-3 text-xs text-muted transition-colors hover:border-[var(--border-strong)] hover:text-ink md:flex xl:w-60"
             >
               <Search className="size-4" />
               Buscar
@@ -172,15 +163,6 @@ export function AppShell() {
               <Search className="size-5" />
             </IconButton>
             <Notifications />
-            <IconButton
-              label={dark ? 'Ativar tema claro' : 'Ativar tema escuro'}
-              size="sm"
-              disabled={!profileQuery.isSuccess || updateSettings.isPending}
-              onClick={() => updateSettings.mutate({ theme: dark ? 'light' : 'dark' }, { onError: (error) => toast.error(error) })}
-              className="max-sm:hidden"
-            >
-              {dark ? <Sun className="size-[18px]" /> : <Moon className="size-[18px]" />}
-            </IconButton>
             <ProfileMenu />
           </header>
 
@@ -197,7 +179,7 @@ export function AppShell() {
           )}
         </div>
 
-        <main id="conteudo" className="mx-auto w-full max-w-[1480px] min-w-0 flex-1 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+        <main id="conteudo" className="mx-auto w-full max-w-[1480px] min-w-0 flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-10">
           <SectionTabs pathname={location.pathname} />
           <Suspense fallback={<Spinner />}>
             <Outlet />
@@ -205,8 +187,8 @@ export function AppShell() {
         </main>
       </div>
 
-      <nav aria-label="Navegação rápida" className="evl-mobile-nav fixed inset-x-0 bottom-0 z-40 flex items-stretch justify-around border-t border-line bg-bg/95 px-1 pt-1.5 backdrop-blur lg:hidden">
-        {MENU.filter((item) => item.to !== '/configuracoes').map((item) => {
+      <nav aria-label="Navegação rápida" className="evl-mobile-nav fixed inset-x-0 bottom-0 z-40 flex items-stretch justify-around border-t border-line bg-[rgba(7,9,13,0.85)] px-1 pt-1.5 backdrop-blur-xl lg:hidden">
+        {MENU.filter((item) => item.mobile).map((item) => {
           const active = groupFor(location.pathname) === item
           return (
             <Link key={item.to} to={item.to} aria-current={active ? 'page' : undefined} className={cn('flex min-h-12 min-w-0 flex-1 flex-col items-center gap-1 rounded-lg px-1 py-1 text-[10px]', active ? 'font-semibold text-ink' : 'text-muted')}>
@@ -215,6 +197,10 @@ export function AppShell() {
             </Link>
           )
         })}
+        <button onClick={() => setMobileOpen(true)} className="flex min-h-12 min-w-0 flex-1 flex-col items-center gap-1 rounded-lg px-1 py-1 text-[10px] text-muted">
+          <MoreHorizontal className="size-5" aria-hidden />
+          <span>Mais</span>
+        </button>
       </nav>
 
       <TimerAlerts />
@@ -256,30 +242,35 @@ function SidebarContent({ collapsed, large }: { collapsed: boolean; large?: bool
   const current = groupFor(location.pathname)
   return (
     <>
-      <div className={cn('flex h-[74px] shrink-0 items-center', collapsed ? 'justify-center px-2' : 'px-4')}>
+      <div className={cn('flex h-[72px] shrink-0 items-center', collapsed ? 'justify-center px-2' : 'px-5')}>
         <Link to="/" aria-label="VLM Control — início">
           <Logo collapsed={collapsed} />
         </Link>
       </div>
-      <nav aria-label="Menu principal" className="scroll-thin flex-1 overflow-y-auto px-3 py-3">
-        <ul className="flex flex-col gap-2">
-          {MENU.map((item) => {
-            const isActive = current === item
-            return (
-              <li key={item.to}>
-                <Link
-                  to={item.to}
-                  aria-current={isActive ? 'page' : undefined}
-                  title={collapsed ? item.label : undefined}
-                  className={cn('evl-sidebar-link flex items-center gap-3 rounded-lg font-medium transition-colors', large ? 'px-3 py-3 text-sm' : 'px-3 py-2.5 text-[13px]', collapsed && 'justify-center px-0')}
-                >
-                  <item.icon className="size-[18px] shrink-0" aria-hidden />
-                  {collapsed ? <span className="sr-only">{item.label}</span> : <span className="truncate">{item.label}</span>}
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
+      <nav aria-label="Menu principal" className="scroll-thin flex-1 overflow-y-auto px-3 py-2">
+        {SECTIONS.map((section) => (
+          <div key={section} className="mb-4">
+            {collapsed ? <div className="mx-auto mb-2 h-px w-6 bg-[var(--border)]" /> : <p className="mb-1.5 px-3 text-[10px] font-semibold tracking-[0.16em] text-faint uppercase">{section}</p>}
+            <ul className="flex flex-col gap-0.5">
+              {MENU.filter((item) => item.section === section).map((item) => {
+                const isActive = current === item
+                return (
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
+                      aria-current={isActive ? 'page' : undefined}
+                      title={collapsed ? item.label : undefined}
+                      className={cn('evl-sidebar-link flex items-center gap-3 rounded-xl font-medium transition-colors', large ? 'px-3 py-3 text-sm' : 'px-3 py-2 text-[13px]', collapsed && 'justify-center px-0')}
+                    >
+                      <item.icon className="size-[18px] shrink-0" aria-hidden />
+                      {collapsed ? <span className="sr-only">{item.label}</span> : <span className="truncate">{item.label}</span>}
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        ))}
       </nav>
     </>
   )
@@ -298,7 +289,7 @@ function LiveTimerChip() {
   const s = live.data
   const now = useNow(1000, Boolean(s))
   const location = useLocation()
-  if (!s || location.pathname === ROOM_PATH) return null
+  if (!s || location.pathname === ROOM_PATH || location.pathname === '/sala') return null
   const paused = Boolean(openPause(s.pauses))
   const st = s.status === 'active' ? phaseStatus(s, s.pauses, now) : null
   const pending = s.status === 'pending_review'
@@ -312,7 +303,7 @@ function LiveTimerChip() {
           {paused ? <Play className="size-3.5" /> : <Pause className="size-3.5" />}
         </button>
       )}
-      <Link to={ROOM_PATH} className="flex h-full min-w-0 items-center gap-2 px-3 hover:bg-surface-2 max-[375px]:gap-1 max-[375px]:px-1.5" aria-label={`Sessão em andamento: ${what}, ${clock}. Abrir a Sala de Estudos`}>
+      <Link to={ROOM_PATH} className="flex h-full min-w-0 items-center gap-2 px-3 hover:bg-surface-2 max-[375px]:gap-1 max-[375px]:px-1.5" aria-label={`Sessão em andamento: ${what}, ${clock}. Abrir o modo foco`}>
         <span className={cn('size-1.5 shrink-0 rounded-full', paused || pending ? 'bg-muted' : 'bg-accent')} aria-hidden />
         <span className="tabular font-semibold text-ink">{clock}</span>
         <span className="hidden max-w-40 truncate text-xs text-muted md:inline">{what}</span>
@@ -337,13 +328,13 @@ function ProfileMenu() {
       .toUpperCase() || 'E'
   return (
     <div className="relative">
-      <button onClick={() => setOpen((o) => !o)} aria-haspopup="menu" aria-expanded={open} aria-label="Perfil" className="flex size-8 items-center justify-center rounded-full bg-ink text-[11px] font-semibold text-bg">
+      <button onClick={() => setOpen((o) => !o)} aria-haspopup="menu" aria-expanded={open} aria-label="Perfil" className="flex size-8 items-center justify-center rounded-full bg-gradient-to-br from-[#34d399] to-[#0e7490] text-[11px] font-semibold text-[#03140d] ring-1 ring-white/10">
         {initials}
       </button>
       {open && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} aria-hidden />
-          <div role="menu" className="animate-fade-in absolute right-0 z-50 mt-2 w-64 rounded-xl border border-line bg-bg p-2 shadow-lg">
+          <div role="menu" className="animate-fade-in absolute right-0 z-50 mt-2 w-64 rounded-2xl border border-line bg-[var(--glass-strong)] p-2 shadow-2xl backdrop-blur-xl">
             <div className="px-3 py-2">
               <p className="truncate text-sm font-semibold text-ink">{name}</p>
               <p className="truncate text-xs text-muted">{auth.mode === 'local' ? 'Modo local (sem conta)' : auth.user?.email}</p>

@@ -24,16 +24,23 @@ export function LogoMark({ variant = 'tile', className, title = 'VLM Control' }:
       <title>{title}</title>
       {variant === 'tile' ? (
         <>
-          <rect width="64" height="64" rx="16" fill="#087866" />
+          <defs>
+            <linearGradient id="vlm-tile" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#34d399" />
+              <stop offset="100%" stopColor="#0e7490" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="18" fill="url(#vlm-tile)" />
+          <rect x="1" y="1" width="62" height="62" rx="17" fill="none" stroke="#ffffff" strokeOpacity="0.25" />
           <g transform="translate(6.4 6.4) scale(0.8)" fill="none" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round">
-            <g stroke="#FFFFFF">{base}</g>
-            <g stroke="#b0fedc">{arrow}</g>
+            <g stroke="#03140d">{base}</g>
+            <g stroke="#ffffff">{arrow}</g>
           </g>
         </>
       ) : (
         <g fill="none" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
           <g stroke="currentColor">{base}</g>
-          <g stroke="#087866">{arrow}</g>
+          <g stroke="#34d399">{arrow}</g>
         </g>
       )}
     </svg>
@@ -47,7 +54,7 @@ export function Wordmark({ className, compact }: { className?: string; compact?:
       <span className="brand-wordmark truncate text-[17px] font-bold tracking-[-0.04em] text-ink">
         VLM<span className="ml-1 font-normal tracking-tight">Control</span>
       </span>
-      {!compact && <span className="brand-subtitle mt-1 text-[9px] font-medium tracking-[0.16em] text-muted">2.0</span>}
+      {!compact && <span className="brand-subtitle mt-1 text-[9px] font-semibold tracking-[0.2em] text-muted">PLANO BACEN</span>}
     </span>
   )
 }
@@ -55,8 +62,8 @@ export function Wordmark({ className, compact }: { className?: string; compact?:
 export function Logo({ className, collapsed }: { className?: string; collapsed?: boolean }) {
   return (
     <span className={cn('flex min-w-0 items-center gap-2.5', className)}>
-      <LogoMark className="size-8" />
-      {!collapsed && <Wordmark compact />}
+      <LogoMark className="size-9" />
+      {!collapsed && <Wordmark />}
     </span>
   )
 }

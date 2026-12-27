@@ -24,7 +24,7 @@ export interface StudyTarget {
   after?: 'room' | 'stay'
 }
 
-export const ROOM_PATH = '/sala'
+export const ROOM_PATH = '/foco'
 
 export function sameSource(a: SessionSource | null | undefined, b: SessionSource | null | undefined): boolean {
   return Boolean(a && b && a.kind === b.kind && a.id === b.id)

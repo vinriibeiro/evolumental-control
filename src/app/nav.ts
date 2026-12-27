@@ -1,9 +1,27 @@
-import { BookMarked, Brain, CalendarCheck, Landmark, Settings, Timer, type LucideIcon } from 'lucide-react'
+import {
+  BookOpenCheck,
+  BookX,
+  CalendarDays,
+  LayoutDashboard,
+  ListChecks,
+  MonitorPlay,
+  NotebookPen,
+  Orbit,
+  PenLine,
+  Settings,
+  SlidersHorizontal,
+  Timer,
+  Trophy,
+  Wrench,
+  type LucideIcon,
+} from 'lucide-react'
 
 export interface MenuTab {
   to: string
   label: string
 }
+
+export type MenuSection = 'Plano' | 'Treino' | 'Acompanhar' | 'Sistema'
 
 export interface MenuGroup {
   label: string
@@ -16,67 +34,47 @@ export interface MenuGroup {
   tabs: MenuTab[]
   /** Outras rotas que pertencem à área, sem aba própria (telas de detalhe e ferramentas abertas a partir de um conteúdo). */
   also?: string[]
+  /** Grupo do menu lateral. */
+  section: MenuSection
+  /** Aparece na barra inferior do celular. */
+  mobile?: boolean
 }
 
+const one = (to: string, label: string): MenuTab[] => [{ to, label }]
+
 export const MENU: MenuGroup[] = [
+  { label: 'Painel', short: 'Painel', icon: LayoutDashboard, to: '/', tabs: one('/', 'Painel'), also: ['/bacen'], section: 'Plano', mobile: true },
+  { label: 'Modo foco', short: 'Foco', icon: Timer, to: '/foco', tabs: one('/foco', 'Modo foco'), also: ['/cronometro'], section: 'Plano', mobile: true },
+  { label: 'Ciclo', short: 'Ciclo', icon: Orbit, to: '/ciclo', tabs: one('/ciclo', 'Ciclo'), section: 'Plano' },
+  { label: 'Edital', short: 'Edital', icon: BookOpenCheck, to: '/edital', tabs: one('/edital', 'Edital'), also: ['/bacen/acervo'], section: 'Plano', mobile: true },
+  { label: 'Questões', short: 'Questões', icon: ListChecks, to: '/questoes', tabs: one('/questoes', 'Questões'), section: 'Treino' },
+  { label: 'Caderno de erros', short: 'Erros', icon: BookX, to: '/erros', tabs: one('/erros', 'Caderno de erros'), also: ['/bacen/erros'], section: 'Treino', mobile: true },
+  { label: 'Provas FGV', short: 'Provas', icon: NotebookPen, to: '/provas', tabs: one('/provas', 'Provas FGV'), section: 'Treino' },
+  { label: 'Simulados', short: 'Simulados', icon: Trophy, to: '/simulados', tabs: one('/simulados', 'Simulados'), section: 'Treino' },
+  { label: 'Redação', short: 'Redação', icon: PenLine, to: '/redacao', tabs: one('/redacao', 'Redação'), section: 'Treino' },
+  { label: 'Diário', short: 'Diário', icon: CalendarDays, to: '/diario', tabs: one('/diario', 'Diário'), section: 'Acompanhar' },
+  { label: 'Vídeos', short: 'Vídeos', icon: MonitorPlay, to: '/videos', tabs: one('/videos', 'Vídeos'), section: 'Acompanhar' },
+  { label: 'Ajustes', short: 'Ajustes', icon: SlidersHorizontal, to: '/ajustes', tabs: one('/ajustes', 'Ajustes'), section: 'Acompanhar' },
   {
-    label: 'Plano BACEN',
-    short: 'BACEN',
-    icon: Landmark,
-    to: '/',
-    tabs: [
-      { to: '/', label: 'Hoje' },
-      { to: '/bacen/acervo', label: 'Tópicos' },
-    ],
-    also: ['/bacen'],
-  },
-  {
-    label: 'Planejamento',
-    short: 'Planejar',
-    icon: CalendarCheck,
+    label: 'Ferramentas',
+    short: 'Mais',
+    icon: Wrench,
     to: '/cronograma',
     tabs: [
       { to: '/cronograma', label: 'Cronograma' },
-      { to: '/ciclos', label: 'Ciclo de estudos' },
-      { to: '/materias', label: 'Matérias' },
-    ],
-  },
-  {
-    label: 'Revisões',
-    short: 'Revisar',
-    icon: Brain,
-    to: '/revisoes',
-    tabs: [
-      { to: '/revisoes', label: 'Fila de revisão' },
+      { to: '/revisoes', label: 'Revisões' },
       { to: '/flashcards', label: 'Flashcards' },
-    ],
-  },
-  {
-    label: 'Caderno de erros',
-    short: 'Erros',
-    icon: BookMarked,
-    to: '/bacen/erros',
-    tabs: [{ to: '/bacen/erros', label: 'Caderno de erros' }],
-  },
-  {
-    label: 'Sala de Estudos',
-    short: 'Estudar',
-    icon: Timer,
-    to: '/sala',
-    tabs: [
-      { to: '/sala', label: 'Sessão' },
+      { to: '/materias', label: 'Matérias' },
+      { to: '/ciclos', label: 'Ciclos (antigo)' },
+      { to: '/sala', label: 'Sala de estudos' },
       { to: '/sala/historico', label: 'Histórico' },
     ],
-    also: ['/cronometro'],
+    section: 'Sistema',
   },
-  {
-    label: 'Configurações',
-    short: 'Ajustes',
-    icon: Settings,
-    to: '/configuracoes',
-    tabs: [{ to: '/configuracoes', label: 'Configurações' }],
-  },
+  { label: 'Configurações', short: 'Config.', icon: Settings, to: '/configuracoes', tabs: one('/configuracoes', 'Configurações'), section: 'Sistema' },
 ]
+
+export const SECTIONS: MenuSection[] = ['Plano', 'Treino', 'Acompanhar', 'Sistema']
 
 export interface NavItem {
   to: string

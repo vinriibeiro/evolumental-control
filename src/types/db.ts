@@ -135,6 +135,8 @@ export interface UserSettings {
   preferredWindow?: { start: string; end: string }
   /** Modelos de semana salvos (atividades relativas ao dia da semana). */
   weekTemplates?: WeekTemplate[]
+  /** Plano BACEN (ciclo, ajustes, vídeos assistidos, diário). Estrutura em `src/features/bx/model.ts`. */
+  bx?: Record<string, unknown>
 }
 
 export interface Subject extends Owned {

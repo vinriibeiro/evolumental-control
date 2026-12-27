@@ -6,8 +6,20 @@ import { AppShell } from './AppShell'
 import { ConfirmProvider, Spinner, ToastProvider } from '@/components/ui/feedback'
 import { ForgotPasswordPage, LoginPage, ResetPasswordPage, SignUpPage } from '@/pages/auth/AuthPages'
 
-// BACEN, planejamento e revisões
-const BacenPage = lazy(() => import('@/features/bacen/BacenPage'))
+// Plano BACEN (ciclo de 26h, edital, rodízio G1–G4, erros, provas, simulados, redação)
+const PainelPage = lazy(() => import('@/features/bx/Painel'))
+const FocoPage = lazy(() => import('@/features/bx/Foco'))
+const CicloPage = lazy(() => import('@/features/bx/Ciclo'))
+const EditalPage = lazy(() => import('@/features/bx/Edital'))
+const QuestoesPage = lazy(() => import('@/features/bx/Questoes'))
+const ErrosPage = lazy(() => import('@/features/bx/Erros'))
+const ProvasPage = lazy(() => import('@/features/bx/Provas'))
+const SimuladosPage = lazy(() => import('@/features/bx/Simulados'))
+const RedacaoPage = lazy(() => import('@/features/bx/Redacao'))
+const DiarioPage = lazy(() => import('@/features/bx/Diario'))
+const VideosPage = lazy(() => import('@/features/bx/Videos'))
+const AjustesPage = lazy(() => import('@/features/bx/Ajustes'))
+// Ferramentas gerais (planejamento, revisões, flashcards, sala de estudos)
 const PlanningPage = lazy(() => import('@/pages/planning/PlanningPage'))
 const ReviewsPage = lazy(() => import('@/pages/reviews/ReviewsPage'))
 const CyclePage = lazy(() => import('@/pages/cycles/CyclePage'))
@@ -58,9 +70,25 @@ export function App() {
                       </RequireAuth>
                     }
                   >
-                    {/* Planejamento */}
-                    <Route index element={<BacenPage />} />
-                    <Route path="bacen/:section" element={<BacenPage />} />
+                    {/* Plano BACEN */}
+                    <Route index element={<PainelPage />} />
+                    <Route path="foco" element={<FocoPage />} />
+                    <Route path="ciclo" element={<CicloPage />} />
+                    <Route path="edital" element={<EditalPage />} />
+                    <Route path="questoes" element={<QuestoesPage />} />
+                    <Route path="erros" element={<ErrosPage />} />
+                    <Route path="provas" element={<ProvasPage />} />
+                    <Route path="simulados" element={<SimuladosPage />} />
+                    <Route path="redacao" element={<RedacaoPage />} />
+                    <Route path="diario" element={<DiarioPage />} />
+                    <Route path="videos" element={<VideosPage />} />
+                    <Route path="ajustes" element={<AjustesPage />} />
+                    <Route path="bacen" element={<Navigate to="/" replace />} />
+                    <Route path="bacen/erros" element={<Navigate to="/erros" replace />} />
+                    <Route path="bacen/acervo" element={<Navigate to="/edital" replace />} />
+                    <Route path="bacen/:section" element={<Navigate to="/" replace />} />
+
+                    {/* Ferramentas */}
                     <Route path="cronograma" element={<PlanningPage />} />
                     <Route path="revisoes" element={<ReviewsPage />} />
                     <Route path="ciclos" element={<CyclePage />} />
@@ -77,7 +105,7 @@ export function App() {
                     {/* Sala de estudos */}
                     <Route path="sala" element={<StudyRoomPage />} />
                     <Route path="sala/historico" element={<SessionHistoryPage />} />
-                    <Route path="cronometro" element={<Redirect to="/sala" />} />
+                    <Route path="cronometro" element={<Redirect to="/foco" />} />
 
                     <Route path="configuracoes" element={<SettingsPage />} />
                     <Route path="*" element={<Navigate to="/" replace />} />

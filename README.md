@@ -4,12 +4,15 @@ Preparação para concursos por ciclo, com revisão ativa e acompanhamento por a
 
 | Área | O que você faz |
 |---|---|
-| **Plano BACEN** | Configura o ciclo, consulta a próxima leitura e marca os tópicos estudados por fora. |
-| **Planejamento** | Organiza o cronograma, as disciplinas e a ordem dos blocos. |
-| **Revisões** | Resolve as baterias de 25 por disciplina, registra acertos do Gran e do Qconcursos e consulta os baralhos de flashcards. |
-| **Caderno de erros** | Busca os assuntos com mais erros, abre o Qconcursos e registra novas tentativas. |
-| **Meus Cadernos** | Cria páginas no caderno e seção escolhidos, retoma a edição e organiza anotações com tags, links, versões e revisões. [Guia de cadernos](docs/CADERNOS.md) |
-| **Sala de Estudos** | Registra tempo líquido com cronômetro, temporizador ou Pomodoro. Acompanha sessões, metas, evolução e relatório semanal. |
+| **Painel** | Semana do plano, contagem regressiva, próximo bloco do ciclo, questões e % de acerto, sequência, "o que fazer agora", onde ganhar pontos (peso da prova × o que falta), desempenho por matéria e calendário de horas. |
+| **Modo foco** | Cronômetro ou timer com anel do bloco, pausa na barra de espaço e tela cheia. Ao salvar, o tempo abate o bloco do ciclo da matéria; páginas, vídeos e anotação vão para o Diário. |
+| **Ciclo** | Ciclo semanal de 26h em 19 blocos (Português sempre em 1h). Roda do ciclo, marcação manual de "Feito", edição dos blocos e "Reiniciar ciclo". |
+| **Edital** | Os 95 PDFs do Estratégia por matéria. Marcar a teoria libera o G1 do PDF e o grupo seguinte dos três anteriores (rodízio G1–G4); cada grupo recebe acertos/total. Links de questões FGV no QConcursos e de vídeos. |
+| **Questões · Erros · Provas · Simulados · Redação** | Baterias avulsas, caderno de erros com data para refazer, as 50 provas de português da FGV, simulados aos domingos e temas da discursiva com nota de 0 a 100. |
+| **Diário · Vídeos · Ajustes** | Sequência de estudo e log das sessões, vídeos por tema com "assistido" e as regras do plano (datas, metas, cores, dias para refazer erros). |
+| **Ferramentas** | Cronograma, revisões, flashcards, matérias e a sala de estudos original. |
+
+O Plano BACEN (`src/features/bx/`) reproduz o método da planilha "BACEN TI - Cronograma de 13 semanas" sem tabelas novas: matérias e PDFs são `subjects`/`topics` com `trail_key` `bx.*`; grupos, avulsas, provas, simulados e redações são `question_records` (`source` `bx:*`); o caderno de erros usa `reviews`; o tempo vem de `study_sessions`; ciclo, ajustes, vídeos e diário ficam em `profiles.settings.bx`. O conteúdo (PDFs, ciclo, provas, temas, vídeos) está em `content.json` e o retrato do que já estava registrado na planilha em `seed.json` (importação idempotente na primeira abertura). As regras estão em `model.ts`, com testes em `model.test.ts`.
 
 ## Pré-requisitos
 
@@ -94,7 +97,7 @@ npm run check        # tudo acima + build de produção
 Testes de ponta a ponta no navegador (modo local; requer `npm run dev` em outro terminal):
 
 ```bash
-node e2e/bacen.mjs   # plano BACEN no servidor local da porta 5186
+node e2e/bacen.mjs   # plano BACEN de ponta a ponta (servidor local na porta 5186: npx vite --port 5186)
 npm run test:e2e     # fluxos reais + todas as páginas em desktop e celular
 npm run screenshots  # capturas de estados com dados de exemplo
 npm run test:e2e:videos # sala de estudos: timer, tela cheia, cinema, recarga e celular

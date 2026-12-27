@@ -1,0 +1,2295 @@
+{
+ "subjects": [
+  {
+   "id": "engsw",
+   "name": "Engenharia de Software",
+   "short": "Eng. Software",
+   "cycle": "engsw",
+   "mode": "teoria",
+   "color": "#34d399",
+   "yt": "engenharia de software aula",
+   "pdfs": [
+    {
+     "n": 1,
+     "title": "Aula 00 - Metodologias Ágeis",
+     "kw": "métodos ágeis"
+    },
+    {
+     "n": 2,
+     "title": "Aula 01 - Scrum",
+     "kw": "scrum"
+    },
+    {
+     "n": 3,
+     "title": "Aula 02 - Testes de Software",
+     "kw": "teste de software"
+    },
+    {
+     "n": 4,
+     "title": "Aula 03 - Arquitetura de Software",
+     "kw": "arquitetura de software"
+    },
+    {
+     "n": 5,
+     "title": "Aula 04 - SOA",
+     "kw": "SOA"
+    },
+    {
+     "n": 6,
+     "title": "Aula 05 - Web Services e REST",
+     "kw": "REST"
+    },
+    {
+     "n": 7,
+     "title": "Aula 06 - Padrões de Projeto",
+     "kw": "padrões de projeto"
+    },
+    {
+     "n": 8,
+     "title": "Aula 07 - Projeto de Interface",
+     "kw": "usabilidade"
+    }
+   ]
+  },
+  {
+   "id": "infra",
+   "name": "Infraestrutura (Redes/SO)",
+   "short": "Infraestrutura",
+   "cycle": "infra",
+   "mode": "questoes",
+   "color": "#38bdf8",
+   "yt": "aula concurso TI",
+   "pdfs": [
+    {
+     "n": 1,
+     "title": "Aula 00 - Conceitos Básicos e Tipos de Redes",
+     "kw": "topologia de rede"
+    },
+    {
+     "n": 2,
+     "title": "Aula 01 - Transmissão de Sinais",
+     "kw": "transmissão de dados"
+    },
+    {
+     "n": 3,
+     "title": "Aula 02 - Equipamentos de Rede, Modelo OSI e TCP-IP",
+     "kw": "modelo OSI"
+    },
+    {
+     "n": 4,
+     "title": "Aula 03 - Ethernet",
+     "kw": "Ethernet"
+    },
+    {
+     "n": 5,
+     "title": "Aula 04 - HTTP",
+     "kw": "HTTP"
+    },
+    {
+     "n": 6,
+     "title": "Aula 05 - LDAP e X.500",
+     "kw": "LDAP"
+    },
+    {
+     "n": 7,
+     "title": "Aula 06 - Gerenciamento de Rede",
+     "kw": "SNMP"
+    },
+    {
+     "n": 8,
+     "title": "Aula 00 - Linux",
+     "kw": "Linux"
+    },
+    {
+     "n": 9,
+     "title": "Aula 01 - Windows Server",
+     "kw": "Windows Server"
+    },
+    {
+     "n": 10,
+     "title": "Aula 02 - Virtualização",
+     "kw": "virtualização"
+    },
+    {
+     "n": 11,
+     "title": "Aula 03 - Servidores Web Apache",
+     "kw": "Apache"
+    },
+    {
+     "n": 12,
+     "title": "Aula 15 - Cluster, Grid, Balanceamento de Carga e Computação em Nuvem",
+     "kw": "computação em nuvem"
+    },
+    {
+     "n": 13,
+     "title": "Aula 16 - RAID",
+     "kw": "RAID"
+    }
+   ]
+  },
+  {
+   "id": "gestao",
+   "name": "Gestão em TI",
+   "short": "Gestão em TI",
+   "cycle": "dirgest",
+   "mode": "teoria",
+   "color": "#f472b6",
+   "yt": "aula concurso TI",
+   "pdfs": [
+    {
+     "n": 1,
+     "title": "Aula Única - ITIL 4",
+     "kw": "ITIL"
+    }
+   ]
+  },
+  {
+   "id": "logica",
+   "name": "Lógica e Estatística",
+   "short": "Lógica e Estatística",
+   "cycle": "logica",
+   "mode": "questoes",
+   "color": "#a78bfa",
+   "yt": "aula concurso",
+   "pdfs": [
+    {
+     "n": 1,
+     "title": "Aula 00 - Introdução às Proposições",
+     "kw": "proposição"
+    },
+    {
+     "n": 2,
+     "title": "Aula 01 - Equivalências Lógicas e Álgebra de Proposições",
+     "kw": "equivalência lógica"
+    },
+    {
+     "n": 3,
+     "title": "Aula 02 - Diagramas Lógicos e Proposições Quantificadas",
+     "kw": "quantificador"
+    },
+    {
+     "n": 4,
+     "title": "Aula 03 - Lógica de Primeira Ordem",
+     "kw": "lógica de primeira ordem"
+    },
+    {
+     "n": 5,
+     "title": "Aula 04 - Conectivos Lógicos e Argumentos Dedutivos",
+     "kw": "argumento válido"
+    },
+    {
+     "n": 6,
+     "title": "Aula 05 - Argumentos - Estrutura Básica e Classificação",
+     "kw": "argumento"
+    },
+    {
+     "n": 7,
+     "title": "Aula 06 - Introdução à Estatística",
+     "kw": "estatística descritiva"
+    },
+    {
+     "n": 8,
+     "title": "Aula 07 - Medidas de Posição e Médias",
+     "kw": "média aritmética"
+    },
+    {
+     "n": 9,
+     "title": "Aula 08 - Mediana, Quartis e Box Plot",
+     "kw": "mediana"
+    },
+    {
+     "n": 10,
+     "title": "Aula 09 - Moda",
+     "kw": "moda"
+    },
+    {
+     "n": 11,
+     "title": "Aula 10 - Medidas de Dispersão",
+     "kw": "desvio padrão"
+    },
+    {
+     "n": 12,
+     "title": "Aula 11 - Análise Combinatória",
+     "kw": "análise combinatória"
+    },
+    {
+     "n": 13,
+     "title": "Aula 12 - Probabilidade",
+     "kw": "probabilidade"
+    },
+    {
+     "n": 14,
+     "title": "Aula 13 - Variáveis Aleatórias Discretas",
+     "kw": "variável aleatória discreta"
+    },
+    {
+     "n": 15,
+     "title": "Aula 14 - Distribuições Discretas de Probabilidade",
+     "kw": "distribuição binomial"
+    },
+    {
+     "n": 16,
+     "title": "Aula 15 - Variáveis Aleatórias Contínuas",
+     "kw": "variável aleatória contínua"
+    },
+    {
+     "n": 17,
+     "title": "Aula 16 - Distribuições Contínuas de Probabilidade",
+     "kw": "distribuição normal"
+    }
+   ]
+  },
+  {
+   "id": "diradm",
+   "name": "Direito Administrativo",
+   "short": "Dir. Administrativo",
+   "cycle": "dirgest",
+   "mode": "teoria",
+   "color": "#fb7185",
+   "yt": "direito administrativo aula",
+   "pdfs": [
+    {
+     "n": 1,
+     "title": "Aula 00 - Regime Jurídico Administrativo e Princípios",
+     "kw": "princípios da administração pública"
+    },
+    {
+     "n": 2,
+     "title": "Aula 01 - Organização Administrativa (Parte 1) - Administração Direta, Indireta e Autarquias",
+     "kw": "administração indireta"
+    },
+    {
+     "n": 3,
+     "title": "Aula 02 - Organização Administrativa (Parte 2) - Empresas Públicas, SEM e Fundações",
+     "kw": "sociedade de economia mista"
+    },
+    {
+     "n": 4,
+     "title": "Aula 03 - Poderes Administrativos",
+     "kw": "poder de polícia"
+    },
+    {
+     "n": 5,
+     "title": "Aula 04 - Atos Administrativos",
+     "kw": "atos administrativos"
+    },
+    {
+     "n": 6,
+     "title": "Aula 05 - Serviços Públicos",
+     "kw": "serviços públicos"
+    },
+    {
+     "n": 7,
+     "title": "Aula 06 - Agentes Públicos",
+     "kw": "agentes públicos"
+    },
+    {
+     "n": 8,
+     "title": "Aula 07 - Lei 8.112-1990 (Parte 1)",
+     "kw": "Lei nº 8.112"
+    },
+    {
+     "n": 9,
+     "title": "Aula 08 - Lei 8.112-1990 (Parte 2)",
+     "kw": "8.112"
+    },
+    {
+     "n": 10,
+     "title": "Aula 09 - Lei 8.112-1990 (Parte 3) - Regime Disciplinar, PAD e Seguridade",
+     "kw": "processo administrativo disciplinar"
+    },
+    {
+     "n": 11,
+     "title": "Aula 10 - Improbidade Administrativa",
+     "kw": "improbidade administrativa"
+    },
+    {
+     "n": 12,
+     "title": "Aula 11 - Lei de Acesso à Informação e Conflito de Interesses",
+     "kw": "Lei de Acesso à Informação"
+    },
+    {
+     "n": 13,
+     "title": "Aula 12 - LGPD (Lei 13.709-2018)",
+     "kw": "LGPD"
+    },
+    {
+     "n": 14,
+     "title": "Aula 13 - Decreto 1.171-94 - Código de Ética do Servidor",
+     "kw": "Decreto nº 1.171"
+    },
+    {
+     "n": 15,
+     "title": "Aula 14 - Código de Conduta da Alta Administração",
+     "kw": "Código de Conduta da Alta Administração"
+    },
+    {
+     "n": 16,
+     "title": "Aula 15 - Legislação - Decreto 1.171",
+     "kw": "1.171/1994"
+    }
+   ]
+  },
+  {
+   "id": "econ",
+   "name": "Micro e Macroeconomia",
+   "short": "Economia",
+   "cycle": "econ",
+   "mode": "teoria",
+   "color": "#fbbf24",
+   "yt": "economia aula concurso",
+   "pdfs": [
+    {
+     "n": 1,
+     "title": "Aula 00 - Conceitos Fundamentais de Economia",
+     "kw": "custo de oportunidade"
+    },
+    {
+     "n": 2,
+     "title": "Aula 01 - Elasticidade",
+     "kw": "elasticidade"
+    },
+    {
+     "n": 3,
+     "title": "Aula 02 - Teoria do Consumidor",
+     "kw": "teoria do consumidor"
+    },
+    {
+     "n": 4,
+     "title": "Aula 03 - Macroeconomia e Contas Nacionais",
+     "kw": "contas nacionais"
+    },
+    {
+     "n": 5,
+     "title": "Aula 04 - Moeda",
+     "kw": "oferta de moeda"
+    },
+    {
+     "n": 6,
+     "title": "Aula 05 - Balanço de Pagamentos",
+     "kw": "balanço de pagamentos"
+    }
+   ]
+  },
+  {
+   "id": "dev",
+   "name": "Desenvolvimento de Software",
+   "short": "Dev. Software",
+   "cycle": "dev",
+   "mode": "teoria",
+   "color": "#2dd4bf",
+   "yt": "aula concurso TI",
+   "pdfs": [
+    {
+     "n": 1,
+     "title": "Aula 00 - Lógica de Programação",
+     "kw": "algoritmo"
+    },
+    {
+     "n": 2,
+     "title": "Aula 01 - Java",
+     "kw": "Java"
+    },
+    {
+     "n": 3,
+     "title": "Aula 02 - Java EE",
+     "kw": "Java EE"
+    },
+    {
+     "n": 4,
+     "title": "Aula 03 - Python",
+     "kw": "Python"
+    },
+    {
+     "n": 5,
+     "title": "Aula 04 - Controle de Versão e Git",
+     "kw": "Git"
+    },
+    {
+     "n": 6,
+     "title": "Aula 05 - DevOps e Puppet",
+     "kw": "DevOps"
+    },
+    {
+     "n": 7,
+     "title": "Aula 06 - Docker e Kubernetes",
+     "kw": "Kubernetes"
+    },
+    {
+     "n": 8,
+     "title": "Aula 07 - Elasticsearch",
+     "kw": "Elasticsearch"
+    },
+    {
+     "n": 9,
+     "title": "Aula 08 - Aviso Importante (somente em videoaula)",
+     "kw": null
+    },
+    {
+     "n": 10,
+     "title": "Aula 09 - Arquitetura de Software, MASA e API Gateway (somente em videoaula)",
+     "kw": "API Gateway"
+    },
+    {
+     "n": 11,
+     "title": "Aula 10 - ActiveMQ",
+     "kw": "mensageria"
+    },
+    {
+     "n": 12,
+     "title": "Aula 11 - Blockchain",
+     "kw": "blockchain"
+    }
+   ]
+  },
+  {
+   "id": "bd",
+   "name": "Banco de Dados e Ciência de Dados",
+   "short": "BD e Ciência de Dados",
+   "cycle": "bd",
+   "mode": "teoria",
+   "color": "#60a5fa",
+   "yt": "aula concurso TI",
+   "pdfs": [
+    {
+     "n": 1,
+     "title": "Aula 00 - Conceitos Básicos de Banco de Dados",
+     "kw": "SGBD"
+    },
+    {
+     "n": 2,
+     "title": "Aula 01 - Modelagem Conceitual e Modelo Entidade-Relacionamento",
+     "kw": "entidade-relacionamento"
+    },
+    {
+     "n": 3,
+     "title": "Aula 02 - SGBDs Relacionais, Restrições de Integridade e Álgebra Relacional",
+     "kw": "álgebra relacional"
+    },
+    {
+     "n": 4,
+     "title": "Aula 03 - SQL (DDL e DML)",
+     "kw": "SQL"
+    },
+    {
+     "n": 5,
+     "title": "Aula 04 - BI, Data Warehouse e Modelagem Dimensional",
+     "kw": "data warehouse"
+    },
+    {
+     "n": 6,
+     "title": "Aula 05 - Aprendizado Supervisionado",
+     "kw": "aprendizado supervisionado"
+    },
+    {
+     "n": 7,
+     "title": "Aula 06 - Aprendizado Não Supervisionado",
+     "kw": "clusterização"
+    },
+    {
+     "n": 8,
+     "title": "Aula 07 - Visão Computacional, Redes Neurais e Deep Learning",
+     "kw": "redes neurais"
+    },
+    {
+     "n": 9,
+     "title": "Aula 08 - Machine Learning Aplicado e PLN",
+     "kw": "processamento de linguagem natural"
+    },
+    {
+     "n": 10,
+     "title": "Aula 09 - Big Data, NoSQL e Hadoop",
+     "kw": "NoSQL"
+    },
+    {
+     "n": 11,
+     "title": "Aula 10 - DMBOK e Qualidade de Dados",
+     "kw": "DMBOK"
+    },
+    {
+     "n": 12,
+     "title": "Aula 11 - MLOps",
+     "kw": "MLOps"
+    },
+    {
+     "n": 13,
+     "title": "Aula 12 - IA Responsável",
+     "kw": "inteligência artificial"
+    }
+   ]
+  },
+  {
+   "id": "seg",
+   "name": "Segurança da Informação",
+   "short": "Segurança",
+   "cycle": "seg",
+   "mode": "teoria",
+   "color": "#f97316",
+   "yt": "segurança da informação aula",
+   "pdfs": [
+    {
+     "n": 1,
+     "title": "Aula 07 - Princípios de Segurança",
+     "kw": "segurança da informação"
+    },
+    {
+     "n": 2,
+     "title": "Aula 08 - Firewall e Proxy",
+     "kw": "firewall"
+    },
+    {
+     "n": 3,
+     "title": "Aula 09 - SSL e TLS",
+     "kw": "TLS"
+    },
+    {
+     "n": 4,
+     "title": "Aula 10 - Ataques a Redes de Computadores",
+     "kw": "negação de serviço"
+    },
+    {
+     "n": 5,
+     "title": "Aula 11 - ISO 27017, NIST, MITRE ATT&CK (somente em PDF)",
+     "kw": "NIST"
+    },
+    {
+     "n": 6,
+     "title": "Aula 12 - CIS Controls 8",
+     "kw": "CIS Controls"
+    },
+    {
+     "n": 7,
+     "title": "Aula 13 - Criptografia",
+     "kw": "criptografia"
+    },
+    {
+     "n": 8,
+     "title": "Aula 14 - Assinatura Digital",
+     "kw": "assinatura digital"
+    },
+    {
+     "n": 9,
+     "title": "Aula 17 - Plano de Continuidade de Negócio e ISO 22313",
+     "kw": "continuidade de negócios"
+    }
+   ]
+  }
+ ],
+ "cycle": [
+  {
+   "subject": "port",
+   "minutes": 60
+  },
+  {
+   "subject": "engsw",
+   "minutes": 60
+  },
+  {
+   "subject": "infra",
+   "minutes": 120
+  },
+  {
+   "subject": "port",
+   "minutes": 60
+  },
+  {
+   "subject": "bd",
+   "minutes": 90
+  },
+  {
+   "subject": "logica",
+   "minutes": 120
+  },
+  {
+   "subject": "port",
+   "minutes": 60
+  },
+  {
+   "subject": "dev",
+   "minutes": 90
+  },
+  {
+   "subject": "port",
+   "minutes": 60
+  },
+  {
+   "subject": "econ",
+   "minutes": 120
+  },
+  {
+   "subject": "infra",
+   "minutes": 120
+  },
+  {
+   "subject": "port",
+   "minutes": 60
+  },
+  {
+   "subject": "bd",
+   "minutes": 90
+  },
+  {
+   "subject": "engsw",
+   "minutes": 60
+  },
+  {
+   "subject": "port",
+   "minutes": 60
+  },
+  {
+   "subject": "seg",
+   "minutes": 120
+  },
+  {
+   "subject": "dev",
+   "minutes": 60
+  },
+  {
+   "subject": "bd",
+   "minutes": 90
+  },
+  {
+   "subject": "dirgest",
+   "minutes": 60
+  }
+ ],
+ "weights": {
+  "port": 25,
+  "engsw": 12,
+  "dev": 12,
+  "bd": 18,
+  "infra": 17,
+  "logica": 10,
+  "econ": 10,
+  "seg": 7,
+  "dirgest": 9
+ },
+ "provas": [
+  {
+   "n": 1,
+   "name": "DATAPREV 2026 - Inteligência da Informação",
+   "range": "1 a 12",
+   "qtd": 12,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista-de-tecnologia-da-informacao-inteligencia-da-informacao-cns004-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/18.11-gabarito-definitivo_ajustado.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+DATAPREV+2026+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 2,
+   "name": "TJ-RJ 2026 - Analista de Sistemas",
+   "range": "1 a 20",
+   "qtd": 20,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista-judiciario-tecnologia-da-informacao-analista-de-sistemas-ns-a14-anasistemas-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/tjrj-analista-gabarito-definitivo.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TJ-RJ+2026+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 3,
+   "name": "MPU 2025 - Perito em TIC",
+   "range": "1 a 15",
+   "qtd": 15,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/a29-analista-do-mpu-perito-em-tecnologia-da-informacao-e-comunicacaoa29-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/mpu-gabarito-definitivo.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+MPU+2025+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 4,
+   "name": "DATAPREV 2024 - Inteligência da Informação",
+   "range": "1 a 12",
+   "qtd": 12,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/ati-inteligencia-da-informacao-cns004-tipo-01.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/dataprev_gabarito_definitivo-1.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+DATAPREV+2024+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 5,
+   "name": "CVM 2024 - TI Sistemas (manhã)",
+   "range": "1 a 10",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/manha-analista-cvm-perfil-8-ti-sistemas-e-desenvolvimentoperfil-8-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/cvm2024_gabarito_definitivo_manha_asdas5c.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+CVM+2024+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 6,
+   "name": "MPE-ES 2026 - Analista de Sistemas",
+   "range": "1 a 10",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/agente-especializado-analista-de-sistemas-cns204-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabarito-definitivo-mpes-servidor-31082026.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+MPE-ES+2026+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 7,
+   "name": "NAV Brasil 2026 - Analista de Tecnologia",
+   "range": "1 a 20",
+   "qtd": 20,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/cns308-analista-de-tecnologia-cns308-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/navbrasil26",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+NAV+Brasil+2026+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 8,
+   "name": "SES-TO 2026 - Tecnólogo em TI",
+   "range": "1 a 10",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/tecnologo-em-tecnologia-da-informacao-cns122-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabarito-definitivo-ses-to.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+SES-TO+2026+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 9,
+   "name": "DPE-RO 2025 - Analista de Sistemas",
+   "range": "1 a 15",
+   "qtd": 15,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista-de-sistemas-classe-bcns010-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabarito-defintivo-dpe-ro_0.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+DPE-RO+2025+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 10,
+   "name": "MPRJ 2025 - Analista TI",
+   "range": "1 a 30",
+   "qtd": 30,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista-do-ministerio-publico-area-administrativa-tecnologia-da-informacaocns102-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabaritodefinitivo09.09_mprjanalista.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+MPRJ+2025+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 11,
+   "name": "ALE-AM 2025 - Analista de Redes",
+   "range": "1 a 20",
+   "qtd": 20,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista-legislativo-analista-de-redes-de-comunicacao-de-dados-cns302-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabarito-definitivo-ale-am.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+ALE-AM+2025+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 12,
+   "name": "TCE-PE - Analista TI",
+   "range": "1 a 6",
+   "qtd": 6,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista-de-controle-externo-tecnologia-da-informacaocns103-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/tcepe",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TCE-PE+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 13,
+   "name": "TCE-PI - Auditor TI (Infra e Segurança)",
+   "range": "1 a 10",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/auditor-de-controle-externo-tec-informacao-infrestrutura-e-seguranca-manha-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/255_tce-pi-gabarito-definitivo-13.02.2025.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TCE-PI+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 14,
+   "name": "TCE-RR - Auditor TI (Análise de Dados)",
+   "range": "1 a 10",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/auditor-de-controle-externo-tecnologia-com-especialidade-em-analise-de-dadoscns306-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/tcerr24",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TCE-RR+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 15,
+   "name": "TCE-PA 2024 - Auditor (Ciência de Dados)",
+   "range": "1 a 10",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/cns103-auditor-de-controle-externo-administrativa-ciencia-de-dadoscns103-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/tcepa24",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TCE-PA+2024+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 16,
+   "name": "TCE-GO 2024 - Analista TI",
+   "range": "1 a 15",
+   "qtd": 15,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista-de-controle-externo-tecnologia-da-informacaocns105-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabarito-definitivo-tce-go.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TCE-GO+2024+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 17,
+   "name": "ALESC 2024 - Analista de Sistemas",
+   "range": "1 a 20",
+   "qtd": 20,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista-legislativo-iii-analista-de-sistemascns102-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/alesc2024_gabarito_definitivo.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+ALESC+2024+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 18,
+   "name": "TJ-MS 2024 - Analista de Banco de Dados",
+   "range": "1 a 15",
+   "qtd": 15,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/tecnico-de-nivel-superior-analista-de-sistemas-computacionais-analista-de-banco-de-dadoscr-03-bd-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/tjms2024_gabarito_definitivo.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TJ-MS+2024+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 19,
+   "name": "TJ-AP 2024 - Segurança da Informação",
+   "range": "1 a 25",
+   "qtd": 25,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista-judiciario-apoio-especializado-tecnologia-da-informacao-seguranca-da-informacaoseg-09-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/tjap2024_gabarito_definitivo.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TJ-AP+2024+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 20,
+   "name": "SEFAZ-AM 2022 - Analista de TI",
+   "range": "1 a 10",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista_de_tecnologia_da_informacao_da_fazenda_estadual_manhacns003_tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/sefazam22",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+SEFAZ-AM+2022+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 21,
+   "name": "TCE-SC 2026 - Auditor Fiscal de Controle Externo (Computação)",
+   "range": "1 a 10",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/cns003-auditor-fiscal-de-controle-externo-ciencias-da-computacao-sistemas-de-informacao-engenharia-de-computacao-e-engenharia-de-software-cns003-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/tcesc26",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TCE-SC+2026+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 22,
+   "name": "TRF1 2024 - Analista Judiciário (Governança e Gestão de TI)",
+   "range": "1 a 15",
+   "qtd": 15,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/19.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/trf1",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TRF1+2024+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 23,
+   "name": "TRF1 2024 - Técnico Judiciário (TI)",
+   "range": "1 a 15",
+   "qtd": 15,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/56.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/trf1",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TRF1+2024+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 24,
+   "name": "TJ-RR 2024 - Analista Judiciário (Infraestrutura de TI)",
+   "range": "1 a 16",
+   "qtd": 16,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/cns105t01-analista-judiciario-infraestrutura-de-tecnologia-da-informacao.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/tjrr24",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TJ-RR+2024+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 25,
+   "name": "TJ-MT 2024 - Analista Judiciário (TI)",
+   "range": "1 a 10",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/cns102-analista-judiciario-analista-de-ti-t01.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/tjmtservidor",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TJ-MT+2024+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 26,
+   "name": "EPE 2024 - Analista de Gestão Corporativa (TI - Ciência de Dados)",
+   "range": "1 a 10",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/agc-ti-ciencia-de-dadoscns007-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/epe24",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+EPE+2024+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 27,
+   "name": "Niterói 2024 - APPGG (Gestão de TIC)",
+   "range": "1 a 14",
+   "qtd": 14,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/cns102-appgg-gestao-de-tecnologia-da-informacao-e-comunicacao-t01.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/seplagcgmnit24",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+Niter%C3%B3i+2024+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 28,
+   "name": "TRT-24 - Analista Judiciário (TI) - reaplicação",
+   "range": "1 a 10",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/area-apoio-especializado-tecnologia-da-informacaocns110-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/trt24",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TRT-24+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 29,
+   "name": "TCE-PE - Auditor de Controle Externo (TI)",
+   "range": "1 a 6",
+   "qtd": 6,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/auditor-de-controle-externo-tecnologia-da-informacaocns203-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/tcepe",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TCE-PE+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 30,
+   "name": "Câmara dos Deputados 2023 - Analista Legislativo (Informática Legislativa)",
+   "range": "1 a 12",
+   "qtd": 12,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/cns103-analista-legislativo-informatica-legislativacns103-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/cdeputados23",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+C%C3%A2mara+dos+Deputados+2023+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 31,
+   "name": "DNIT 2023 - Analista Administrativo (TI)",
+   "range": "1 a 10",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista-administrativo-tecnologia-da-informacaocns103-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/dnit23",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+DNIT+2023+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 32,
+   "name": "TJ-RN 2023 - Analista Judiciário (TI - Análise de Sistemas)",
+   "range": "1 a 20",
+   "qtd": 20,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista-jud-apoio-especializado-especialidade-tecnologia-de-informacao-analise-de-sistemasaj-ti-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/tjrn2023",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TJ-RN+2023+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 33,
+   "name": "TJ-SE 2023 - Analista Judiciário (Análise de Sistemas)",
+   "range": "1 a 20",
+   "qtd": 20,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista-judiciario-especialidade-analise-de-sistemasaj-asi-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/tjseservidor23",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TJ-SE+2023+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 34,
+   "name": "DPE-RS 2023 - Analista (TI - Desenvolvimento de Sistemas)",
+   "range": "1 a 20",
+   "qtd": 20,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista-are-de-apo-esp-tecnologia-da-informacao-desenvolvimento-de-sistemasanaapoesptidessistemas-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/dpe-rs2023",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+DPE-RS+2023+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 35,
+   "name": "CGE-PB 2023 - Auditor de Contas Públicas (Auditoria de TI)",
+   "range": "1 a 15",
+   "qtd": 15,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/cge-pb-2023-auditor-de-contas-publicas-auditoria-de-tecnologia-da-informacaoauditorti-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/cgepb23",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+CGE-PB+2023+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 36,
+   "name": "PBH 2023 - Auditor Interno (Ciência da Computação)",
+   "range": "1 a 5",
+   "qtd": 5,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/auditor-interno-ciencia-da-computacaocns102-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/pbhauditor23",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+PBH+2023+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 37,
+   "name": "São José dos Campos 2023 - Analista em Gestão Municipal (TI)",
+   "range": "1 a 15",
+   "qtd": 15,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista-em-gestao-municipal-tecnologia-da-informacao-cns001-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/prefsjc-analistaetecnico",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+S%C3%A3o+Jos%C3%A9+dos+Campos+2023+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 38,
+   "name": "ALEMA 2023 - Analista de Sistemas",
+   "range": "1 a 25",
+   "qtd": 25,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/cns105-tecnico-de-gestao-administrativa-analista-de-sistemascns105-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/alema23",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+ALEMA+2023+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 39,
+   "name": "PGM Niterói 2023 - Analista de TI",
+   "range": "1 a 30",
+   "qtd": 30,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/pgm-niteroi-2023-analista-de-tecnologia-da-informacao-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/pgm.niteroi23",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+PGM+Niter%C3%B3i+2023+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 40,
+   "name": "Senado 2022 - Analista Legislativo (Análise de Suporte de Sistemas)",
+   "range": "1 a 10",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/e1cns10_-_analista_legislativo_-_informatica_legislativa_analise_de_suporte_de_sistemase1cns10_tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/senado22",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+Senado+2022+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 41,
+   "name": "TJDFT 2022 - Analista Judiciário (Análise de Sistemas)",
+   "range": "1 a 10",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista_judiciario_-_analise_de_sistemasns-asa_tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/tjdft22",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TJDFT+2022+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 42,
+   "name": "TRT-13 2022 - Analista Judiciário (TI)",
+   "range": "1 a 10",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/cns106_-_analista_judiciario_tecnologia_da_informacaocns106_tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/trt13",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TRT-13+2022+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 43,
+   "name": "TCE-TO 2022 - Auditor de Controle Externo (TI)",
+   "range": "1 a 15",
+   "qtd": 15,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/auditor_de_controle_externo_-_tecnologia_da_informacaoaudtecinf_tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/tceto22",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TCE-TO+2022+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 44,
+   "name": "TCE-TO 2022 - Analista Técnico (TI)",
+   "range": "1 a 20",
+   "qtd": 20,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista_tecnico_-_tecnologia_da_informacaoanatecinf_tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/tceto22",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TCE-TO+2022+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 45,
+   "name": "MPSC 2022 - Analista de Dados e Pesquisas",
+   "range": "1 a 20",
+   "qtd": 20,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/mp_sc_2022_analista_de_dados_e_pesquisas_tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/mpsc22",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+MPSC+2022+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 46,
+   "name": "Banestes 2021 - Analista em TI (Desenvolvimento de Sistemas)",
+   "range": "1 a 15",
+   "qtd": 15,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista_em_tecnologia_da_informacao_-_desenvolvimento_de_sistemasan-sist_tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/banestes21",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+Banestes+2021+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 47,
+   "name": "Paulínia 2016 - Analista de Sistemas",
+   "range": "1 a 12",
+   "qtd": 12,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/prefeitura_paulinia2016/201602_Analista_de_Sistemas_(NS04003)_Tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/prefeituradepaulinia2016",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+Paul%C3%ADnia+2016+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 48,
+   "name": "TJ-BA 2015 - Analista Judiciário (TI)",
+   "range": "1 a 20",
+   "qtd": 20,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/tjba/TJBA_REAP_Analista_Judiciario_-_Area_de_Apoio_Especializado_-_Especialidade_-_Tecnologia_da_Informacao_(ANJU-TIN)_Tipo_1.PDF",
+   "gabarito": "https://conhecimento.fgv.br/concursos/tjba",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TJ-BA+2015+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 49,
+   "name": "TJ-GO 2014 - Analista Judiciário (Analista de Sistemas/Suporte)",
+   "range": "1 a 15",
+   "qtd": 15,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/tjgo/TJGO_Analista_Judiciario_-_Area_Especializada_-_Analista_de_Sistemas-Suporte_Tecnico_(ANJUD-ST)_Tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/tjgo14",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TJ-GO+2014+FGV+portugu%C3%AAs"
+  },
+  {
+   "n": 50,
+   "name": "Câmara do Recife 2014 - Analista de Sistemas",
+   "range": "1 a 30",
+   "qtd": 30,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/recife_analista_de_sistemas_ansis_tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/camaradorecife",
+   "gabaritoLabel": "Gabaritos (site) ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+C%C3%A2mara+do+Recife+2014+FGV+portugu%C3%AAs"
+  }
+ ],
+ "redacao": {
+  "pdfs": [
+   {
+    "n": 1,
+    "title": "Aula 00 - Apresentação e Estratégia para a Prova Discursiva"
+   },
+   {
+    "n": 2,
+    "title": "Aula 01 - Estrutura do Texto Dissertativo e Estudo de Caso"
+   },
+   {
+    "n": 3,
+    "title": "Aula 02 - Apresentação do Texto e Cuidados ao Redigir"
+   },
+   {
+    "n": 4,
+    "title": "Aula 03 - Orientações e Prática de Redação"
+   },
+   {
+    "n": 5,
+    "title": "Aula 04 - Estudos de Caso de Engenharia de Software (Rodada 1)"
+   },
+   {
+    "n": 6,
+    "title": "Aula 05 - Estudos de Caso de Segurança da Informação (Rodada 2)"
+   },
+   {
+    "n": 7,
+    "title": "Aula 06 - Atualidades BCB (Rodada 3)"
+   }
+  ],
+  "temas": [
+   {
+    "n": 1,
+    "week": 1,
+    "tema": "Pix: como garantir disponibilidade e segurança em um sistema de pagamentos instantâneos de alcance nacional",
+    "tipo": "Dissertação",
+    "eixo": "Atualidades BCB"
+   },
+   {
+    "n": 2,
+    "week": 2,
+    "tema": "Estudo de caso: uma equipe que mantém sistemas legados vai adotar Scrum. Proponha papéis, eventos e artefatos e aponte os riscos da transição",
+    "tipo": "Estudo de caso",
+    "eixo": "Eng. de Software"
+   },
+   {
+    "n": 3,
+    "week": 3,
+    "tema": "Estudo de caso: plano de testes para um sistema crítico do banco (unitário, integração, regressão e carga) e critérios de aceite",
+    "tipo": "Estudo de caso",
+    "eixo": "Eng. de Software"
+   },
+   {
+    "n": 4,
+    "week": 4,
+    "tema": "Estudo de caso: uma instituição financeira sofreu ataque de ransomware. Descreva contenção, erradicação, recuperação e lições aprendidas",
+    "tipo": "Estudo de caso",
+    "eixo": "Segurança"
+   },
+   {
+    "n": 5,
+    "week": 5,
+    "tema": "Open Finance: compartilhamento de dados por APIs, consentimento do cliente e LGPD",
+    "tipo": "Dissertação",
+    "eixo": "Atualidades BCB"
+   },
+   {
+    "n": 6,
+    "week": 6,
+    "tema": "Estudo de caso: modelagem de um data warehouse para supervisão bancária (fatos, dimensões e granularidade)",
+    "tipo": "Estudo de caso",
+    "eixo": "Banco de Dados"
+   },
+   {
+    "n": 7,
+    "week": 7,
+    "tema": "Zero Trust e gestão de identidades em ambiente híbrido (nuvem e datacenter próprio)",
+    "tipo": "Dissertação",
+    "eixo": "Segurança"
+   },
+   {
+    "n": 8,
+    "week": 8,
+    "tema": "Microsserviços ou monolito: critérios de decisão e riscos de migração em sistemas governamentais",
+    "tipo": "Dissertação",
+    "eixo": "Arquitetura"
+   },
+   {
+    "n": 9,
+    "week": 9,
+    "tema": "Continuidade de negócios para sistemas de pagamento: BIA, RTO, RPO e testes de recuperação",
+    "tipo": "Estudo de caso",
+    "eixo": "Segurança e Infra"
+   },
+   {
+    "n": 10,
+    "week": 10,
+    "tema": "Governança e qualidade de dados (DMBOK) em uma autoridade monetária",
+    "tipo": "Dissertação",
+    "eixo": "Ciência de Dados"
+   },
+   {
+    "n": 11,
+    "week": 11,
+    "tema": "Machine learning para detectar fraudes: dados desbalanceados, métricas de avaliação e explicabilidade",
+    "tipo": "Estudo de caso",
+    "eixo": "Ciência de Dados"
+   },
+   {
+    "n": 12,
+    "week": 12,
+    "tema": "Política de segurança cibernética e contratação de nuvem por instituições financeiras",
+    "tipo": "Dissertação",
+    "eixo": "Atualidades BCB"
+   },
+   {
+    "n": 13,
+    "week": 13,
+    "tema": "IA generativa no setor público: oportunidades, riscos e governança",
+    "tipo": "Dissertação",
+    "eixo": "Ciência de Dados"
+   },
+   {
+    "n": 14,
+    "week": "Extra",
+    "tema": "DevSecOps: entrega contínua com segurança em órgãos públicos",
+    "tipo": "Dissertação",
+    "eixo": "Desenvolvimento"
+   },
+   {
+    "n": 15,
+    "week": "Extra",
+    "tema": "Moeda digital do Banco Central (Drex) e tecnologias de registro distribuído",
+    "tipo": "Dissertação",
+    "eixo": "Atualidades BCB"
+   },
+   {
+    "n": 16,
+    "week": "Extra",
+    "tema": "LGPD no setor público: bases legais, papel do encarregado e resposta a incidentes com dados pessoais",
+    "tipo": "Dissertação",
+    "eixo": "Direito e Dados"
+   }
+  ]
+ },
+ "youtube": [
+  {
+   "title": "Canais para seguir",
+   "kind": "list",
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "id": "yt1",
+       "group": "Banco Central (oficial)",
+       "content": "Lives e vídeos sobre Pix, Drex, Open Finance e política monetária. Base para a discursiva de atualidades.",
+       "link": "https://www.youtube.com/user/BancoCentralBR"
+      },
+      {
+       "id": "yt2",
+       "group": "Estratégia Concursos",
+       "content": "Aulas gratuitas, resolução de questões e correção de provas ao vivo.",
+       "link": "https://www.youtube.com/channel/UChvwkhC3eHxJsVxW_ItDjdA"
+      },
+      {
+       "id": "yt3",
+       "group": "Gran Cursos Online",
+       "content": "Aulas, revisões e correções de provas, com conteúdo para concursos de TI.",
+       "link": "https://www.youtube.com/channel/UC74icFVsxTFr2BW3Vm8n_iw"
+      },
+      {
+       "id": "yt4",
+       "group": "Décio Terror (português)",
+       "content": "Aulas e correções de português para concursos.",
+       "link": "https://www.youtube.com/results?search_query=D%C3%A9cio+Terror+portugu%C3%AAs+FGV"
+      },
+      {
+       "id": "yt5",
+       "group": "Qconcursos",
+       "content": "Aulas ao vivo e correções de provas.",
+       "link": "https://www.youtube.com/results?search_query=Qconcursos+corre%C3%A7%C3%A3o+prova+FGV"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Português FGV por assunto",
+   "kind": "list",
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "id": "yt6",
+       "group": "Português",
+       "content": "Interpretação de texto",
+       "link": "https://www.youtube.com/results?search_query=Interpreta%C3%A7%C3%A3o+de+texto+portugu%C3%AAs+FGV+aula"
+      },
+      {
+       "id": "yt7",
+       "group": "Português",
+       "content": "Tipologia e gêneros textuais",
+       "link": "https://www.youtube.com/results?search_query=Tipologia+e+g%C3%AAneros+textuais+portugu%C3%AAs+FGV+aula"
+      },
+      {
+       "id": "yt8",
+       "group": "Português",
+       "content": "Coesão e coerência",
+       "link": "https://www.youtube.com/results?search_query=Coes%C3%A3o+e+coer%C3%AAncia+portugu%C3%AAs+FGV+aula"
+      },
+      {
+       "id": "yt9",
+       "group": "Português",
+       "content": "Reescrita de frases",
+       "link": "https://www.youtube.com/results?search_query=Reescrita+de+frases+portugu%C3%AAs+FGV+aula"
+      },
+      {
+       "id": "yt10",
+       "group": "Português",
+       "content": "Pontuação",
+       "link": "https://www.youtube.com/results?search_query=Pontua%C3%A7%C3%A3o+portugu%C3%AAs+FGV+aula"
+      },
+      {
+       "id": "yt11",
+       "group": "Português",
+       "content": "Crase",
+       "link": "https://www.youtube.com/results?search_query=Crase+portugu%C3%AAs+FGV+aula"
+      },
+      {
+       "id": "yt12",
+       "group": "Português",
+       "content": "Concordância verbal e nominal",
+       "link": "https://www.youtube.com/results?search_query=Concord%C3%A2ncia+verbal+e+nominal+portugu%C3%AAs+FGV+aula"
+      },
+      {
+       "id": "yt13",
+       "group": "Português",
+       "content": "Regência verbal e nominal",
+       "link": "https://www.youtube.com/results?search_query=Reg%C3%AAncia+verbal+e+nominal+portugu%C3%AAs+FGV+aula"
+      },
+      {
+       "id": "yt14",
+       "group": "Português",
+       "content": "Colocação pronominal",
+       "link": "https://www.youtube.com/results?search_query=Coloca%C3%A7%C3%A3o+pronominal+portugu%C3%AAs+FGV+aula"
+      },
+      {
+       "id": "yt15",
+       "group": "Português",
+       "content": "Pronomes relativos",
+       "link": "https://www.youtube.com/results?search_query=Pronomes+relativos+portugu%C3%AAs+FGV+aula"
+      },
+      {
+       "id": "yt16",
+       "group": "Português",
+       "content": "Classes de palavras",
+       "link": "https://www.youtube.com/results?search_query=Classes+de+palavras+portugu%C3%AAs+FGV+aula"
+      },
+      {
+       "id": "yt17",
+       "group": "Português",
+       "content": "Semântica e figuras de linguagem",
+       "link": "https://www.youtube.com/results?search_query=Sem%C3%A2ntica+e+figuras+de+linguagem+portugu%C3%AAs+FGV+aula"
+      },
+      {
+       "id": "yt18",
+       "group": "Português",
+       "content": "Vozes verbais",
+       "link": "https://www.youtube.com/results?search_query=Vozes+verbais+portugu%C3%AAs+FGV+aula"
+      },
+      {
+       "id": "yt19",
+       "group": "Português",
+       "content": "Orações subordinadas",
+       "link": "https://www.youtube.com/results?search_query=Ora%C3%A7%C3%B5es+subordinadas+portugu%C3%AAs+FGV+aula"
+      },
+      {
+       "id": "yt20",
+       "group": "Português",
+       "content": "Variação linguística e funções da linguagem",
+       "link": "https://www.youtube.com/results?search_query=Varia%C3%A7%C3%A3o+lingu%C3%ADstica+e+fun%C3%A7%C3%B5es+da+linguagem+portugu%C3%AAs+FGV+aula"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Discursiva e atualidades do BCB",
+   "kind": "list",
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "id": "yt21",
+       "group": "Discursiva",
+       "content": "Pix: como funciona e como é protegido",
+       "link": "https://www.youtube.com/results?search_query=Pix+Banco+Central+como+funciona+seguran%C3%A7a"
+      },
+      {
+       "id": "yt22",
+       "group": "Discursiva",
+       "content": "Open Finance",
+       "link": "https://www.youtube.com/results?search_query=Open+Finance+Banco+Central+explicado"
+      },
+      {
+       "id": "yt23",
+       "group": "Discursiva",
+       "content": "Drex, a moeda digital do Banco Central",
+       "link": "https://www.youtube.com/results?search_query=Drex+Banco+Central+explicado"
+      },
+      {
+       "id": "yt24",
+       "group": "Discursiva",
+       "content": "Segurança cibernética no sistema financeiro",
+       "link": "https://www.youtube.com/results?search_query=seguran%C3%A7a+cibern%C3%A9tica+sistema+financeiro+Banco+Central"
+      },
+      {
+       "id": "yt25",
+       "group": "Discursiva",
+       "content": "Política monetária e Copom",
+       "link": "https://www.youtube.com/results?search_query=Copom+pol%C3%ADtica+monet%C3%A1ria+explicado"
+      },
+      {
+       "id": "yt26",
+       "group": "Discursiva",
+       "content": "Como fazer a discursiva da FGV (estudo de caso)",
+       "link": "https://www.youtube.com/results?search_query=discursiva+FGV+estudo+de+caso+TI+dicas"
+      },
+      {
+       "id": "yt27",
+       "group": "Discursiva",
+       "content": "Correção de discursivas de TI",
+       "link": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+discursiva+TI+FGV"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Aulas por tema do edital",
+   "kind": "edital",
+   "groups": [
+    {
+     "title": "Engenharia de Software",
+     "items": [
+      {
+       "id": "yt28",
+       "group": "Eng. Software",
+       "content": "Aula 00 - Metodologias Ágeis",
+       "link": null,
+       "pdf": "engsw.01"
+      },
+      {
+       "id": "yt29",
+       "group": "Eng. Software",
+       "content": "Aula 01 - Scrum",
+       "link": null,
+       "pdf": "engsw.02"
+      },
+      {
+       "id": "yt30",
+       "group": "Eng. Software",
+       "content": "Aula 02 - Testes de Software",
+       "link": null,
+       "pdf": "engsw.03"
+      },
+      {
+       "id": "yt31",
+       "group": "Eng. Software",
+       "content": "Aula 03 - Arquitetura de Software",
+       "link": null,
+       "pdf": "engsw.04"
+      },
+      {
+       "id": "yt32",
+       "group": "Eng. Software",
+       "content": "Aula 04 - SOA",
+       "link": null,
+       "pdf": "engsw.05"
+      },
+      {
+       "id": "yt33",
+       "group": "Eng. Software",
+       "content": "Aula 05 - Web Services e REST",
+       "link": null,
+       "pdf": "engsw.06"
+      },
+      {
+       "id": "yt34",
+       "group": "Eng. Software",
+       "content": "Aula 06 - Padrões de Projeto",
+       "link": null,
+       "pdf": "engsw.07"
+      },
+      {
+       "id": "yt35",
+       "group": "Eng. Software",
+       "content": "Aula 07 - Projeto de Interface",
+       "link": null,
+       "pdf": "engsw.08"
+      }
+     ]
+    },
+    {
+     "title": "Infraestrutura (Redes/SO)",
+     "items": [
+      {
+       "id": "yt36",
+       "group": "Infraestrutura",
+       "content": "Aula 00 - Conceitos Básicos e Tipos de Redes",
+       "link": null,
+       "pdf": "infra.01"
+      },
+      {
+       "id": "yt37",
+       "group": "Infraestrutura",
+       "content": "Aula 01 - Transmissão de Sinais",
+       "link": null,
+       "pdf": "infra.02"
+      },
+      {
+       "id": "yt38",
+       "group": "Infraestrutura",
+       "content": "Aula 02 - Equipamentos de Rede, Modelo OSI e TCP-IP",
+       "link": null,
+       "pdf": "infra.03"
+      },
+      {
+       "id": "yt39",
+       "group": "Infraestrutura",
+       "content": "Aula 03 - Ethernet",
+       "link": null,
+       "pdf": "infra.04"
+      },
+      {
+       "id": "yt40",
+       "group": "Infraestrutura",
+       "content": "Aula 04 - HTTP",
+       "link": null,
+       "pdf": "infra.05"
+      },
+      {
+       "id": "yt41",
+       "group": "Infraestrutura",
+       "content": "Aula 05 - LDAP e X.500",
+       "link": null,
+       "pdf": "infra.06"
+      },
+      {
+       "id": "yt42",
+       "group": "Infraestrutura",
+       "content": "Aula 06 - Gerenciamento de Rede",
+       "link": null,
+       "pdf": "infra.07"
+      },
+      {
+       "id": "yt43",
+       "group": "Infraestrutura",
+       "content": "Aula 00 - Linux",
+       "link": null,
+       "pdf": "infra.08"
+      },
+      {
+       "id": "yt44",
+       "group": "Infraestrutura",
+       "content": "Aula 01 - Windows Server",
+       "link": null,
+       "pdf": "infra.09"
+      },
+      {
+       "id": "yt45",
+       "group": "Infraestrutura",
+       "content": "Aula 02 - Virtualização",
+       "link": null,
+       "pdf": "infra.10"
+      },
+      {
+       "id": "yt46",
+       "group": "Infraestrutura",
+       "content": "Aula 03 - Servidores Web Apache",
+       "link": null,
+       "pdf": "infra.11"
+      },
+      {
+       "id": "yt47",
+       "group": "Infraestrutura",
+       "content": "Aula 15 - Cluster, Grid, Balanceamento de Carga e Computação em Nuvem",
+       "link": null,
+       "pdf": "infra.12"
+      },
+      {
+       "id": "yt48",
+       "group": "Infraestrutura",
+       "content": "Aula 16 - RAID",
+       "link": null,
+       "pdf": "infra.13"
+      }
+     ]
+    },
+    {
+     "title": "Gestão em TI",
+     "items": [
+      {
+       "id": "yt49",
+       "group": "Gestão TI",
+       "content": "Aula Única - ITIL 4",
+       "link": null,
+       "pdf": "gestao.01"
+      }
+     ]
+    },
+    {
+     "title": "Lógica e Estatística",
+     "items": [
+      {
+       "id": "yt50",
+       "group": "RLM e Estatística",
+       "content": "Aula 00 - Introdução às Proposições",
+       "link": null,
+       "pdf": "logica.01"
+      },
+      {
+       "id": "yt51",
+       "group": "RLM e Estatística",
+       "content": "Aula 01 - Equivalências Lógicas e Álgebra de Proposições",
+       "link": null,
+       "pdf": "logica.02"
+      },
+      {
+       "id": "yt52",
+       "group": "RLM e Estatística",
+       "content": "Aula 02 - Diagramas Lógicos e Proposições Quantificadas",
+       "link": null,
+       "pdf": "logica.03"
+      },
+      {
+       "id": "yt53",
+       "group": "RLM e Estatística",
+       "content": "Aula 03 - Lógica de Primeira Ordem",
+       "link": null,
+       "pdf": "logica.04"
+      },
+      {
+       "id": "yt54",
+       "group": "RLM e Estatística",
+       "content": "Aula 04 - Conectivos Lógicos e Argumentos Dedutivos",
+       "link": null,
+       "pdf": "logica.05"
+      },
+      {
+       "id": "yt55",
+       "group": "RLM e Estatística",
+       "content": "Aula 05 - Argumentos - Estrutura Básica e Classificação",
+       "link": null,
+       "pdf": "logica.06"
+      },
+      {
+       "id": "yt56",
+       "group": "RLM e Estatística",
+       "content": "Aula 06 - Introdução à Estatística",
+       "link": null,
+       "pdf": "logica.07"
+      },
+      {
+       "id": "yt57",
+       "group": "RLM e Estatística",
+       "content": "Aula 07 - Medidas de Posição e Médias",
+       "link": null,
+       "pdf": "logica.08"
+      },
+      {
+       "id": "yt58",
+       "group": "RLM e Estatística",
+       "content": "Aula 08 - Mediana, Quartis e Box Plot",
+       "link": null,
+       "pdf": "logica.09"
+      },
+      {
+       "id": "yt59",
+       "group": "RLM e Estatística",
+       "content": "Aula 09 - Moda",
+       "link": null,
+       "pdf": "logica.10"
+      },
+      {
+       "id": "yt60",
+       "group": "RLM e Estatística",
+       "content": "Aula 10 - Medidas de Dispersão",
+       "link": null,
+       "pdf": "logica.11"
+      },
+      {
+       "id": "yt61",
+       "group": "RLM e Estatística",
+       "content": "Aula 11 - Análise Combinatória",
+       "link": null,
+       "pdf": "logica.12"
+      },
+      {
+       "id": "yt62",
+       "group": "RLM e Estatística",
+       "content": "Aula 12 - Probabilidade",
+       "link": null,
+       "pdf": "logica.13"
+      },
+      {
+       "id": "yt63",
+       "group": "RLM e Estatística",
+       "content": "Aula 13 - Variáveis Aleatórias Discretas",
+       "link": null,
+       "pdf": "logica.14"
+      },
+      {
+       "id": "yt64",
+       "group": "RLM e Estatística",
+       "content": "Aula 14 - Distribuições Discretas de Probabilidade",
+       "link": null,
+       "pdf": "logica.15"
+      },
+      {
+       "id": "yt65",
+       "group": "RLM e Estatística",
+       "content": "Aula 15 - Variáveis Aleatórias Contínuas",
+       "link": null,
+       "pdf": "logica.16"
+      },
+      {
+       "id": "yt66",
+       "group": "RLM e Estatística",
+       "content": "Aula 16 - Distribuições Contínuas de Probabilidade",
+       "link": null,
+       "pdf": "logica.17"
+      }
+     ]
+    },
+    {
+     "title": "Direito Administrativo",
+     "items": [
+      {
+       "id": "yt67",
+       "group": "Dir. Adm.",
+       "content": "Aula 00 - Regime Jurídico Administrativo e Princípios",
+       "link": null,
+       "pdf": "diradm.01"
+      },
+      {
+       "id": "yt68",
+       "group": "Dir. Adm.",
+       "content": "Aula 01 - Organização Administrativa (Parte 1) - Administração Direta, Indireta e Autarquias",
+       "link": null,
+       "pdf": "diradm.02"
+      },
+      {
+       "id": "yt69",
+       "group": "Dir. Adm.",
+       "content": "Aula 02 - Organização Administrativa (Parte 2) - Empresas Públicas, SEM e Fundações",
+       "link": null,
+       "pdf": "diradm.03"
+      },
+      {
+       "id": "yt70",
+       "group": "Dir. Adm.",
+       "content": "Aula 03 - Poderes Administrativos",
+       "link": null,
+       "pdf": "diradm.04"
+      },
+      {
+       "id": "yt71",
+       "group": "Dir. Adm.",
+       "content": "Aula 04 - Atos Administrativos",
+       "link": null,
+       "pdf": "diradm.05"
+      },
+      {
+       "id": "yt72",
+       "group": "Dir. Adm.",
+       "content": "Aula 05 - Serviços Públicos",
+       "link": null,
+       "pdf": "diradm.06"
+      },
+      {
+       "id": "yt73",
+       "group": "Dir. Adm.",
+       "content": "Aula 06 - Agentes Públicos",
+       "link": null,
+       "pdf": "diradm.07"
+      },
+      {
+       "id": "yt74",
+       "group": "Dir. Adm.",
+       "content": "Aula 07 - Lei 8.112-1990 (Parte 1)",
+       "link": null,
+       "pdf": "diradm.08"
+      },
+      {
+       "id": "yt75",
+       "group": "Dir. Adm.",
+       "content": "Aula 08 - Lei 8.112-1990 (Parte 2)",
+       "link": null,
+       "pdf": "diradm.09"
+      },
+      {
+       "id": "yt76",
+       "group": "Dir. Adm.",
+       "content": "Aula 09 - Lei 8.112-1990 (Parte 3) - Regime Disciplinar, PAD e Seguridade",
+       "link": null,
+       "pdf": "diradm.10"
+      },
+      {
+       "id": "yt77",
+       "group": "Dir. Adm.",
+       "content": "Aula 10 - Improbidade Administrativa",
+       "link": null,
+       "pdf": "diradm.11"
+      },
+      {
+       "id": "yt78",
+       "group": "Dir. Adm.",
+       "content": "Aula 11 - Lei de Acesso à Informação e Conflito de Interesses",
+       "link": null,
+       "pdf": "diradm.12"
+      },
+      {
+       "id": "yt79",
+       "group": "Dir. Adm.",
+       "content": "Aula 12 - LGPD (Lei 13.709-2018)",
+       "link": null,
+       "pdf": "diradm.13"
+      },
+      {
+       "id": "yt80",
+       "group": "Dir. Adm.",
+       "content": "Aula 13 - Decreto 1.171-94 - Código de Ética do Servidor",
+       "link": null,
+       "pdf": "diradm.14"
+      },
+      {
+       "id": "yt81",
+       "group": "Dir. Adm.",
+       "content": "Aula 14 - Código de Conduta da Alta Administração",
+       "link": null,
+       "pdf": "diradm.15"
+      },
+      {
+       "id": "yt82",
+       "group": "Dir. Adm.",
+       "content": "Aula 15 - Legislação - Decreto 1.171",
+       "link": null,
+       "pdf": "diradm.16"
+      }
+     ]
+    },
+    {
+     "title": "Micro e Macroeconomia",
+     "items": [
+      {
+       "id": "yt83",
+       "group": "Economia",
+       "content": "Aula 00 - Conceitos Fundamentais de Economia",
+       "link": null,
+       "pdf": "econ.01"
+      },
+      {
+       "id": "yt84",
+       "group": "Economia",
+       "content": "Aula 01 - Elasticidade",
+       "link": null,
+       "pdf": "econ.02"
+      },
+      {
+       "id": "yt85",
+       "group": "Economia",
+       "content": "Aula 02 - Teoria do Consumidor",
+       "link": null,
+       "pdf": "econ.03"
+      },
+      {
+       "id": "yt86",
+       "group": "Economia",
+       "content": "Aula 03 - Macroeconomia e Contas Nacionais",
+       "link": null,
+       "pdf": "econ.04"
+      },
+      {
+       "id": "yt87",
+       "group": "Economia",
+       "content": "Aula 04 - Moeda",
+       "link": null,
+       "pdf": "econ.05"
+      },
+      {
+       "id": "yt88",
+       "group": "Economia",
+       "content": "Aula 05 - Balanço de Pagamentos",
+       "link": null,
+       "pdf": "econ.06"
+      }
+     ]
+    },
+    {
+     "title": "Desenvolvimento de Software",
+     "items": [
+      {
+       "id": "yt89",
+       "group": "Dev. Software",
+       "content": "Aula 00 - Lógica de Programação",
+       "link": null,
+       "pdf": "dev.01"
+      },
+      {
+       "id": "yt90",
+       "group": "Dev. Software",
+       "content": "Aula 01 - Java",
+       "link": null,
+       "pdf": "dev.02"
+      },
+      {
+       "id": "yt91",
+       "group": "Dev. Software",
+       "content": "Aula 02 - Java EE",
+       "link": null,
+       "pdf": "dev.03"
+      },
+      {
+       "id": "yt92",
+       "group": "Dev. Software",
+       "content": "Aula 03 - Python",
+       "link": null,
+       "pdf": "dev.04"
+      },
+      {
+       "id": "yt93",
+       "group": "Dev. Software",
+       "content": "Aula 04 - Controle de Versão e Git",
+       "link": null,
+       "pdf": "dev.05"
+      },
+      {
+       "id": "yt94",
+       "group": "Dev. Software",
+       "content": "Aula 05 - DevOps e Puppet",
+       "link": null,
+       "pdf": "dev.06"
+      },
+      {
+       "id": "yt95",
+       "group": "Dev. Software",
+       "content": "Aula 06 - Docker e Kubernetes",
+       "link": null,
+       "pdf": "dev.07"
+      },
+      {
+       "id": "yt96",
+       "group": "Dev. Software",
+       "content": "Aula 07 - Elasticsearch",
+       "link": null,
+       "pdf": "dev.08"
+      },
+      {
+       "id": "yt97",
+       "group": "Dev. Software",
+       "content": "Aula 08 - Aviso Importante (somente em videoaula)",
+       "link": null,
+       "pdf": "dev.09"
+      },
+      {
+       "id": "yt98",
+       "group": "Dev. Software",
+       "content": "Aula 09 - Arquitetura de Software, MASA e API Gateway (somente em videoaula)",
+       "link": null,
+       "pdf": "dev.10"
+      },
+      {
+       "id": "yt99",
+       "group": "Dev. Software",
+       "content": "Aula 10 - ActiveMQ",
+       "link": null,
+       "pdf": "dev.11"
+      },
+      {
+       "id": "yt100",
+       "group": "Dev. Software",
+       "content": "Aula 11 - Blockchain",
+       "link": null,
+       "pdf": "dev.12"
+      }
+     ]
+    },
+    {
+     "title": "Banco de Dados e Ciência de Dados",
+     "items": [
+      {
+       "id": "yt101",
+       "group": "BD e Ciência Dados",
+       "content": "Aula 00 - Conceitos Básicos de Banco de Dados",
+       "link": null,
+       "pdf": "bd.01"
+      },
+      {
+       "id": "yt102",
+       "group": "BD e Ciência Dados",
+       "content": "Aula 01 - Modelagem Conceitual e Modelo Entidade-Relacionamento",
+       "link": null,
+       "pdf": "bd.02"
+      },
+      {
+       "id": "yt103",
+       "group": "BD e Ciência Dados",
+       "content": "Aula 02 - SGBDs Relacionais, Restrições de Integridade e Álgebra Relacional",
+       "link": null,
+       "pdf": "bd.03"
+      },
+      {
+       "id": "yt104",
+       "group": "BD e Ciência Dados",
+       "content": "Aula 03 - SQL (DDL e DML)",
+       "link": null,
+       "pdf": "bd.04"
+      },
+      {
+       "id": "yt105",
+       "group": "BD e Ciência Dados",
+       "content": "Aula 04 - BI, Data Warehouse e Modelagem Dimensional",
+       "link": null,
+       "pdf": "bd.05"
+      },
+      {
+       "id": "yt106",
+       "group": "BD e Ciência Dados",
+       "content": "Aula 05 - Aprendizado Supervisionado",
+       "link": null,
+       "pdf": "bd.06"
+      },
+      {
+       "id": "yt107",
+       "group": "BD e Ciência Dados",
+       "content": "Aula 06 - Aprendizado Não Supervisionado",
+       "link": null,
+       "pdf": "bd.07"
+      },
+      {
+       "id": "yt108",
+       "group": "BD e Ciência Dados",
+       "content": "Aula 07 - Visão Computacional, Redes Neurais e Deep Learning",
+       "link": null,
+       "pdf": "bd.08"
+      },
+      {
+       "id": "yt109",
+       "group": "BD e Ciência Dados",
+       "content": "Aula 08 - Machine Learning Aplicado e PLN",
+       "link": null,
+       "pdf": "bd.09"
+      },
+      {
+       "id": "yt110",
+       "group": "BD e Ciência Dados",
+       "content": "Aula 09 - Big Data, NoSQL e Hadoop",
+       "link": null,
+       "pdf": "bd.10"
+      },
+      {
+       "id": "yt111",
+       "group": "BD e Ciência Dados",
+       "content": "Aula 10 - DMBOK e Qualidade de Dados",
+       "link": null,
+       "pdf": "bd.11"
+      },
+      {
+       "id": "yt112",
+       "group": "BD e Ciência Dados",
+       "content": "Aula 11 - MLOps",
+       "link": null,
+       "pdf": "bd.12"
+      },
+      {
+       "id": "yt113",
+       "group": "BD e Ciência Dados",
+       "content": "Aula 12 - IA Responsável",
+       "link": null,
+       "pdf": "bd.13"
+      }
+     ]
+    },
+    {
+     "title": "Segurança da Informação",
+     "items": [
+      {
+       "id": "yt114",
+       "group": "Segurança",
+       "content": "Aula 07 - Princípios de Segurança",
+       "link": null,
+       "pdf": "seg.01"
+      },
+      {
+       "id": "yt115",
+       "group": "Segurança",
+       "content": "Aula 08 - Firewall e Proxy",
+       "link": null,
+       "pdf": "seg.02"
+      },
+      {
+       "id": "yt116",
+       "group": "Segurança",
+       "content": "Aula 09 - SSL e TLS",
+       "link": null,
+       "pdf": "seg.03"
+      },
+      {
+       "id": "yt117",
+       "group": "Segurança",
+       "content": "Aula 10 - Ataques a Redes de Computadores",
+       "link": null,
+       "pdf": "seg.04"
+      },
+      {
+       "id": "yt118",
+       "group": "Segurança",
+       "content": "Aula 11 - ISO 27017, NIST, MITRE ATT&CK (somente em PDF)",
+       "link": null,
+       "pdf": "seg.05"
+      },
+      {
+       "id": "yt119",
+       "group": "Segurança",
+       "content": "Aula 12 - CIS Controls 8",
+       "link": null,
+       "pdf": "seg.06"
+      },
+      {
+       "id": "yt120",
+       "group": "Segurança",
+       "content": "Aula 13 - Criptografia",
+       "link": null,
+       "pdf": "seg.07"
+      },
+      {
+       "id": "yt121",
+       "group": "Segurança",
+       "content": "Aula 14 - Assinatura Digital",
+       "link": null,
+       "pdf": "seg.08"
+      },
+      {
+       "id": "yt122",
+       "group": "Segurança",
+       "content": "Aula 17 - Plano de Continuidade de Negócio e ISO 22313",
+       "link": null,
+       "pdf": "seg.09"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Revisão, edital e prova",
+   "kind": "list",
+   "groups": [
+    {
+     "title": null,
+     "items": [
+      {
+       "id": "yt123",
+       "group": "Provas",
+       "content": "Correções das provas de português: ficam na coluna Correção da aba Provas",
+       "link": null,
+       "note": "Abrir Provas"
+      },
+      {
+       "id": "yt124",
+       "group": "Revisão",
+       "content": "Análise do edital BACEN Analista TI",
+       "link": "https://www.youtube.com/results?search_query=concurso+BACEN+analista+TI+edital+an%C3%A1lise"
+      },
+      {
+       "id": "yt125",
+       "group": "Revisão",
+       "content": "Revisão e aulões BACEN TI",
+       "link": "https://www.youtube.com/results?search_query=BACEN+analista+TI+revis%C3%A3o+aul%C3%A3o"
+      },
+      {
+       "id": "yt126",
+       "group": "Revisão",
+       "content": "Como a FGV cobra TI",
+       "link": "https://www.youtube.com/results?search_query=FGV+quest%C3%B5es+de+TI+como+a+banca+cobra"
+      },
+      {
+       "id": "yt127",
+       "group": "Revisão",
+       "content": "Correção de provas FGV de TI",
+       "link": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+FGV+analista+TI"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "defaults": {
+  "start": "2026-12-26",
+  "end": "2027-03-28",
+  "examDate": null,
+  "goal": 0.8,
+  "alert": 0.6,
+  "weeklyHours": 26.0,
+  "portPerDay": 15,
+  "dayMinutes": 30,
+  "streakGoal": 30,
+  "essayGoal": 13,
+  "perGroup": 15,
+  "qcFromYear": 2022,
+  "redoDays": 7,
+  "mockCount": 7,
+  "cutoff": null
+ },
+ "reasons": [
+  "Não sabia a teoria",
+  "Confundi conceitos",
+  "Li errado o enunciado",
+  "Desatenção",
+  "Pegadinha da banca",
+  "Chutei"
+ ]
+}

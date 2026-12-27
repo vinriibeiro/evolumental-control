@@ -10,7 +10,7 @@ import { invalidateTables } from './data'
 export type AppSettings = UserSettings
 
 export const DEFAULT_SETTINGS: AppSettings = {
-  theme: 'light',
+  theme: 'dark',
   sound: true,
   voiceURI: null,
   speechRate: 1,
@@ -68,10 +68,8 @@ export function useApplyTheme(theme: UserSettings['theme'] | null) {
   useEffect(() => {
     if (!theme) return // perfil ainda carregando: mantém o tema aplicado pelo index.html
     const media = window.matchMedia?.('(prefers-color-scheme: dark)')
-    const apply = () => {
-      const dark = theme === 'dark' || (theme === 'system' && media?.matches)
-      document.documentElement.classList.toggle('dark', Boolean(dark))
-    }
+    // O app tem um visual único (escuro premium): a preferência antiga de tema é ignorada.
+    const apply = () => document.documentElement.classList.add('dark')
     apply()
     try {
       localStorage.setItem('evl:theme', JSON.stringify(theme))

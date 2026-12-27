@@ -1,0 +1,390 @@
+// Plano BACEN · Analista de TI (FGV) — o mesmo método da planilha "BACEN TI - Cronograma de 13 semanas",
+// agora dentro do app. Este arquivo é só regra de negócio (funções puras, testadas em model.test.ts).
+//
+// Onde cada coisa fica no banco (sem tabelas novas):
+//   matérias e PDFs ............ subjects / topics com trail_key 'bx.<matéria>' e 'bx.<matéria>.<nn>'
+//   teoria do PDF concluída .... topics.status = 'completed' (completed_at = data)
+//   grupos G1–G4, avulsas,
+//   provas, simulados, redações  question_records com source 'bx:g:…', 'bx:av', 'bx:prova:n', 'bx:sim:n', 'bx:red:n'
+//   caderno de erros ........... reviews (scheduled_for = refazer em; status done = refeita) com notes 'bx:erro|{…}'
+//   tempo de estudo ............ study_sessions (o mesmo cronômetro do app)
+//   ciclo, ajustes, vídeos,
+//   diário ..................... profiles.settings.bx
+import content from './content.json'
+import { addDays, diffDays, weekday } from '@/lib/time'
+
+/** Dias entre duas datas (b − a). */
+export const daysBetween = diffDays
+
+export type Mode = 'teoria' | 'questoes'
+export interface Pdf {
+  key: string
+  n: number
+  title: string
+  kw: string | null
+  subject: string
+  index: number
+}
+export interface Subject {
+  id: string
+  name: string
+  short: string
+  cycle: string
+  mode: Mode
+  color: string
+  yt: string
+  pdfs: Pdf[]
+}
+
+export const SUBJECTS: Subject[] = content.subjects.map((s) => ({
+  ...s,
+  mode: s.mode as Mode,
+  pdfs: s.pdfs.map((p, index) => ({ ...p, key: `${s.id}.${String(p.n).padStart(2, '0')}`, subject: s.id, index })),
+}))
+export const SUBJECT = new Map(SUBJECTS.map((s) => [s.id, s]))
+export const PDFS = SUBJECTS.flatMap((s) => s.pdfs)
+export const PDF = new Map(PDFS.map((p) => [p.key, p]))
+
+/** Matérias que não têm PDFs no edital mas entram no cronômetro. */
+export const EXTRA = [
+  { id: 'port', name: 'Português', short: 'Português', color: '#e8c26b' },
+  { id: 'red', name: 'Redação', short: 'Redação', color: '#c084fc' },
+] as const
+export const ALL_SUBJECTS: Array<{ id: string; name: string; short: string; color: string }> = [...SUBJECTS, ...EXTRA]
+export const SUBJECT_INFO = new Map(ALL_SUBJECTS.map((s) => [s.id, s]))
+
+/** "Blocos" do ciclo: Direito Adm. e Gestão em TI dividem o mesmo bloco; Redação fica fora do ciclo. */
+export const CYCLE_KEYS = ['port', 'engsw', 'dev', 'bd', 'infra', 'logica', 'econ', 'seg', 'dirgest'] as const
+export type CycleKey = (typeof CYCLE_KEYS)[number]
+export const CYCLE_LABEL: Record<CycleKey, string> = {
+  port: 'Português',
+  engsw: 'Engenharia de Software',
+  dev: 'Desenvolvimento de Software',
+  bd: 'Banco de Dados e Ciência de Dados',
+  infra: 'Infraestrutura',
+  logica: 'Lógica e Estatística',
+  econ: 'Micro e Macroeconomia',
+  seg: 'Segurança da Informação',
+  dirgest: 'Direito Adm. / Gestão em TI',
+}
+export const CYCLE_SHORT: Record<CycleKey, string> = {
+  port: 'Português',
+  engsw: 'Eng. de Software',
+  dev: 'Dev. de Software',
+  bd: 'BD e Ciência de Dados',
+  infra: 'Infraestrutura',
+  logica: 'Lógica e Estatística',
+  econ: 'Economia',
+  seg: 'Segurança',
+  dirgest: 'Dir. Adm. / Gestão TI',
+}
+export const CYCLE_COLOR: Record<CycleKey, string> = {
+  port: '#e8c26b',
+  engsw: SUBJECT.get('engsw')!.color,
+  dev: SUBJECT.get('dev')!.color,
+  bd: SUBJECT.get('bd')!.color,
+  infra: SUBJECT.get('infra')!.color,
+  logica: SUBJECT.get('logica')!.color,
+  econ: SUBJECT.get('econ')!.color,
+  seg: SUBJECT.get('seg')!.color,
+  dirgest: SUBJECT.get('diradm')!.color,
+}
+/** Matérias do cronômetro que abatem cada bloco do ciclo. */
+export const CYCLE_MEMBERS: Record<CycleKey, string[]> = {
+  port: ['port'],
+  engsw: ['engsw'],
+  dev: ['dev'],
+  bd: ['bd'],
+  infra: ['infra'],
+  logica: ['logica'],
+  econ: ['econ'],
+  seg: ['seg'],
+  dirgest: ['diradm', 'gestao'],
+}
+export function cycleKeyOf(subjectId: string | null | undefined): CycleKey | null {
+  if (!subjectId) return null
+  return (CYCLE_KEYS.find((k) => CYCLE_MEMBERS[k].includes(subjectId)) ?? null) as CycleKey | null
+}
+/** Questões de cada bloco na prova de 2024 (FGV): base da projeção e do "onde ganhar pontos". */
+export const WEIGHTS = content.weights as Record<CycleKey, number>
+export const EXAM_QUESTIONS = CYCLE_KEYS.reduce((t, k) => t + WEIGHTS[k], 0)
+
+export const PROVAS = content.provas
+export const RED_PDFS = content.redacao.pdfs
+export const TEMAS = content.redacao.temas
+export const YOUTUBE = content.youtube
+export const REASONS = content.reasons
+export const DEFAULT_CYCLE = content.cycle as Array<{ subject: CycleKey; minutes: number }>
+
+// ---------- configurações (profiles.settings.bx) ----------
+
+export interface BxConfig {
+  start: string
+  end: string
+  examDate: string | null
+  goal: number
+  alert: number
+  weeklyHours: number
+  portPerDay: number
+  dayMinutes: number
+  streakGoal: number
+  essayGoal: number
+  perGroup: number
+  qcFromYear: number
+  redoDays: number
+  mockCount: number
+  cutoff: number | null
+}
+export interface BxSettings {
+  config: BxConfig
+  cycle: { blocks: Array<{ subject: CycleKey; minutes: number }>; since: string; rounds: number; done: number[] }
+  /** Vídeos marcados como assistidos (ids do conteúdo e 'pdf:<chave>'). */
+  watched: string[]
+  /** PDFs de teoria da discursiva já lidos: número → data. */
+  redPdfs: Record<string, string>
+  /** Diário: dia → estudei sem cronômetro / observação. */
+  diary: Record<string, { studied?: boolean; note?: string }>
+  /** Quando os dados da planilha foram importados. */
+  imported?: string
+}
+
+export const DEFAULT_CONFIG: BxConfig = { ...(content.defaults as BxConfig) }
+
+export function readSettings(raw: unknown): BxSettings {
+  const r = (raw && typeof raw === 'object' ? raw : {}) as Partial<BxSettings>
+  const cycle = (r.cycle ?? {}) as Partial<BxSettings['cycle']>
+  return {
+    config: { ...DEFAULT_CONFIG, ...(r.config ?? {}) },
+    cycle: {
+      blocks: Array.isArray(cycle.blocks) && cycle.blocks.length ? cycle.blocks : DEFAULT_CYCLE,
+      since: cycle.since ?? `${DEFAULT_CONFIG.start}T00:00:00-03:00`,
+      rounds: cycle.rounds ?? 0,
+      done: Array.isArray(cycle.done) ? cycle.done : [],
+    },
+    watched: Array.isArray(r.watched) ? r.watched : [],
+    redPdfs: r.redPdfs ?? {},
+    diary: r.diary ?? {},
+    imported: r.imported,
+  }
+}
+
+// ---------- chaves estáveis ----------
+
+export const subjectTrail = (id: string) => `bx.${id}`
+export const pdfTrail = (key: string) => `bx.${key}`
+export const redPdfTrail = (n: number) => `bx.red.${String(n).padStart(2, '0')}`
+export const groupSource = (pdf: string, g: number) => `bx:g:${pdf}:${g}`
+export const SRC = { avulsa: 'bx:av', prova: 'bx:prova:', sim: 'bx:sim:', red: 'bx:red:', group: 'bx:g:' } as const
+export const ERRO_PREFIX = 'bx:erro|'
+
+/** Metadados pequenos guardados em `notes` (JSON) dos registros do plano. */
+export function packMeta(meta: Record<string, unknown>): string | null {
+  const clean = Object.fromEntries(Object.entries(meta).filter(([, v]) => v !== undefined && v !== null && v !== ''))
+  return Object.keys(clean).length ? JSON.stringify(clean) : null
+}
+export function unpackMeta<T extends Record<string, unknown>>(notes: string | null | undefined): Partial<T> {
+  if (!notes) return {}
+  try {
+    const v = JSON.parse(notes.startsWith(ERRO_PREFIX) ? notes.slice(ERRO_PREFIX.length) : notes)
+    return v && typeof v === 'object' ? (v as Partial<T>) : {}
+  } catch {
+    return { obs: notes } as unknown as Partial<T>
+  }
+}
+
+/** Páginas e vídeos da sessão ficam na primeira linha das observações: "[p=20;v=1]". */
+export function encodeSessionNotes(pages: number | null, videos: number | null, text: string): string | null {
+  const tag = [pages ? `p=${pages}` : '', videos ? `v=${videos}` : ''].filter(Boolean).join(';')
+  const body = text.trim()
+  if (!tag && !body) return null
+  return tag ? `[${tag}]${body ? '\n' + body : ''}` : body
+}
+export function decodeSessionNotes(notes: string | null | undefined): { pages: number; videos: number; text: string } {
+  const m = notes?.match(/^\[((?:[pv]=\d+;?)+)\]\n?/)
+  if (!m) return { pages: 0, videos: 0, text: notes ?? '' }
+  const get = (k: string) => Number(m[1].match(new RegExp(`${k}=(\\d+)`))?.[1] ?? 0)
+  return { pages: get('p'), videos: get('v'), text: (notes ?? '').slice(m[0].length) }
+}
+
+// ---------- Edital: rodízio de grupos G1–G4 ----------
+
+export type GroupResult = { correct: number; total: number }
+export type GroupState = 'locked' | 'open' | 'good' | 'mid' | 'bad'
+
+/**
+ * Regra da planilha: marcar a teoria do PDF i libera o G1 dele e o grupo seguinte dos três PDFs anteriores
+ * (o grupo g do PDF i abre quando o PDF i+g−1 tem a teoria feita). Novidade: quando todos os PDFs da matéria
+ * têm a teoria feita, os grupos que sobraram no fim também abrem (na planilha eles nunca abriam).
+ */
+export function isReleased(subject: Subject, pdfIndex: number, g: number, theory: (key: string) => boolean): boolean {
+  const trigger = subject.pdfs[pdfIndex + g - 1]
+  if (trigger) return theory(trigger.key)
+  return subject.pdfs.every((p) => theory(p.key))
+}
+
+export function rate(r: GroupResult | undefined) {
+  return r && r.total > 0 ? r.correct / r.total : null
+}
+
+export function groupState(released: boolean, result: GroupResult | undefined, cfg: Pick<BxConfig, 'goal' | 'alert'>): GroupState {
+  const pct = rate(result)
+  if (pct !== null) return pct >= cfg.goal ? 'good' : pct >= cfg.alert ? 'mid' : 'bad'
+  return released ? 'open' : 'locked'
+}
+
+export type PdfStatus = 'A fazer' | 'Teoria feita' | 'Em questões' | 'Concluído'
+export function pdfStatus(theory: boolean, results: Array<GroupResult | undefined>): PdfStatus {
+  const filled = results.filter(Boolean).length
+  if (filled === 4) return 'Concluído'
+  if (filled > 0) return 'Em questões'
+  return theory ? 'Teoria feita' : 'A fazer'
+}
+
+/** Próximo passo da matéria: o grupo liberado mais antigo (menor rodada) ou a próxima teoria. */
+export function nextStep(
+  subject: Subject,
+  theory: (key: string) => boolean,
+  result: (key: string, g: number) => GroupResult | undefined,
+): { kind: 'group'; pdf: Pdf; g: number } | { kind: 'theory'; pdf: Pdf } | { kind: 'done' } {
+  let best: { pdf: Pdf; g: number; order: number } | null = null
+  subject.pdfs.forEach((pdf, i) => {
+    for (let g = 1; g <= 4; g++) {
+      if (result(pdf.key, g) || !isReleased(subject, i, g, theory)) continue
+      const order = (i + g - 1) * 1000 + i // mesma ordem da planilha: rodada, depois o PDF mais antigo
+      if (!best || order < best.order) best = { pdf, g, order }
+    }
+  })
+  if (best) return { kind: 'group', pdf: (best as { pdf: Pdf }).pdf, g: (best as { g: number }).g }
+  const pending = subject.pdfs.find((p) => !theory(p.key))
+  return pending ? { kind: 'theory', pdf: pending } : { kind: 'done' }
+}
+
+/** Aceita "12/15", "12 / 15" ou "12 de 15". */
+export function parseScore(text: string): GroupResult | null {
+  const m = text.trim().match(/^(\d{1,4})\s*(?:\/|de)\s*(\d{1,4})$/i)
+  if (!m) return null
+  const correct = Number(m[1])
+  const total = Number(m[2])
+  if (total < 1 || correct > total) return null
+  return { correct, total }
+}
+
+// ---------- Ciclo ----------
+
+export interface CycleBlock {
+  index: number
+  subject: CycleKey
+  minutes: number
+  studied: number
+  left: number
+  done: boolean
+  manual: boolean
+}
+
+/**
+ * Mesma conta da planilha: o tempo do cronômetro de cada matéria desde o início do ciclo abate os blocos dela
+ * em ordem; um bloco marcado como Feito conta inteiro e não consome o tempo do cronômetro.
+ */
+export function allocateCycle(blocks: BxSettings['cycle']['blocks'], done: number[], studiedByKey: Partial<Record<CycleKey, number>>): CycleBlock[] {
+  const left: Partial<Record<CycleKey, number>> = { ...studiedByKey }
+  return blocks.map((b, index) => {
+    const manual = done.includes(index)
+    if (manual) return { index, subject: b.subject, minutes: b.minutes, studied: b.minutes, left: 0, done: true, manual }
+    const avail = Math.max(0, left[b.subject] ?? 0)
+    const studied = Math.min(b.minutes, avail)
+    left[b.subject] = avail - studied
+    const rest = Math.round(b.minutes - studied)
+    return { index, subject: b.subject, minutes: b.minutes, studied, left: Math.max(0, rest), done: rest <= 0, manual }
+  })
+}
+
+// ---------- Calendário do plano ----------
+
+export function planWeek(cfg: Pick<BxConfig, 'start'>, today: string) {
+  return Math.max(1, Math.floor(diffDays(cfg.start, today) / 7) + 1)
+}
+export function planWeeks(cfg: Pick<BxConfig, 'start' | 'end'>) {
+  return Math.max(1, Math.floor((diffDays(cfg.start, cfg.end) + 1) / 7))
+}
+export function targetDate(cfg: Pick<BxConfig, 'end' | 'examDate'>) {
+  return cfg.examDate || cfg.end
+}
+
+/** Simulados a cada 2 semanas e semanais na reta final, sempre no domingo (fórmula da planilha). */
+export function mockSchedule(cfg: Pick<BxConfig, 'start' | 'end' | 'examDate' | 'mockCount'>): string[] {
+  const first = (() => {
+    const d = addDays(cfg.start, 14)
+    return addDays(d, (7 - weekday(d)) % 7)
+  })()
+  const fimx = addDays(targetDate(cfg), -7)
+  const last = addDays(fimx, -weekday(fimx))
+  const weeks = Math.max(0, Math.round(diffDays(first, last) / 7))
+  const gaps = Math.max(0, cfg.mockCount - 1)
+  const doubles = Math.min(gaps, Math.max(0, weeks - gaps))
+  return Array.from({ length: cfg.mockCount }, (_, idx) => addDays(first, 7 * Math.min(weeks, 2 * Math.min(idx, doubles) + Math.max(0, idx - doubles))))
+}
+
+/** Sequência atual e recorde: um dia conta se o cronômetro somou o mínimo ou se foi marcado "Estudei". */
+export function streaks(days: string[], counted: (day: string) => boolean, today: string) {
+  let best = 0
+  let run = 0
+  for (const d of days) {
+    if (d > today) break
+    run = counted(d) ? run + 1 : 0
+    best = Math.max(best, run)
+  }
+  // a sequência atual não quebra por causa de hoje ainda não estudado
+  let current = 0
+  let d = counted(today) ? today : addDays(today, -1)
+  while (days.length && d >= days[0] && counted(d)) {
+    current++
+    d = addDays(d, -1)
+  }
+  return { current, best: Math.max(best, current) }
+}
+
+// ---------- formatação ----------
+
+export function hm(minutes: number) {
+  const m = Math.max(0, Math.round(minutes))
+  return `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}`
+}
+export function pct(v: number | null | undefined, digits = 0) {
+  return v === null || v === undefined || !Number.isFinite(v) ? '—' : `${(v * 100).toFixed(digits)}%`
+}
+export function tone(v: number | null | undefined, cfg: Pick<BxConfig, 'goal' | 'alert'>): 'good' | 'mid' | 'bad' | 'none' {
+  if (v === null || v === undefined) return 'none'
+  return v >= cfg.goal ? 'good' : v >= cfg.alert ? 'mid' : 'bad'
+}
+export const TONE_COLOR = { good: 'var(--accent)', mid: 'var(--warning)', bad: 'var(--danger)', none: 'var(--faint)' } as const
+
+// ---------- links externos ----------
+
+export function qcLink(kw: string, cfg: Pick<BxConfig, 'qcFromYear'>, now = new Date()) {
+  const years = []
+  for (let y = now.getFullYear(); y >= cfg.qcFromYear; y--) years.push(`&publication_year%5B%5D=${y}`)
+  return `https://www.qconcursos.com/questoes-de-concursos/questoes?examining_board_ids%5B%5D=63&exclude_outdated=true&exclude_nullified=true&sort=newest${years.join('')}&q=${encodeURIComponent(kw)}`
+}
+export function ytSearch(query: string) {
+  return `https://www.youtube.com/results?search_query=${encodeURIComponent(query).replace(/%20/g, '+')}`
+}
+export function pdfVideos(pdf: Pdf) {
+  const s = SUBJECT.get(pdf.subject)!
+  return pdf.kw ? ytSearch(`${pdf.kw} ${s.yt}`) : null
+}
+
+// ---------- datas ----------
+
+const utcNoon = (d: string) => new Date(`${d}T12:00:00Z`)
+/** "domingo, 27 de dezembro" */
+export function longDay(d: string) {
+  return new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(utcNoon(d))
+}
+/** "dom" */
+export function dow(d: string) {
+  return new Intl.DateTimeFormat('pt-BR', { weekday: 'short', timeZone: 'UTC' }).format(utcNoon(d)).replace('.', '')
+}
+/** "27/12" */
+export function dm(d: string | null | undefined) {
+  return d ? `${d.slice(8, 10)}/${d.slice(5, 7)}` : '—'
+}

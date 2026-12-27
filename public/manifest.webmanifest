@@ -7,8 +7,8 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#FFFFFF",
-  "theme_color": "#103548",
+  "background_color": "#07090d",
+  "theme_color": "#07090d",
   "categories": ["education", "productivity"],
   "icons": [
     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
@@ -17,8 +17,8 @@
     { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Meu Planejamento", "short_name": "Planejar", "url": "/", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Sala de Estudos", "short_name": "Estudar", "url": "/sala", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Meus Cursos", "short_name": "Cursos", "url": "/cursos", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Painel BACEN", "short_name": "Painel", "url": "/", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Modo foco", "short_name": "Foco", "url": "/foco", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Caderno de erros", "short_name": "Erros", "url": "/erros", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }
