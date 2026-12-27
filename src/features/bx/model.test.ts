@@ -14,6 +14,8 @@ import {
   parseScore,
   pdfStatus,
   planWeek,
+  planWeeks,
+  cycleRounds,
   readSettings,
   streaks,
 } from './model'
@@ -108,9 +110,26 @@ describe('calendário', () => {
       '2027-03-21',
     ])
   })
-  it('semana do plano', () => {
-    expect(planWeek({ start: '2026-12-26' }, '2026-12-27')).toBe(1)
-    expect(planWeek({ start: '2026-12-26' }, '2027-01-02')).toBe(2)
+  it('semanas de segunda a domingo: 26–27/12 é aquecimento e o plano tem 13 semanas', () => {
+    expect(planWeek({ start: '2026-12-26' }, '2026-12-27')).toBe(0)
+    expect(planWeek({ start: '2026-12-26' }, '2026-12-28')).toBe(1)
+    expect(planWeek({ start: '2026-12-26' }, '2027-01-03')).toBe(1)
+    expect(planWeek({ start: '2026-12-26' }, '2027-01-04')).toBe(2)
+    expect(planWeeks({ start: '2026-12-26', end: '2027-03-28' })).toBe(13)
+  })
+  it('o ciclo é contínuo: não volta ao bloco 1 na segunda e abre a próxima volta sozinho ao fechar os 19 blocos', () => {
+    const h = 3600 * 1000
+    const sat = Date.parse('2026-12-26T03:00:00Z')
+    const half = DEFAULT_CYCLE.slice(0, 10).map((b, i) => ({ start: sat + i * h, end: sat + i * h + b.minutes * 60000, cycle: b.subject, seconds: b.minutes * 60 }))
+    const base = { blocks: DEFAULT_CYCLE, origin: sat, since: sat, restarts: [] }
+    // metade do ciclo no fim de semana: segue na mesma volta depois da segunda-feira
+    expect(cycleRounds({ ...base, studies: half, now: sat + 7 * 24 * h })).toEqual({ start: sat, completed: 0 })
+    // o ciclo inteiro fecha: a volta seguinte começa no fim da última sessão
+    const full = DEFAULT_CYCLE.map((b, i) => ({ start: sat + i * h, end: sat + i * h + b.minutes * 60000, cycle: b.subject, seconds: b.minutes * 60 }))
+    const last = full[full.length - 1]
+    expect(cycleRounds({ ...base, studies: full, now: sat + 30 * h })).toEqual({ start: last.end, completed: 1 })
+    // "Reiniciar ciclo" com progresso conta como volta concluída
+    expect(cycleRounds({ ...base, studies: half, restarts: [sat + 20 * h], now: sat + 21 * h })).toEqual({ start: sat + 20 * h, completed: 1 })
   })
   it('sequência não quebra porque hoje ainda não foi estudado', () => {
     const days = ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27']

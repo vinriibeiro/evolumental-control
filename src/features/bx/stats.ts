@@ -1,6 +1,6 @@
 // Indicadores do plano (o que a aba Painel e a aba Ajustes da planilha calculavam).
 import { useMemo } from 'react'
-import { addDays, eachDay, startOfWeek, weekday } from '@/lib/time'
+import { addDays, eachDay, startOfWeek, zonedDayStart } from '@/lib/time'
 import type { Bx } from './data'
 import {
   CYCLE_KEYS,
@@ -12,6 +12,7 @@ import {
   TEMAS,
   WEIGHTS,
   allocateCycle,
+  cycleRounds,
   mockSchedule,
   nextStep,
   planWeek,
@@ -105,11 +106,8 @@ export function computeStats(bx: Bx) {
   // ---- tempo ----
   const secondsByDay = new Map<string, number>()
   for (const s of studies) secondsByDay.set(s.day, (secondsByDay.get(s.day) ?? 0) + s.seconds)
-  const weekStart = (() => {
-    // a semana do plano começa no mesmo dia da semana do início do plano (sábado, na planilha)
-    const offset = ((weekday(today) - weekday(cfg.start)) % 7 + 7) % 7
-    return addDays(today, -offset)
-  })()
+  // semanas de segunda a domingo, como o ciclo
+  const weekStart = startOfWeek(today)
   const weekDays = eachDay(weekStart, addDays(weekStart, 6))
   const weekSeconds = weekDays.reduce((t, d) => t + (secondsByDay.get(d) ?? 0), 0)
   const todaySeconds = secondsByDay.get(today) ?? 0
@@ -120,7 +118,21 @@ export function computeStats(bx: Bx) {
   const daysStudied = planDays.filter((d) => d <= today && counted(d)).length
 
   // ---- ciclo ----
-  const since = Date.parse(bx.bx.cycle.since)
+  const nowMs = Date.now()
+  const origin = zonedDayStart(cfg.start, bx.tz)
+  const doneFor = Date.parse(bx.bx.cycle.doneSince ?? bx.bx.cycle.since)
+  const rounds = cycleRounds({
+    blocks: bx.bx.cycle.blocks,
+    origin,
+    since: Date.parse(bx.bx.cycle.since),
+    restarts: (bx.bx.cycle.restarts ?? []).map((r) => Date.parse(r)),
+    now: nowMs,
+    done: bx.bx.cycle.done,
+    doneSince: doneFor,
+    studies,
+  })
+  const since = rounds.start
+  const manualDone = doneFor === since ? bx.bx.cycle.done : []
   const cycleMinutes: Partial<Record<CycleKey, number>> = {}
   const todayByKey: Partial<Record<CycleKey, number>> = {}
   for (const s of studies) {
@@ -128,7 +140,7 @@ export function computeStats(bx: Bx) {
     if (s.start >= since) cycleMinutes[s.cycle] = (cycleMinutes[s.cycle] ?? 0) + s.seconds / 60
     if (s.day === today) todayByKey[s.cycle] = (todayByKey[s.cycle] ?? 0) + s.seconds / 60
   }
-  const blocks = allocateCycle(bx.bx.cycle.blocks, bx.bx.cycle.done, cycleMinutes)
+  const blocks = allocateCycle(bx.bx.cycle.blocks, manualDone, cycleMinutes)
   const cycleTotal = blocks.reduce((t, b) => t + b.minutes, 0)
   const cycleDone = blocks.reduce((t, b) => t + b.studied, 0)
   const nextBlock = blocks.find((b) => !b.done) ?? null
@@ -178,11 +190,11 @@ export function computeStats(bx: Bx) {
 
   // ---- calendário ----
   const weeks = planWeeks(cfg)
-  const firstWeek = cfg.start
-  const calendar = Array.from({ length: weeks + 1 }, (_, w) => {
+  const firstWeek = startOfWeek(cfg.start)
+  const calendar = Array.from({ length: weeks + 2 }, (_, w) => {
     const start = addDays(firstWeek, 7 * w)
-    const days = eachDay(start, addDays(start, 6)).map((d) => ({ day: d, seconds: secondsByDay.get(d) ?? 0, future: d > today, inPlan: d <= targetDate(cfg) }))
-    return { week: w + 1, start, days, seconds: days.reduce((t, d) => t + d.seconds, 0) }
+    const days = eachDay(start, addDays(start, 6)).map((d) => ({ day: d, seconds: secondsByDay.get(d) ?? 0, future: d > today, inPlan: d >= cfg.start && d <= targetDate(cfg) }))
+    return { week: planWeek(cfg, addDays(start, 6)), start, days, seconds: days.reduce((t, d) => t + d.seconds, 0) }
   }).filter((w) => w.start <= targetDate(cfg))
 
   const last14 = eachDay(addDays(today, -13), today).map((d) => ({ day: d, seconds: secondsByDay.get(d) ?? 0 }))
@@ -193,7 +205,7 @@ export function computeStats(bx: Bx) {
     totals: { questions: totalQ, correct: totalC, rate: totalQ ? totalC / totalQ : null, matQ, portQ, theoryDone: subjects.reduce((t, s) => t + s.theoryDone, 0), theoryTotal: SUBJECTS.reduce((t, s) => t + s.pdfs.length, 0), groupsDone: subjects.reduce((t, s) => t + s.groupsDone, 0) },
     time: { weekSeconds, todaySeconds, totalSeconds, secondsByDay, weekStart, daysStudied, avgPerDay: daysStudied ? totalSeconds / daysStudied : 0 },
     streak,
-    cycle: { blocks, total: cycleTotal, done: cycleDone, next: nextBlock, minutesByKey: cycleMinutes, todayByKey, since: bx.bx.cycle.since, rounds: bx.bx.cycle.rounds },
+    cycle: { blocks, total: cycleTotal, done: cycleDone, next: nextBlock, minutesByKey: cycleMinutes, todayByKey, since: new Date(since).toISOString(), rounds: rounds.completed },
     points,
     projection,
     measuredShare: measuredWeight / examTotal,

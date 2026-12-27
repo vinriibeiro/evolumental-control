@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useSearchParams } from 'react-router-dom'
-import { Check, Expand, Pause, Play, Shrink, Square, Trash2, Volume2, VolumeX } from 'lucide-react'
+import { Check, Expand, Minimize2, Pause, Play, Shrink, Square, Trash2, Volume2, VolumeX } from 'lucide-react'
 import { useConfirm, useToast } from '@/components/ui/feedback'
+import { LogoMark } from '@/components/brand/Logo'
 import { useNow } from '@/hooks/useNow'
 import { useSettings, useUpdateSettings } from '@/hooks/useSettings'
 import { useLiveSession, useSessionActions } from '@/features/timer/useLiveSession'
@@ -97,6 +99,7 @@ function Setup({ bx, s }: { bx: Bx; s: Stats }) {
   const [activity, setActivity] = useState<ActivityType>(initial.activity)
   const [mode, setMode] = useState<'stopwatch' | 'countdown'>(initial.minutes ? 'countdown' : 'stopwatch')
   const [minutes, setMinutes] = useState(initial.minutes ?? 50)
+  const [fsPref, setFsPref] = useState(readFsPref)
   useEffect(() => {
     setSubject(initial.subject)
     setContent(initial.content)
@@ -114,6 +117,8 @@ function Setup({ bx, s }: { bx: Bx; s: Stats }) {
   const color = key ? CYCLE_COLOR[key] : (SUBJECT_INFO.get(subject)?.color ?? 'var(--accent)')
 
   const start = () => {
+    // pedido de tela cheia precisa sair direto do clique (regra do navegador)
+    if (fsPref) enterFullscreen()
     const topicId = chosen && PDF.has(chosen.id) ? (bx.topicByPdf.get(chosen.id)?.id ?? null) : null
     actions
       .start({
@@ -219,10 +224,78 @@ function Setup({ bx, s }: { bx: Bx; s: Stats }) {
         <Btn variant="primary" className="mt-8 !h-14 w-full max-w-md !rounded-2xl !text-base" icon={<Play className="size-5 fill-current" />} onClick={start} loading={actions.pending}>
           Iniciar
         </Btn>
-        <p className="mt-3 text-[11px] text-faint">Atalho: barra de espaço pausa e continua · {settings.sound ? 'som ligado' : 'som desligado'}</p>
+        <label className="mt-4 flex cursor-pointer items-center gap-2.5 text-sm text-ink">
+          <Check2
+            checked={fsPref}
+            onChange={(on) => {
+              setFsPref(on)
+              writeFsPref(on)
+            }}
+            label="Abrir em tela cheia ao iniciar"
+          />
+          Abrir em tela cheia ao iniciar
+        </label>
+        <p className="mt-2 text-[11px] text-faint">Espaço pausa e continua · F tela cheia · Esc minimiza · {settings.sound ? 'som ligado' : 'som desligado'}</p>
       </Stage>
     </div>
   )
+}
+
+/** Preferência deste aparelho: abrir o foco em tela cheia ao iniciar. */
+const FS_KEY = 'evl:focus-fullscreen'
+function readFsPref() {
+  try {
+    return localStorage.getItem(FS_KEY) !== '0'
+  } catch {
+    return true
+  }
+}
+function writeFsPref(on: boolean) {
+  try {
+    localStorage.setItem(FS_KEY, on ? '1' : '0')
+  } catch {
+    /* só neste aparelho */
+  }
+}
+function enterFullscreen() {
+  const el = document.documentElement
+  if (!document.fullscreenElement) el.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {})
+}
+function exitFullscreen() {
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {})
+}
+function useIsFullscreen() {
+  const [on, setOn] = useState(() => Boolean(document.fullscreenElement))
+  useEffect(() => {
+    const change = () => setOn(Boolean(document.fullscreenElement))
+    document.addEventListener('fullscreenchange', change)
+    return () => document.removeEventListener('fullscreenchange', change)
+  }, [])
+  return on
+}
+/** Mantém a tela acesa enquanto o foco está na tela (quando o navegador permite). */
+function useWakeLock(active: boolean) {
+  useEffect(() => {
+    if (!active || !('wakeLock' in navigator)) return
+    let lock: { release: () => Promise<void> } | null = null
+    let cancelled = false
+    const request = () =>
+      (navigator as unknown as { wakeLock: { request: (t: 'screen') => Promise<{ release: () => Promise<void> }> } }).wakeLock
+        .request('screen')
+        .then((l) => {
+          if (cancelled) l.release().catch(() => {})
+          else lock = l
+        })
+        .catch(() => {})
+    request()
+    const again = () => document.visibilityState === 'visible' && request()
+    document.addEventListener('visibilitychange', again)
+    return () => {
+      cancelled = true
+      document.removeEventListener('visibilitychange', again)
+      lock?.release().catch(() => {})
+    }
+  }, [active])
 }
 
 function Running({ bx, s, session }: { bx: Bx; s: Stats; session: SessionWithPauses }) {
@@ -242,93 +315,185 @@ function Running({ bx, s, session }: { bx: Bx; s: Stats; session: SessionWithPau
   const countdown = phase.phase && phase.remaining !== null
   const ring = countdown ? phase.elapsed / Math.max(1, phase.phase!.seconds) : block ? Math.min(1, (block.studied + net / 60) / block.minutes) : (net % 3600) / 3600
   const clock = countdown ? (phase.due ? `+${formatClock(phase.overtime)}` : formatClock(phase.remaining!)) : formatClock(net)
-  const stage = useRef<HTMLDivElement>(null)
-  const [full, setFull] = useState(false)
+  const [immersive, setImmersive] = useState(readFsPref)
+  const isFs = useIsFullscreen()
+  useWakeLock(immersive && !paused)
 
   const toggle = () => (paused ? actions.resume(session) : actions.pause(session)).catch((e) => toast.error(e))
+  const minimize = () => {
+    exitFullscreen()
+    setImmersive(false)
+  }
+  const expand = () => {
+    setImmersive(true)
+    enterFullscreen()
+  }
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement
-      if (e.code !== 'Space' || ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(t.tagName)) return
-      e.preventDefault()
-      toggle()
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName) || e.ctrlKey || e.metaKey || e.altKey) return
+      if (e.code === 'Space' && t.tagName !== 'BUTTON') {
+        e.preventDefault()
+        toggle()
+      } else if (e.key.toLowerCase() === 'f') {
+        e.preventDefault()
+        if (isFs) exitFullscreen()
+        else expand()
+      } else if (e.key === 'Escape' && immersive && !isFs) {
+        setImmersive(false)
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   })
-  useEffect(() => {
-    const on = () => setFull(Boolean(document.fullscreenElement))
-    document.addEventListener('fullscreenchange', on)
-    return () => document.removeEventListener('fullscreenchange', on)
-  }, [])
+  // Saiu da tela cheia do navegador pelo Esc: continua no modo imersivo dentro do app.
 
   const discard = async () => {
     if (!(await confirm({ title: 'Descartar esta sessão?', message: 'O tempo não entra no ciclo nem no diário.', confirmLabel: 'Descartar', danger: true }))) return
+    exitFullscreen()
     actions.discard(session).catch((e) => toast.error(e))
   }
+  const finish = () => {
+    exitFullscreen()
+    actions.finish(session).catch((e) => toast.error(e))
+  }
 
-  return (
-    <div className="mx-auto w-full max-w-[1320px] pb-10">
-      <div ref={stage}>
-        <Stage color={color} running={!paused} full={full}>
+  const info = {
+    subject: subject ? SUBJECT_INFO.get(subject)?.name ?? 'Estudo' : 'Estudo livre',
+    content: session.source?.label ?? activityLabel(session.activity_type),
+    activity: activityLabel(session.activity_type),
+  }
+  const caption = countdown
+    ? phase.due
+      ? 'Tempo concluído — continue ou finalize'
+      : `líquido ${formatClock(net)}`
+    : block
+      ? `bloco ${block.index + 1} · ${hm(block.studied + net / 60)} de ${hm(block.minutes)}`
+      : 'tempo líquido'
+
+  const controls = (
+    <>
+      <div className="flex w-full max-w-xl flex-wrap justify-center gap-3">
+        <Btn variant={paused ? 'primary' : 'ghost'} className="!h-14 min-w-44 flex-1 !rounded-2xl !text-base" icon={paused ? <Play className="size-5 fill-current" /> : <Pause className="size-5" />} onClick={toggle} loading={actions.pending}>
+          {paused ? 'Continuar' : 'Pausar'}
+        </Btn>
+        <Btn variant={paused ? 'ghost' : 'primary'} className="!h-14 min-w-44 flex-1 !rounded-2xl !text-base" icon={<Square className="size-4 fill-current" />} onClick={finish} disabled={actions.pending}>
+          Finalizar e salvar
+        </Btn>
+      </div>
+      {phase.due && (
+        <div className="mt-4 flex flex-wrap justify-center gap-2">
+          <Btn size="sm" onClick={() => actions.acknowledge(session).catch((e) => toast.error(e))}>
+            Continuar estudando
+          </Btn>
+          {(session.mode === 'pomodoro' || session.mode === 'intervals') && (
+            <Btn size="sm" variant="gold" onClick={() => actions.nextPhase(session).catch((e) => toast.error(e))}>
+              {phase.phase?.kind === 'break' ? 'Voltar ao foco' : 'Iniciar pausa'}
+            </Btn>
+          )}
+        </div>
+      )}
+      <button onClick={discard} className="mt-3 text-xs text-faint transition-colors hover:text-danger">
+        Descartar sessão
+      </button>
+    </>
+  )
+  const status = (
+    <span className={cn('rounded-full border px-3 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase', paused ? 'border-line text-muted' : 'border-accent/40 bg-accent/10 text-accent')}>{paused ? 'Pausado' : phase.phase?.kind === 'break' ? 'Intervalo' : 'Focando'}</span>
+  )
+  const soundBtn = (
+    <button className="bx-btn bx-btn-ghost bx-btn-sm !px-2.5" onClick={() => updateSettings.mutate({ sound: !settings.sound })} aria-label={settings.sound ? 'Desligar som' : 'Ligar som'} title={settings.sound ? 'Som ligado' : 'Som desligado'}>
+      {settings.sound ? <Volume2 className="size-4" /> : <VolumeX className="size-4" />}
+    </button>
+  )
+
+  if (!immersive)
+    return (
+      <div className="mx-auto w-full max-w-[1320px] pb-10">
+        <Stage color={color} running={!paused}>
           <div className="absolute top-4 right-4 flex gap-2">
-            <button className="bx-btn bx-btn-ghost bx-btn-sm !px-2.5" onClick={() => updateSettings.mutate({ sound: !settings.sound })} aria-label={settings.sound ? 'Desligar som' : 'Ligar som'} title={settings.sound ? 'Som ligado' : 'Som desligado'}>
-              {settings.sound ? <Volume2 className="size-4" /> : <VolumeX className="size-4" />}
-            </button>
-            <button
-              className="bx-btn bx-btn-ghost bx-btn-sm !px-2.5"
-              onClick={() => {
-                const p = document.fullscreenElement ? document.exitFullscreen() : stage.current?.requestFullscreen?.()
-                p?.catch(() => {})
-              }}
-              aria-label={full ? 'Sair da tela cheia' : 'Tela cheia'}
-            >
-              {full ? <Shrink className="size-4" /> : <Expand className="size-4" />}
+            {soundBtn}
+            <button className="bx-btn bx-btn-primary bx-btn-sm" onClick={expand} title="Tela cheia (F)">
+              <Expand className="size-4" /> Tela cheia
             </button>
           </div>
-          <span className={cn('mb-6 rounded-full border px-3 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase', paused ? 'border-line text-muted' : 'border-accent/40 bg-accent/10 text-accent')}>{paused ? 'Pausado' : phase.phase?.kind === 'break' ? 'Intervalo' : 'Focando'}</span>
-          <BigRing value={ring} color={phase.due ? 'var(--gold)' : color} size={full ? 460 : 380} pulse={!paused}>
-            <span className={cn('bx-num font-mono leading-none font-semibold text-ink', clockSize(clock, full), paused && 'opacity-60')}>{clock}</span>
-            <span className="mt-3 text-sm text-muted">{countdown ? (phase.due ? 'Tempo concluído — continue ou finalize' : `líquido ${formatClock(net)}`) : block ? `bloco ${block.index + 1} · ${hm(block.studied + net / 60)} de ${hm(block.minutes)}` : 'tempo líquido'}</span>
+          <div className="mb-6">{status}</div>
+          <BigRing value={ring} color={phase.due ? 'var(--gold)' : color} size={380} pulse={!paused}>
+            <span className={cn('bx-num font-mono leading-none font-semibold text-ink', clockSize(clock, false), paused && 'opacity-60')}>{clock}</span>
+            <span className="mt-3 text-sm text-muted">{caption}</span>
           </BigRing>
           <div className="mt-8 flex flex-col items-center gap-1.5 text-center">
             <p className="flex items-center gap-2 text-xl font-semibold text-ink">
-              <Dot color={color} /> {subject ? SUBJECT_INFO.get(subject)?.name : 'Estudo livre'}
+              <Dot color={color} /> {info.subject}
             </p>
             <p className="max-w-2xl truncate text-sm text-muted">
-              {session.source?.label ?? activityLabel(session.activity_type)} · {activityLabel(session.activity_type)}
+              {info.content} · {info.activity}
             </p>
           </div>
-          <div className="mt-8 flex w-full max-w-xl flex-wrap justify-center gap-3">
-            <Btn variant={paused ? 'primary' : 'ghost'} className="!h-14 min-w-44 flex-1 !rounded-2xl !text-base" icon={paused ? <Play className="size-5 fill-current" /> : <Pause className="size-5" />} onClick={toggle} loading={actions.pending}>
-              {paused ? 'Continuar' : 'Pausar'}
-            </Btn>
-            <Btn variant={paused ? 'ghost' : 'primary'} className="!h-14 min-w-44 flex-1 !rounded-2xl !text-base" icon={<Square className="size-4 fill-current" />} onClick={() => actions.finish(session).catch((e) => toast.error(e))} disabled={actions.pending}>
-              Finalizar e salvar
-            </Btn>
-          </div>
-          {phase.due && (
-            <div className="mt-4 flex flex-wrap justify-center gap-2">
-              <Btn size="sm" onClick={() => actions.acknowledge(session).catch((e) => toast.error(e))}>
-                Continuar estudando
-              </Btn>
-              {(session.mode === 'pomodoro' || session.mode === 'intervals') && (
-                <Btn size="sm" variant="gold" onClick={() => actions.nextPhase(session).catch((e) => toast.error(e))}>
-                  {phase.phase?.kind === 'break' ? 'Voltar ao foco' : 'Iniciar pausa'}
-                </Btn>
-              )}
-            </div>
-          )}
-          <button onClick={discard} className="mt-4 text-xs text-faint transition-colors hover:text-danger">
-            Descartar sessão
-          </button>
+          <div className="mt-8 flex w-full flex-col items-center">{controls}</div>
         </Stage>
       </div>
-    </div>
+    )
+
+  return createPortal(
+    <div className="fixed inset-0 z-[80] flex flex-col overflow-hidden bg-bg" role="dialog" aria-modal="true" aria-label="Modo foco em tela cheia">
+      <Stage color={color} running={!paused} full>
+        <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
+          <div className="flex min-w-0 items-center gap-3">
+            <LogoMark className="size-8 shrink-0" />
+            <div className="min-w-0 max-sm:hidden">
+              <p className="text-[11px] font-semibold tracking-[0.16em] text-faint uppercase">Modo foco</p>
+              <p className="truncate text-sm font-medium text-ink">{info.subject}</p>
+            </div>
+          </div>
+          <span className="bx-num absolute left-1/2 -translate-x-1/2 text-sm font-medium text-muted max-sm:hidden">{new Date(now).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</span>
+          <div className="flex shrink-0 items-center gap-2">
+            {soundBtn}
+            <button className="bx-btn bx-btn-ghost bx-btn-sm !px-2.5" onClick={() => (isFs ? exitFullscreen() : enterFullscreen())} aria-label={isFs ? 'Sair da tela cheia do navegador' : 'Ocupar a tela toda'} title={isFs ? 'Sair da tela cheia (F)' : 'Tela cheia (F)'}>
+              {isFs ? <Shrink className="size-4" /> : <Expand className="size-4" />}
+            </button>
+            <button className="bx-btn bx-btn-ghost bx-btn-sm" onClick={minimize} title="Voltar ao app (Esc)">
+              <Minimize2 className="size-4" /> <span className="max-sm:hidden">Minimizar</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center overflow-y-auto pt-16 pb-4">
+          <div className="mb-[2vh]">{status}</div>
+          <BigRing value={ring} color={phase.due ? 'var(--gold)' : color} size={520} fluid="min(50vh, 84vw)" pulse={!paused}>
+            <span className={cn('bx-num font-mono leading-none font-semibold text-ink', paused && 'opacity-60')} style={{ fontSize: clock.length > 6 ? 'clamp(38px, min(8.4vh, 11vw), 140px)' : 'clamp(52px, min(12vh, 16vw), 190px)' }}>
+              {clock}
+            </span>
+            <span className="mt-[1.5vh] text-[clamp(12px,1.8vh,16px)] text-muted">{caption}</span>
+          </BigRing>
+          <div className="mt-[2.4vh] flex flex-col items-center gap-1.5 px-6 text-center">
+            <p className="flex items-center gap-2 text-[clamp(18px,2.6vh,26px)] font-semibold text-ink">
+              <Dot color={color} /> {info.subject}
+            </p>
+            <p className="max-w-3xl truncate text-[clamp(13px,1.8vh,16px)] text-muted">
+              {info.content} · {info.activity}
+            </p>
+            <div className="mt-2 flex flex-wrap justify-center gap-2">
+              {block && (
+                <Chip>
+                  <Dot color={color} className="!size-1.5" /> Bloco {block.index + 1} · faltam {hm(Math.max(0, block.left - net / 60))}
+                </Chip>
+              )}
+              <Chip>Hoje {hm((s.time.todaySeconds + net) / 60)}</Chip>
+              <Chip>Ciclo {Math.round(((s.cycle.done + Math.min(net / 60, block?.left ?? 0)) / s.cycle.total) * 100)}%</Chip>
+            </div>
+          </div>
+          <div className="mt-[2.8vh] flex w-full flex-col items-center px-6">{controls}</div>
+          <p className="mt-2 text-[11px] text-faint max-sm:hidden">Espaço pausa · F tela cheia · Esc minimiza</p>
+        </div>
+      </Stage>
+    </div>,
+    document.body,
   )
 }
 
 function Review({ bx, s, session }: { bx: Bx; s: Stats; session: SessionWithPauses }) {
+  useEffect(() => exitFullscreen(), [])
   const actions = useSessionActions()
   const setTheory = useSetTheory()
   const toast = useToast()
@@ -495,22 +660,22 @@ function CycleMini({ s }: { s: Stats }) {
 function Stage({ children, color, running, full }: { children: React.ReactNode; color: string; running: boolean; full?: boolean }) {
   const particles = useMemo(() => Array.from({ length: 22 }, (_, i) => ({ left: `${(i * 37) % 100}%`, delay: `${(i * 0.7) % 9}s`, dur: `${7 + (i % 5)}s`, bottom: `${(i * 13) % 30}%` })), [])
   return (
-    <div className={cn('bx-focus-stage relative flex flex-col items-center justify-center px-6 py-10', full ? 'min-h-dvh' : 'min-h-[640px]')} data-running={running} style={{ ['--stage' as string]: color }}>
+    <div className={cn('bx-focus-stage relative flex flex-col items-center justify-center', full ? 'h-dvh w-full !rounded-none !border-0 px-0 py-0' : 'min-h-[640px] px-6 py-10')} data-running={running} style={{ ['--stage' as string]: color }}>
       <span className="bx-orb top-1/3 left-1/2 size-[420px] -translate-x-1/2 -translate-y-1/2" style={{ background: color, opacity: running ? 0.16 : 0.08, transition: 'opacity 600ms' }} aria-hidden />
       {running && particles.map((p, i) => <span key={i} className="bx-particle" style={{ left: p.left, bottom: p.bottom, animationDelay: p.delay, animationDuration: p.dur, background: color }} aria-hidden />)}
-      <div className="relative flex w-full flex-col items-center">{children}</div>
+      <div className={cn('relative flex w-full flex-col items-center', full && 'h-full')}>{children}</div>
     </div>
   )
 }
 
-function BigRing({ value, color, size, children, pulse }: { value: number; color: string; size: number; children: React.ReactNode; pulse?: boolean }) {
+function BigRing({ value, color, size, children, pulse, fluid }: { value: number; color: string; size: number; children: React.ReactNode; pulse?: boolean; fluid?: string }) {
   const stroke = 14
   const r = (size - stroke) / 2 - 10
   const c = 2 * Math.PI * r
   const v = Math.max(0, Math.min(1, value))
   const ticks = Array.from({ length: 60 }, (_, i) => i)
   return (
-    <div className="relative" style={{ width: size, height: size, maxWidth: '86vw', maxHeight: '86vw' }}>
+    <div className="relative" style={fluid ? { width: fluid, height: fluid } : { width: size, height: size, maxWidth: '86vw', maxHeight: '86vw' }}>
       <svg viewBox={`0 0 ${size} ${size}`} className="absolute inset-0 size-full -rotate-90" aria-hidden>
         {ticks.map((i) => {
           const a = (i / 60) * Math.PI * 2

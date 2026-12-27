@@ -103,7 +103,7 @@ function Diario({ bx, s }: { bx: Bx; s: Stats }) {
                     <td className="whitespace-nowrap">
                       <span className="bx-num font-medium text-ink">{dm(r.d)}</span> <span className="text-xs text-muted">{dow(r.d)}</span>
                     </td>
-                    <td className="bx-num text-muted">S{planWeek(cfg, r.d)}</td>
+                    <td className="bx-num text-muted">{planWeek(cfg, r.d) ? `S${planWeek(cfg, r.d)}` : 'Aquec.'}</td>
                     <td>
                       <div className="flex items-center gap-2">
                         <Bar className="flex-1" value={r.seconds / (5 * 3600)} />
@@ -181,7 +181,7 @@ function Diario({ bx, s }: { bx: Bx; s: Stats }) {
           )}
         </Panel>
       )}
-      <p className="text-center text-[11px] text-faint">Plano de {dm(cfg.start)} a {dm(addDays(cfg.end, 0))} · semana {s.plan.week} de {s.plan.weeks}</p>
+      <p className="text-center text-[11px] text-faint">Plano de {dm(cfg.start)} a {dm(addDays(cfg.end, 0))} · {s.plan.week ? `semana ${s.plan.week} de ${s.plan.weeks}` : 'aquecimento'}</p>
     </Page>
   )
 }

@@ -137,7 +137,17 @@ export interface BxConfig {
 }
 export interface BxSettings {
   config: BxConfig
-  cycle: { blocks: Array<{ subject: CycleKey; minutes: number }>; since: string; rounds: number; done: number[] }
+  cycle: {
+    blocks: Array<{ subject: CycleKey; minutes: number }>
+    /** Último reinício manual (ou o início do plano). */
+    since: string
+    rounds: number
+    /** Blocos marcados como "Feito" na volta que começou em `doneSince`. */
+    done: number[]
+    doneSince?: string
+    /** Reinícios manuais ("Reiniciar ciclo"). */
+    restarts?: string[]
+  }
   /** Vídeos marcados como assistidos (ids do conteúdo e 'pdf:<chave>'). */
   watched: string[]
   /** PDFs de teoria da discursiva já lidos: número → data. */
@@ -160,6 +170,8 @@ export function readSettings(raw: unknown): BxSettings {
       since: cycle.since ?? `${DEFAULT_CONFIG.start}T00:00:00-03:00`,
       rounds: cycle.rounds ?? 0,
       done: Array.isArray(cycle.done) ? cycle.done : [],
+      doneSince: cycle.doneSince,
+      restarts: Array.isArray(cycle.restarts) ? cycle.restarts : [],
     },
     watched: Array.isArray(r.watched) ? r.watched : [],
     redPdfs: r.redPdfs ?? {},
@@ -300,11 +312,63 @@ export function allocateCycle(blocks: BxSettings['cycle']['blocks'], done: numbe
 
 // ---------- Calendário do plano ----------
 
+/** Primeira segunda-feira do plano (o próprio início, se cair numa segunda). As semanas vão de segunda a domingo. */
+export function planAnchor(cfg: Pick<BxConfig, 'start'>) {
+  return addDays(cfg.start, (8 - weekday(cfg.start)) % 7)
+}
+/** Semana do plano (1, 2, …); 0 = dias de aquecimento antes da primeira segunda. */
 export function planWeek(cfg: Pick<BxConfig, 'start'>, today: string) {
-  return Math.max(1, Math.floor(diffDays(cfg.start, today) / 7) + 1)
+  const anchor = planAnchor(cfg)
+  return today < anchor ? 0 : Math.floor(diffDays(anchor, today) / 7) + 1
 }
 export function planWeeks(cfg: Pick<BxConfig, 'start' | 'end'>) {
-  return Math.max(1, Math.floor((diffDays(cfg.start, cfg.end) + 1) / 7))
+  return Math.max(1, Math.floor((diffDays(planAnchor(cfg), cfg.end) + 1) / 7))
+}
+
+/**
+ * Voltas do ciclo. O ciclo é contínuo: não depende da semana. Quando os 19 blocos fecham, a próxima volta
+ * começa sozinha no fim da sessão que completou o ciclo. "Reiniciar ciclo" também abre uma volta nova
+ * (e conta como concluída, como na planilha, se a volta tinha algum progresso).
+ */
+export function cycleRounds(opts: {
+  blocks: BxSettings['cycle']['blocks']
+  origin: number
+  since: number
+  restarts: number[]
+  now: number
+  done?: number[]
+  doneSince?: number
+  studies: Array<{ start: number; end: number; cycle: CycleKey | null; seconds: number }>
+}) {
+  const manual = [...new Set([opts.since, ...opts.restarts])].filter((b) => b > opts.origin && b <= opts.now).sort((a, b) => a - b)
+  const sessions = opts.studies.filter((s) => s.cycle && s.start >= opts.origin && s.start <= opts.now).sort((a, b) => a.start - b.start)
+  let start = opts.origin
+  let completed = 0
+  let minutes: Partial<Record<CycleKey, number>> = {}
+  let mi = 0
+  const flags = () => (opts.doneSince === start ? (opts.done ?? []) : [])
+  const manualUntil = (t: number) => {
+    while (mi < manual.length && manual[mi] <= t) {
+      if (manual[mi] > start) {
+        if (Object.keys(minutes).length || flags().length) completed++
+        start = manual[mi]
+        minutes = {}
+      }
+      mi++
+    }
+  }
+  for (const s of sessions) {
+    manualUntil(s.start)
+    if (s.start < start) continue
+    minutes[s.cycle!] = (minutes[s.cycle!] ?? 0) + s.seconds / 60
+    if (allocateCycle(opts.blocks, flags(), minutes).every((b) => b.done)) {
+      completed++
+      start = Math.max(s.end, s.start)
+      minutes = {}
+    }
+  }
+  manualUntil(opts.now)
+  return { start, completed }
 }
 export function targetDate(cfg: Pick<BxConfig, 'end' | 'examDate'>) {
   return cfg.examDate || cfg.end

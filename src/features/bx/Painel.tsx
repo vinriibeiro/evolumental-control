@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn'
 import { BxGate } from './Gate'
 import type { Bx } from './data'
 import type { Stats } from './stats'
-import { CYCLE_COLOR, CYCLE_LABEL, EXAM_QUESTIONS, SUBJECT_INFO, TONE_COLOR, dm, dow, hm, longDay, pct, tone } from './model'
+import { CYCLE_COLOR, CYCLE_LABEL, EXAM_QUESTIONS, SUBJECT_INFO, TONE_COLOR, dm, dow, hm, longDay, pct, planAnchor, tone } from './model'
 import { Bar, Chip, Columns, CountUp, Dot, Panel, Pct, Ring, Stat } from './ui'
 
 export default function PainelPage() {
@@ -30,11 +30,24 @@ function Painel({ bx, s }: { bx: Bx; s: Stats }) {
               </Chip>
             )}
           </div>
-          <h1 className="mt-5 text-[34px] leading-[1.05] font-semibold tracking-[-0.035em] text-ink sm:text-[44px]">
-            Semana <span className="bx-glow-text text-accent">{s.plan.week}</span>
-            <span className="text-faint"> de {s.plan.weeks}</span>
-          </h1>
-          <p className="mt-2 text-sm text-muted first-letter:uppercase">{longDay(bx.today)} · plano até {dm(s.plan.target)}</p>
+          {s.plan.week === 0 ? (
+            <>
+              <h1 className="mt-5 text-[34px] leading-[1.05] font-semibold tracking-[-0.035em] text-ink sm:text-[44px]">
+                <span className="bx-glow-text text-accent">Aquecimento</span>
+              </h1>
+              <p className="mt-2 text-sm text-muted first-letter:uppercase">
+                {longDay(bx.today)} · a semana 1 de {s.plan.weeks} começa na segunda, {dm(planAnchor(bx.cfg))}
+              </p>
+            </>
+          ) : (
+            <>
+              <h1 className="mt-5 text-[34px] leading-[1.05] font-semibold tracking-[-0.035em] text-ink sm:text-[44px]">
+                Semana <span className="bx-glow-text text-accent">{s.plan.week}</span>
+                <span className="text-faint"> de {s.plan.weeks}</span>
+              </h1>
+              <p className="mt-2 text-sm text-muted first-letter:uppercase">{longDay(bx.today)} · plano até {dm(s.plan.target)}</p>
+            </>
+          )}
 
           <div className="mt-auto pt-7">
             <div className="rounded-2xl border border-line bg-[var(--hero-card)] p-4 backdrop-blur-md sm:p-5">
@@ -119,7 +132,7 @@ function Painel({ bx, s }: { bx: Bx; s: Stats }) {
         <Stat label="Sequência" icon={<Flame />} accent="#fb923c" value={<><CountUp value={s.streak.current} /> <span className="text-base font-medium text-muted">{s.streak.current === 1 ? 'dia' : 'dias'}</span></>} hint={`recorde ${s.streak.best} · ${s.time.daysStudied} ${s.time.daysStudied === 1 ? 'dia estudado' : 'dias estudados'}`}>
           <Bar value={s.streak.current / Math.max(1, cfg.streakGoal)} color="#fb923c" />
         </Stat>
-        <Stat label="Horas nesta semana" icon={<Clock3 />} accent="var(--info)" value={hm(s.time.weekSeconds / 60)} hint={`meta ${cfg.weeklyHours}h · hoje ${hm(s.time.todaySeconds / 60)}`}>
+        <Stat label="Horas nesta semana" icon={<Clock3 />} accent="var(--info)" value={hm(s.time.weekSeconds / 60)} hint={`meta ${cfg.weeklyHours}h · hoje ${hm(s.time.todaySeconds / 60)} · zera na segunda`}>
           <Bar value={s.time.weekSeconds / weekGoal} color="var(--info)" />
         </Stat>
       </div>
@@ -348,7 +361,7 @@ function Heatmap({ s, today, goalHours }: { s: Stats; today: string; goalHours: 
             return (
               <tr key={w.week}>
                 <td className="text-muted">
-                  <span className="bx-num font-semibold text-ink">S{w.week}</span> · {dm(w.start)}
+                  <span className="bx-num font-semibold text-ink">{w.week ? `S${w.week}` : 'Aquec.'}</span> · {dm(w.start)}
                 </td>
                 {w.days.map((d) => (
                   <td key={d.day} className="p-0">

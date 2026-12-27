@@ -7,7 +7,7 @@ import { cn } from '@/lib/cn'
 import { BxGate } from './Gate'
 import { useUpdateBx, type Bx } from './data'
 import type { Stats } from './stats'
-import { CYCLE_COLOR, CYCLE_KEYS, CYCLE_LABEL, CYCLE_MEMBERS, CYCLE_SHORT, DEFAULT_CYCLE, SUBJECT, WEIGHTS, dm, hm, type CycleKey } from './model'
+import { CYCLE_COLOR, CYCLE_KEYS, CYCLE_LABEL, CYCLE_MEMBERS, CYCLE_SHORT, DEFAULT_CYCLE, SUBJECT, WEIGHTS, hm, type CycleKey } from './model'
 import { Bar, Btn, Check2, Chip, Dot, Page, Panel, Stat } from './ui'
 
 export default function CicloPage() {
@@ -23,17 +23,25 @@ function Ciclo({ bx, s }: { bx: Bx; s: Stats }) {
   const { blocks, next } = s.cycle
   const focus = blocks[hover ?? next?.index ?? 0]
 
+  // "Feito" vale só para a volta atual: numa volta nova a lista recomeça vazia.
   const toggle = (i: number, on: boolean) =>
-    update.mutate((x) => ({ ...x, cycle: { ...x.cycle, done: on ? [...new Set([...x.cycle.done, i])] : x.cycle.done.filter((d) => d !== i) } }), { onError: (e) => toast.error(e) })
+    update.mutate(
+      (x) => {
+        const current = Date.parse(x.cycle.doneSince ?? x.cycle.since) === Date.parse(s.cycle.since) ? x.cycle.done : []
+        return { ...x, cycle: { ...x.cycle, doneSince: s.cycle.since, done: on ? [...new Set([...current, i])] : current.filter((d) => d !== i) } }
+      },
+      { onError: (e) => toast.error(e) },
+    )
 
   const restart = async () => {
     const ok = await confirm({
       title: 'Reiniciar o ciclo?',
-      message: 'A contagem recomeça agora e o ciclo atual entra em "Ciclos concluídos". O tempo já estudado continua no histórico.',
+      message: 'O ciclo volta ao bloco 1 agora e a volta atual entra em "Ciclos concluídos". Normalmente não precisa: quando os 19 blocos fecham, a próxima volta começa sozinha. O tempo estudado continua no histórico.',
       confirmLabel: 'Reiniciar ciclo',
     })
     if (!ok) return
-    update.mutate((x) => ({ ...x, cycle: { ...x.cycle, since: new Date().toISOString(), rounds: x.cycle.rounds + 1, done: [] } }), {
+    const at = new Date().toISOString()
+    update.mutate((x) => ({ ...x, cycle: { ...x.cycle, since: at, rounds: x.cycle.rounds + 1, done: [], doneSince: at, restarts: [...(x.cycle.restarts ?? []), at] } }), {
       onError: (e) => toast.error(e),
       onSuccess: () => toast.success('Nova volta do ciclo iniciada.'),
     })
@@ -48,9 +56,9 @@ function Ciclo({ bx, s }: { bx: Bx; s: Stats }) {
 
   return (
     <Page
-      kicker={`Ciclo semanal · ${hm(s.cycle.total)} · sem redação`}
+      kicker={`Ciclo de ${hm(s.cycle.total)} · 19 blocos · sem redação`}
       title="Ciclo de estudos"
-      subtitle="Siga a ordem dos blocos. O tempo salvo no cronômetro abate sozinho o próximo bloco aberto da matéria. Estudou sem cronômetro? Marque Feito."
+      subtitle={`Siga a ordem dos blocos. O tempo salvo no cronômetro abate sozinho o próximo bloco aberto da matéria. Estudou sem cronômetro? Marque Feito. O ciclo continua de uma semana para a outra: na segunda zera só a contagem de horas da semana.`}
       actions={
         <>
           <Btn icon={<Pencil className="size-4" />} onClick={() => setEditing(true)}>
@@ -63,11 +71,15 @@ function Ciclo({ bx, s }: { bx: Bx; s: Stats }) {
       }
     >
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <Stat label="Ciclos concluídos" value={s.cycle.rounds} hint="voltas completas" accent="var(--gold)" />
+        <Stat label="Ciclos concluídos" value={s.cycle.rounds} hint="voltas completas dos 19 blocos" accent="var(--gold)" />
         <Stat label="Estudado no ciclo" value={hm(s.cycle.done)} hint={`de ${hm(s.cycle.total)}`} accent="var(--accent)">
           <Bar value={s.cycle.done / s.cycle.total} />
         </Stat>
-        <Stat label="Contando desde" value={dm(s.cycle.since.slice(0, 10))} hint={new Date(s.cycle.since).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} />
+        <Stat
+          label="Contando desde"
+          value={new Date(s.cycle.since).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}
+          hint={`início desta volta · ${new Date(s.cycle.since).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`}
+        />
         <Stat label="Próximo bloco" value={next ? `#${next.index + 1}` : '—'} hint={next ? `${CYCLE_LABEL[next.subject]} · faltam ${hm(next.left)}` : 'Ciclo completo'} accent={next ? CYCLE_COLOR[next.subject] : undefined} />
       </div>
 

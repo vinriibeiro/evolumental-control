@@ -50,7 +50,7 @@ function Ajustes({ bx }: { bx: Bx }) {
       <div className="grid gap-5 lg:grid-cols-2">
         <Panel title={<span className="flex items-center gap-2"><CalendarRange className="size-4 text-accent" /> Calendário</span>}>
           <div className="grid gap-3 sm:grid-cols-2">
-            <Field2 label="Início do plano">
+            <Field2 label="Início do plano" hint="As semanas contam a partir da primeira segunda-feira.">
               <input type="date" className="bx-input" value={c.start} onChange={(e) => set({ start: e.target.value })} />
             </Field2>
             <Field2 label="Fim do plano" hint="13 semanas de plano.">
@@ -81,7 +81,7 @@ function Ajustes({ bx }: { bx: Bx }) {
 
         <Panel title={<span className="flex items-center gap-2"><Timer className="size-4 text-accent" /> Ritmo</span>}>
           <div className="grid gap-3 sm:grid-cols-2">
-            {num('weeklyHours', 'Meta de horas por semana', 'Ciclo semanal, sem contar a redação.')}
+            {num('weeklyHours', 'Meta de horas por semana', 'Sem contar a redação. A contagem zera toda segunda; o ciclo continua de onde parou.')}
             {num('portPerDay', 'Questões de português por dia')}
             {num('dayMinutes', 'Minutos para o dia contar', 'Na sequência do Diário.')}
             {num('streakGoal', 'Meta de sequência (dias)')}
