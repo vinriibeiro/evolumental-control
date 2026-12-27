@@ -59,14 +59,14 @@ function Setup() {
               { icon: <Rocket />, t: 'Cronômetro integrado', d: 'O tempo abate o ciclo sozinho.' },
               { icon: <FileSpreadsheet />, t: 'Sem perder nada', d: 'Importa o que você já registrou.' },
             ].map((f) => (
-              <div key={f.t} className="rounded-2xl border border-line bg-white/[0.02] p-4">
+              <div key={f.t} className="rounded-2xl border border-line bg-[var(--fill)] p-4">
                 <span className="text-accent [&_svg]:size-5">{f.icon}</span>
                 <p className="mt-2 text-sm font-semibold text-ink">{f.t}</p>
                 <p className="text-xs text-muted">{f.d}</p>
               </div>
             ))}
           </div>
-          <label className="mt-6 flex cursor-pointer items-start gap-3 rounded-2xl border border-line bg-white/[0.02] p-4">
+          <label className="mt-6 flex cursor-pointer items-start gap-3 rounded-2xl border border-line bg-[var(--fill)] p-4">
             <Check2 checked={importSheet} onChange={setImport} label="Importar dados da planilha" />
             <span className="text-sm">
               <span className="font-semibold text-ink">Importar o que já está na planilha</span>

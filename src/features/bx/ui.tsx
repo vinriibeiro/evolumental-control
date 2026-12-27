@@ -70,7 +70,7 @@ export function Ring({ value, size = 120, stroke = 10, color = 'var(--accent)', 
           strokeLinecap="round"
           strokeDasharray={c}
           strokeDashoffset={c * (1 - v)}
-          className={cn(glow && v > 0 && 'bx-ring-glow')}
+          className={cn('bx-glow', glow && v > 0 && 'bx-ring-glow')}
           style={{ transition: 'stroke-dashoffset 900ms cubic-bezier(.2,.8,.2,1)', filter: glow && v > 0 ? `drop-shadow(0 0 8px ${color})` : undefined }}
         />
       </svg>
@@ -89,7 +89,7 @@ export function Bar({ value, color, className, label }: { value: number; color?:
 }
 
 export function Dot({ color, className }: { color: string; className?: string }) {
-  return <span className={cn('inline-block size-2 shrink-0 rounded-full', className)} style={{ background: color, boxShadow: `0 0 10px ${color}` }} aria-hidden />
+  return <span className={cn('bx-dot inline-block size-2 shrink-0 rounded-full', className)} style={{ background: color, boxShadow: `0 0 10px ${color}` }} aria-hidden />
 }
 
 export function Chip({ children, className, color }: { children: ReactNode; className?: string; color?: string }) {
@@ -198,7 +198,7 @@ export function Columns({ data, height = 120, color = 'var(--accent)', max, form
         {data.map((d, i) => (
           <div key={i} className="group flex min-w-0 flex-1 flex-col items-center justify-end gap-1" title={d.hint ?? (format ? format(d.value) : String(d.value))}>
             <div
-              className="w-full max-w-7 rounded-t-md transition-all duration-700"
+              className="bx-col w-full max-w-7 rounded-t-md transition-all duration-700"
               style={{
                 height: Math.max(d.value > 0 ? 3 : 0, (d.value / top) * height),
                 background: `linear-gradient(180deg, ${d.color ?? color}, color-mix(in srgb, ${d.color ?? color} 35%, transparent))`,
@@ -236,7 +236,7 @@ export function Line({ points, height = 140, goal, color = 'var(--accent)' }: { 
       ))}
       {goal !== undefined && <line x1={pad} x2={w - pad} y1={y(goal)} y2={y(goal)} stroke="var(--gold)" strokeDasharray="4 4" opacity={0.7} />}
       <path d={area} fill={`url(#${gid})`} />
-      <path d={path} fill="none" stroke={color} strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" style={{ filter: `drop-shadow(0 0 6px ${color})` }} />
+      <path className="bx-glow" d={path} fill="none" stroke={color} strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" style={{ filter: `drop-shadow(0 0 6px ${color})` }} />
       {points.map((p, i) => (
         <g key={i}>
           <circle cx={x(i)} cy={y(p.value)} r={4} fill="var(--bg)" stroke={color} strokeWidth={2} />

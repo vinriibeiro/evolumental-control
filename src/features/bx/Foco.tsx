@@ -175,7 +175,7 @@ function Setup({ bx, s }: { bx: Bx; s: Stats }) {
               </div>
             </Field2>
             <div>
-              <div className="grid grid-cols-2 rounded-xl border border-line bg-white/[0.02] p-1">
+              <div className="grid grid-cols-2 rounded-xl border border-line bg-[var(--fill)] p-1">
                 {(['stopwatch', 'countdown'] as const).map((m) => (
                   <button key={m} type="button" onClick={() => setMode(m)} className={cn('h-9 rounded-lg text-[13px] font-semibold transition-colors', mode === m ? 'bg-surface-3 text-ink' : 'text-muted hover:text-ink')}>
                     {m === 'stopwatch' ? 'Cronômetro' : 'Timer'}
@@ -203,7 +203,7 @@ function Setup({ bx, s }: { bx: Bx; s: Stats }) {
         <BigRing value={mode === 'countdown' ? 1 : block ? block.studied / block.minutes : 0} color={color} size={340}>
           <span className={cn('bx-num font-mono leading-none font-semibold text-ink', clockSize(mode === 'countdown' ? formatClock(minutes * 60) : '00:00', false))}>{mode === 'countdown' ? formatClock(minutes * 60) : '00:00'}</span>
           <span className="mt-3 text-sm text-muted">{mode === 'countdown' ? `Timer de ${minutes} min` : 'Cronômetro livre'}</span>
-          <span className="mt-3 rounded-full border border-line bg-white/[0.03] px-3 py-1 text-[11px] font-semibold text-muted">Pronto</span>
+          <span className="mt-3 rounded-full border border-line bg-[var(--fill)] px-3 py-1 text-[11px] font-semibold text-muted">Pronto</span>
         </BigRing>
         <div className="mt-8 flex flex-col items-center gap-2 text-center">
           <p className="flex items-center gap-2 text-lg font-semibold text-ink">
@@ -423,7 +423,7 @@ function Review({ bx, s, session }: { bx: Bx; s: Stats; session: SessionWithPaus
             <input className="bx-input" type="number" value={adjust} onChange={(e) => setAdjust(Math.round(Number(e.target.value) || 0))} />
           </Field2>
           {canMark && (
-            <label className="flex items-center gap-3 self-end rounded-xl border border-line bg-white/[0.02] p-3 text-sm text-ink">
+            <label className="flex items-center gap-3 self-end rounded-xl border border-line bg-[var(--fill)] p-3 text-sm text-ink">
               <Check2 checked={markTheory} onChange={setMarkTheory} label="Marcar teoria do PDF como concluída" />
               Terminei este PDF (libera o rodízio)
             </label>
@@ -529,6 +529,7 @@ function BigRing({ value, color, size, children, pulse }: { value: number; color
           strokeLinecap="round"
           strokeDasharray={c}
           strokeDashoffset={c * (1 - v)}
+          className="bx-glow"
           style={{ transition: 'stroke-dashoffset 400ms linear', filter: pulse ? `drop-shadow(0 0 10px ${color}) drop-shadow(0 0 28px ${color})` : `drop-shadow(0 0 6px ${color})` }}
         />
       </svg>

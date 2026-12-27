@@ -66,10 +66,10 @@ function Redacao({ bx, s }: { bx: Bx; s: Stats }) {
             {RED_PDFS.map((p) => {
               const date = bx.bx.redPdfs[String(p.n)]
               return (
-                <li key={p.n} className="flex items-start gap-3 rounded-xl border border-line bg-white/[0.015] p-3">
+                <li key={p.n} className="flex items-start gap-3 rounded-xl border border-line bg-[var(--fill)] p-3">
                   <Check2 checked={Boolean(date)} label={date ? 'Desmarcar leitura' : 'Marcar como lido'} onChange={(on) => setPdf(p.n, on ? bx.today : null).catch((e) => toast.error(e))} />
                   <span className="min-w-0">
-                    <span className={cn('block text-[13px] leading-snug', date ? 'text-muted line-through decoration-white/20' : 'text-ink')}>{p.title}</span>
+                    <span className={cn('block text-[13px] leading-snug', date ? 'text-muted line-through decoration-[var(--border-strong)]' : 'text-ink')}>{p.title}</span>
                     {date && <span className="text-[11px] text-faint">lido em {dm(date)}</span>}
                   </span>
                 </li>
@@ -79,14 +79,14 @@ function Redacao({ bx, s }: { bx: Bx; s: Stats }) {
         </Panel>
 
         <Panel title="Temas para escrever" subtitle="Um por semana. Clique para registrar ou editar." pad={false}>
-          <div className="divide-y divide-white/[0.05]">
+          <div className="divide-y divide-[var(--divider)]">
             {temas.map((t) => {
               const r = bx.reds.get(t.n)
               const m = unpackMeta<RecMeta>(r?.notes)
               const isNext = s.redacao.nextTema?.n === t.n
               return (
-                <button key={t.n} onClick={() => setOpen(t)} className={cn('flex w-full items-center gap-4 px-5 py-3.5 text-left transition-colors hover:bg-white/[0.02]', isNext && 'bg-[var(--gold-soft)]')}>
-                  <span className={cn('bx-num flex size-10 shrink-0 items-center justify-center rounded-xl border text-sm font-semibold', r ? 'border-[#c084fc]/50 bg-[#c084fc]/15 text-[#d8b4fe]' : 'border-line text-muted')}>{r ? r.correct : t.n}</span>
+                <button key={t.n} onClick={() => setOpen(t)} className={cn('flex w-full items-center gap-4 px-5 py-3.5 text-left transition-colors hover:bg-[var(--fill-2)]', isNext && 'bg-[var(--gold-soft)]')}>
+                  <span className={cn('bx-num flex size-10 shrink-0 items-center justify-center rounded-xl border text-sm font-semibold', r ? 'border-[#c084fc]/50 bg-[#c084fc]/15 text-[var(--essay)]' : 'border-line text-muted')}>{r ? r.correct : t.n}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-[13.5px] leading-snug font-medium text-ink">{t.tema}</span>
                     <span className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-muted">
@@ -199,7 +199,7 @@ function RedForm({ bx, tema, onClose }: { bx: Bx; tema: Tema; onClose: () => voi
           <textarea className="bx-input" rows={3} value={d.obs} onChange={(e) => set({ obs: e.target.value })} />
         </Field2>
       </div>
-      <div className="mt-4 flex items-center gap-3 rounded-xl border border-line bg-white/[0.02] p-3">
+      <div className="mt-4 flex items-center gap-3 rounded-xl border border-line bg-[var(--fill)] p-3">
         <span className="bx-kicker">Nota final</span>
         <span className="bx-num text-2xl font-semibold text-ink">{nota ?? '—'}</span>
         <span className="text-xs text-muted">média dos três critérios × 10</span>

@@ -25,7 +25,7 @@ function Painel({ bx, s }: { bx: Bx; s: Stats }) {
           <div className="flex flex-wrap items-center gap-2">
             <Chip color="var(--gold)">BACEN · Analista de TI · FGV</Chip>
             {s.streak.current > 0 && (
-              <Chip color="#fb923c">
+              <Chip color="var(--streak)">
                 <Flame className="size-3.5" /> {s.streak.current} {s.streak.current === 1 ? 'dia seguido' : 'dias seguidos'}
               </Chip>
             )}
@@ -37,7 +37,7 @@ function Painel({ bx, s }: { bx: Bx; s: Stats }) {
           <p className="mt-2 text-sm text-muted first-letter:uppercase">{longDay(bx.today)} · plano até {dm(s.plan.target)}</p>
 
           <div className="mt-auto pt-7">
-            <div className="rounded-2xl border border-white/10 bg-black/25 p-4 backdrop-blur-md sm:p-5">
+            <div className="rounded-2xl border border-line bg-[var(--hero-card)] p-4 backdrop-blur-md sm:p-5">
               {next ? (
                 <>
                   <div className="flex items-center justify-between gap-3">
@@ -308,7 +308,7 @@ function Mini({ to, icon: Icon, label, value, progress, hint, color }: { to: str
 function Todo({ n, to, title, children, done }: { n: number; to: string; title: string; children: React.ReactNode; done?: boolean }) {
   return (
     <li>
-      <Link to={to} className={cn('group flex items-center gap-4 rounded-2xl border border-line bg-white/[0.015] p-3.5 transition-colors hover:border-[var(--border-strong)] hover:bg-white/[0.03]', done && 'opacity-60')}>
+      <Link to={to} className={cn('group flex items-center gap-4 rounded-2xl border border-line bg-[var(--fill)] p-3.5 transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--fill-2)]', done && 'opacity-60')}>
         <span className={cn('flex size-9 shrink-0 items-center justify-center rounded-xl border text-sm font-semibold', done ? 'border-accent/40 bg-accent/10 text-accent' : 'border-line bg-surface-2 text-ink')}>{n}</span>
         <span className="min-w-0 flex-1">
           <span className="block text-[13px] font-semibold text-ink">{title}</span>
@@ -321,7 +321,7 @@ function Todo({ n, to, title, children, done }: { n: number; to: string; title: 
 }
 
 function heatColor(hours: number) {
-  if (hours <= 0) return 'rgba(148,163,184,0.07)'
+  if (hours <= 0) return 'var(--heat-empty)'
   const k = Math.min(1, hours / 5)
   return `color-mix(in srgb, var(--accent) ${Math.round(18 + k * 82)}%, transparent)`
 }
@@ -354,7 +354,7 @@ function Heatmap({ s, today, goalHours }: { s: Stats; today: string; goalHours: 
                   <td key={d.day} className="p-0">
                     <div
                       className={cn('bx-heat flex h-7 items-center justify-center', d.day === today && 'ring-1 ring-[var(--gold)]', !d.inPlan && 'opacity-30')}
-                      style={{ background: d.future ? 'rgba(148,163,184,0.035)' : heatColor(d.seconds / 3600), boxShadow: d.seconds > 0 ? '0 0 12px -6px var(--accent)' : undefined }}
+                      style={{ background: d.future ? 'var(--heat-future)' : heatColor(d.seconds / 3600), boxShadow: d.seconds > 0 ? '0 0 12px -6px var(--accent)' : undefined }}
                       title={`${dm(d.day)} · ${hm(d.seconds / 60)}`}
                     >
                       {d.seconds >= 1800 && <span className="bx-num text-[10px] font-semibold text-[var(--accent-ink)]">{Math.round(d.seconds / 3600)}h</span>}

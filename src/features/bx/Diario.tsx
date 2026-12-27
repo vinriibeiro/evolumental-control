@@ -58,7 +58,7 @@ function Diario({ bx, s }: { bx: Bx; s: Stats }) {
   return (
     <Page kicker="Sequência de estudo" title="Diário" subtitle={`As horas vêm sozinhas do cronômetro. Estudou sem cronômetro? Marque "Estudei". Um dia conta na sequência com ${cfg.dayMinutes} min ou mais.`}>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
-        <Stat label="Sequência atual" value={<span className="flex items-center gap-2"><Flame className="size-6 text-[#fb923c]" />{s.streak.current}</span>} hint={`meta ${cfg.streakGoal} dias`} accent="#fb923c">
+        <Stat label="Sequência atual" value={<span className="flex items-center gap-2"><Flame className="size-6 text-[var(--streak)]" />{s.streak.current}</span>} hint={`meta ${cfg.streakGoal} dias`} accent="#fb923c">
           <Bar value={s.streak.current / cfg.streakGoal} color="#fb923c" />
         </Stat>
         <Stat label="Recorde" value={s.streak.best} hint="dias seguidos" />
@@ -116,7 +116,7 @@ function Diario({ bx, s }: { bx: Bx; s: Stats }) {
                       <Check2 checked={r.manual} onChange={(on) => setDay(r.d, { studied: on })} label="Estudei sem cronômetro" />
                     </td>
                     <td className={cn('text-center', r.counted ? 'text-accent' : 'text-faint')}>{r.counted ? '✓' : '—'}</td>
-                    <td className="bx-num text-right">{r.run ? <span className="font-semibold text-[#fb923c]">{r.run}</span> : <span className="text-faint">0</span>}</td>
+                    <td className="bx-num text-right">{r.run ? <span className="font-semibold text-[var(--streak)]">{r.run}</span> : <span className="text-faint">0</span>}</td>
                     <td className="min-w-[220px]">
                       <NoteInput value={r.note} onSave={(note) => setDay(r.d, { note })} />
                     </td>

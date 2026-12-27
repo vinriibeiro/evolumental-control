@@ -99,7 +99,7 @@ function Ajustes({ bx }: { bx: Bx }) {
 
         <Panel title={<span className="flex items-center gap-2"><Database className="size-4 text-accent" /> Dados</span>}>
           <div className="space-y-4 text-sm">
-            <div className="flex items-start gap-3 rounded-xl border border-line bg-white/[0.015] p-4">
+            <div className="flex items-start gap-3 rounded-xl border border-line bg-[var(--fill)] p-4">
               <FileSpreadsheet className="mt-0.5 size-5 shrink-0 text-accent" />
               <div className="flex-1">
                 <p className="font-semibold text-ink">Planilha "BACEN TI - Cronograma de 13 semanas"</p>

@@ -1,13 +1,13 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { ChevronsLeft, ChevronsRight, CloudOff, LogOut, Menu, MoreHorizontal, Pause, Play, Search, Settings, X } from 'lucide-react'
+import { ChevronsLeft, ChevronsRight, CloudOff, LogOut, Menu, Moon, MoreHorizontal, Pause, Play, Search, Settings, Sun, X } from 'lucide-react'
 import { MENU, SECTIONS, groupFor, tabsFor, titleFor } from './nav'
 import { useAuth } from './auth'
 import { Logo, LogoMark } from '@/components/brand/Logo'
 import { IconButton } from '@/components/ui/Button'
 import { Spinner, useToast } from '@/components/ui/feedback'
 import { cn } from '@/lib/cn'
-import { useProfile, useApplyTheme, useSettings } from '@/hooks/useSettings'
+import { useProfile, useApplyLook, useSettings, useUpdateSettings } from '@/hooks/useSettings'
 import { useLiveSession, useSessionActions } from '@/features/timer/useLiveSession'
 import { ROOM_PATH } from '@/features/timer/useStartStudy'
 import { TimerAlerts } from '@/features/timer/TimerAlerts'
@@ -44,7 +44,10 @@ export function AppShell() {
   const settings = useSettings()
   const profileQuery = useProfile()
   const auth = useAuth()
-  useApplyTheme(profileQuery.isSuccess ? settings.theme : null)
+  const updateSettings = useUpdateSettings()
+  const toast = useToast()
+  const look = settings.look ?? 'light'
+  useApplyLook(profileQuery.isSuccess ? look : null)
 
   useEffect(() => setMobileOpen(false), [location.pathname])
   useEffect(() => {
@@ -153,7 +156,7 @@ export function AppShell() {
             <LiveTimerChip />
             <button
               onClick={() => setSearchOpen(true)}
-              className="hidden h-9 w-52 items-center gap-2 rounded-xl border border-line bg-white/[0.03] px-3 text-xs text-muted transition-colors hover:border-[var(--border-strong)] hover:text-ink md:flex xl:w-60"
+              className="hidden h-9 w-52 items-center gap-2 rounded-xl border border-line bg-[var(--fill)] px-3 text-xs text-muted transition-colors hover:border-[var(--border-strong)] hover:text-ink md:flex xl:w-60"
             >
               <Search className="size-4" />
               Buscar
@@ -163,6 +166,15 @@ export function AppShell() {
               <Search className="size-5" />
             </IconButton>
             <Notifications />
+            <IconButton
+              label={look === 'dark' ? 'Usar visual claro' : 'Usar visual escuro'}
+              size="sm"
+              disabled={!profileQuery.isSuccess || updateSettings.isPending}
+              onClick={() => updateSettings.mutate({ look: look === 'dark' ? 'light' : 'dark' }, { onError: (error) => toast.error(error) })}
+              className="max-sm:hidden"
+            >
+              {look === 'dark' ? <Sun className="size-[18px]" /> : <Moon className="size-[18px]" />}
+            </IconButton>
             <ProfileMenu />
           </header>
 
@@ -187,7 +199,7 @@ export function AppShell() {
         </main>
       </div>
 
-      <nav aria-label="Navegação rápida" className="evl-mobile-nav fixed inset-x-0 bottom-0 z-40 flex items-stretch justify-around border-t border-line bg-[rgba(7,9,13,0.85)] px-1 pt-1.5 backdrop-blur-xl lg:hidden">
+      <nav aria-label="Navegação rápida" className="evl-mobile-nav fixed inset-x-0 bottom-0 z-40 flex items-stretch justify-around border-t border-line bg-[var(--mobile-nav-bg)] px-1 pt-1.5 backdrop-blur-xl lg:hidden">
         {MENU.filter((item) => item.mobile).map((item) => {
           const active = groupFor(location.pathname) === item
           return (
@@ -328,7 +340,7 @@ function ProfileMenu() {
       .toUpperCase() || 'E'
   return (
     <div className="relative">
-      <button onClick={() => setOpen((o) => !o)} aria-haspopup="menu" aria-expanded={open} aria-label="Perfil" className="flex size-8 items-center justify-center rounded-full bg-gradient-to-br from-[#34d399] to-[#0e7490] text-[11px] font-semibold text-[#03140d] ring-1 ring-white/10">
+      <button onClick={() => setOpen((o) => !o)} aria-haspopup="menu" aria-expanded={open} aria-label="Perfil" className="flex size-8 items-center justify-center rounded-full bg-gradient-to-br from-[#34d399] to-[#0e7490] text-[11px] font-semibold text-[#03140d] ring-1 ring-[var(--border)]">
         {initials}
       </button>
       {open && (

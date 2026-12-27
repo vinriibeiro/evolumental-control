@@ -29,7 +29,7 @@ function Videos({ bx }: { bx: Bx }) {
     <Page kicker="Aulas, correções e atualidades" title="Vídeos" subtitle='Os links abrem a busca do YouTube já filtrada, então sempre trazem vídeos atuais. Para o ônibus: salve em "Assistir mais tarde" antes de sair e use 1,5x.'>
       <div className="grid gap-4 md:grid-cols-[auto_1fr]">
         <div className="bx-panel bx-rise flex items-center gap-5 p-5">
-          <Ring value={done / Math.max(1, trackable.length)} size={96} stroke={8} color="#f87171">
+          <Ring value={done / Math.max(1, trackable.length)} size={96} stroke={8} color="var(--danger)">
             <MonitorPlay className="size-6 text-danger" />
           </Ring>
           <div>
@@ -41,7 +41,7 @@ function Videos({ bx }: { bx: Bx }) {
         </div>
         <div className="bx-panel bx-rise grid grid-cols-1 gap-3 p-5 sm:grid-cols-2 lg:grid-cols-5">
           {(YOUTUBE[0].groups[0].items as Item[]).map((c) => (
-            <a key={c.id} href={c.link ?? '#'} target="_blank" rel="noreferrer" className="group flex flex-col gap-1 rounded-xl border border-line bg-white/[0.015] p-3 transition-colors hover:border-danger/40">
+            <a key={c.id} href={c.link ?? '#'} target="_blank" rel="noreferrer" className="group flex flex-col gap-1 rounded-xl border border-line bg-[var(--fill)] p-3 transition-colors hover:border-danger/40">
               <span className="flex items-center gap-1.5 text-[13px] font-semibold text-ink">
                 <Radio className="size-3.5 text-danger" /> {c.group}
               </span>
@@ -54,7 +54,7 @@ function Videos({ bx }: { bx: Bx }) {
       {YOUTUBE.slice(1).map((section) =>
         section.title === 'Aulas por tema do edital' ? (
           <Panel key={section.title} title={section.title} subtitle="Seguem a palavra-chave de cada PDF do Edital" pad={false}>
-            <div className="divide-y divide-white/[0.05]">
+            <div className="divide-y divide-[var(--divider)]">
               {section.groups
                 .filter((g) => g.items.length)
                 .map((g) => {
@@ -65,7 +65,7 @@ function Videos({ bx }: { bx: Bx }) {
                   const color = sid ? SUBJECT.get(sid)!.color : 'var(--accent)'
                   return (
                     <div key={g.title}>
-                      <button className="flex w-full items-center gap-3 px-5 py-3.5 text-left hover:bg-white/[0.02]" onClick={() => setOpenEdital(isOpen ? null : g.title)} aria-expanded={isOpen}>
+                      <button className="flex w-full items-center gap-3 px-5 py-3.5 text-left hover:bg-[var(--fill-2)]" onClick={() => setOpenEdital(isOpen ? null : g.title)} aria-expanded={isOpen}>
                         <Dot color={color} />
                         <span className="flex-1 text-sm font-medium text-ink">{g.title}</span>
                         <span className="bx-num text-xs text-muted">
@@ -104,10 +104,10 @@ function VideoRow({ item, checked, onToggle, extra }: { item: Item; checked: boo
   const href = linkOf(item)
   const internal = !href && item.note
   return (
-    <li className="flex items-center gap-3 rounded-xl px-3 py-2 hover:bg-white/[0.02]">
+    <li className="flex items-center gap-3 rounded-xl px-3 py-2 hover:bg-[var(--fill-2)]">
       {href ? <Check2 checked={checked} onChange={onToggle} label={checked ? 'Desmarcar assistido' : 'Marcar como assistido'} /> : <span className="size-[22px]" />}
       <span className="min-w-0 flex-1">
-        <span className={cn('block truncate text-[13px]', checked ? 'text-muted line-through decoration-white/20' : 'text-ink')}>{item.content}</span>
+        <span className={cn('block truncate text-[13px]', checked ? 'text-muted line-through decoration-[var(--border-strong)]' : 'text-ink')}>{item.content}</span>
         {item.group && !item.pdf && <span className="text-[11px] text-faint">{item.group}</span>}
       </span>
       {extra}

@@ -77,7 +77,7 @@ function Ciclo({ bx, s }: { bx: Bx; s: Stats }) {
             <Wheel blocks={blocks} active={hover ?? next?.index ?? null} onHover={setHover} />
           </div>
           {focus && (
-            <div className="mt-2 w-full rounded-2xl border border-line bg-white/[0.02] p-4">
+            <div className="mt-2 w-full rounded-2xl border border-line bg-[var(--fill)] p-4">
               <div className="flex items-center justify-between gap-2">
                 <p className="flex items-center gap-2 text-sm font-semibold text-ink">
                   <Dot color={CYCLE_COLOR[focus.subject]} /> Bloco {focus.index + 1} · {CYCLE_LABEL[focus.subject]}
@@ -239,9 +239,9 @@ function Wheel({ blocks, active, onHover }: { blocks: Stats['cycle']['blocks']; 
         return (
           <g key={b.index} onMouseEnter={() => onHover(b.index)} onMouseLeave={() => onHover(null)} className="cursor-pointer">
             <path d={arc(a0, a1, r)} stroke={color} strokeOpacity={on ? 0.45 : 0.26} strokeWidth={on ? 38 : 32} fill="none" strokeLinecap="butt" style={{ transition: 'all 200ms ease' }} />
-            {b.studied > 0 && <path d={arc(a0, fill, r)} stroke={color} strokeWidth={on ? 38 : 32} fill="none" style={{ filter: `drop-shadow(0 0 8px ${color})`, transition: 'all 200ms ease' }} />}
+            {b.studied > 0 && <path className="bx-glow" d={arc(a0, fill, r)} stroke={color} strokeWidth={on ? 38 : 32} fill="none" style={{ filter: `drop-shadow(0 0 8px ${color})`, transition: 'all 200ms ease' }} />}
             {b.done && (
-              <circle cx={c + (r + 30) * Math.cos((a0 + a1) / 2 - Math.PI / 2)} cy={c + (r + 30) * Math.sin((a0 + a1) / 2 - Math.PI / 2)} r={3.5} fill="var(--accent)" style={{ filter: 'drop-shadow(0 0 4px var(--accent))' }} />
+              <circle cx={c + (r + 30) * Math.cos((a0 + a1) / 2 - Math.PI / 2)} cy={c + (r + 30) * Math.sin((a0 + a1) / 2 - Math.PI / 2)} r={3.5} fill="var(--accent)" className="bx-glow" style={{ filter: 'drop-shadow(0 0 4px var(--accent))' }} />
             )}
           </g>
         )

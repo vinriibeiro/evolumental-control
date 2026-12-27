@@ -10,7 +10,8 @@ import { invalidateTables } from './data'
 export type AppSettings = UserSettings
 
 export const DEFAULT_SETTINGS: AppSettings = {
-  theme: 'dark',
+  theme: 'light',
+  look: 'light',
   sound: true,
   voiceURI: null,
   speechRate: 1,
@@ -64,20 +65,16 @@ export function useUpdateSettings() {
 }
 
 /** Aplica o tema ao <html>; cache por dispositivo evita "piscar" ao carregar. */
-export function useApplyTheme(theme: UserSettings['theme'] | null) {
+/** Aplica o visual (claro ou escuro) e guarda neste aparelho para a próxima abertura não piscar. */
+export function useApplyLook(look: 'light' | 'dark' | null) {
   useEffect(() => {
-    if (!theme) return // perfil ainda carregando: mantém o tema aplicado pelo index.html
-    const media = window.matchMedia?.('(prefers-color-scheme: dark)')
-    // O app tem um visual único (escuro premium): a preferência antiga de tema é ignorada.
-    const apply = () => document.documentElement.classList.add('dark')
-    apply()
+    if (!look) return // perfil ainda carregando: mantém o visual aplicado pelo index.html
+    document.documentElement.classList.toggle('dark', look === 'dark')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', look === 'dark' ? '#07090d' : '#f4f6fa')
     try {
-      localStorage.setItem('evl:theme', JSON.stringify(theme))
+      localStorage.setItem('evl:look', look)
     } catch {
       /* armazenamento indisponível: sem problema */
     }
-    if (theme !== 'system' || !media) return
-    media.addEventListener('change', apply)
-    return () => media.removeEventListener('change', apply)
-  }, [theme])
+  }, [look])
 }

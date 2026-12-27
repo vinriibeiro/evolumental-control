@@ -9,14 +9,16 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="VLM Control" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#07090d" />
+    <meta name="theme-color" content="#f4f6fa" />
     <meta name="description" content="Estude para o Banco Central com ciclos, revisões e questões no VLM Control." />
     <title>VLM Control · BACEN</title>
     <script>
-      // Visual único: escuro premium.
-      document.documentElement.classList.add('dark');
+      // Visual claro por padrão; o escuro é escolhido no botão do topo (guardado neste aparelho e no perfil).
+      try {
+        if (localStorage.getItem('evl:look') === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
     </script>
   </head>
   <body>

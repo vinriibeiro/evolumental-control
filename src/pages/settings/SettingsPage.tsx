@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
-import { AlertTriangle, Database, Download, Info, Smartphone, Upload, Palette, RotateCcw, Timer, User, Volume2 } from 'lucide-react'
+import { AlertTriangle, Database, Download, Info, Smartphone, Upload, Moon, Palette, RotateCcw, Sun, Timer, User, Volume2 } from 'lucide-react'
 import { useAuth } from '@/app/auth'
 import { useBackend } from '@/app/data'
 import { LogoMark } from '@/components/brand/Logo'
 import { InstallAppSection } from '@/components/InstallApp'
 import { Button } from '@/components/ui/Button'
 import { Checkbox, Field, Input, Select, Switch } from '@/components/ui/Field'
-import { Card } from '@/components/ui/layout'
+import { Card, Segmented } from '@/components/ui/layout'
 import { Spinner, useToast } from '@/components/ui/feedback'
 import { Modal } from '@/components/ui/Modal'
 import { fetchAll, fetchAllSessions, invalidateTables } from '@/hooks/data'
@@ -60,7 +60,15 @@ export default function SettingsPage() {
       </Section>
 
       <Section icon={<Palette className="size-5" />} title="Aparência">
-        <p className="text-sm text-muted">O VLM Control usa um visual único, escuro, pensado para longas sessões de estudo.</p>
+        <Segmented
+          label="Visual"
+          value={settings.look ?? 'light'}
+          onChange={(look) => save({ look })}
+          options={[
+            { value: 'light', label: <span className="flex items-center gap-1.5"><Sun className="size-3.5" /> Claro</span> },
+            { value: 'dark', label: <span className="flex items-center gap-1.5"><Moon className="size-3.5" /> Escuro</span> },
+          ]}
+        />
       </Section>
 
       <StudySection settings={settings} onSave={save} />
