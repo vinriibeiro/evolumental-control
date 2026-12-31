@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useSearchParams } from 'react-router-dom'
-import { Check, Expand, Minimize2, Pause, Play, Shrink, Square, Trash2, Volume2, VolumeX } from 'lucide-react'
+import { Check, Clock3, Expand, Minimize2, Pause, Play, Shrink, Square, Trash2, Volume2, VolumeX } from 'lucide-react'
 import { useConfirm, useToast } from '@/components/ui/feedback'
 import { LogoMark } from '@/components/brand/Logo'
 import { useNow } from '@/hooks/useNow'
@@ -31,6 +31,7 @@ import {
   hm,
 } from './model'
 import { Bar, Btn, Check2, Chip, Dot, Field2, Panel } from './ui'
+import { ManualTimeModal } from './ManualTimeModal'
 
 export default function FocoPage() {
   return <BxGate>{(bx, s) => <Foco bx={bx} s={s} />}</BxGate>
@@ -114,6 +115,7 @@ function Setup({ bx, s }: { bx: Bx; s: Stats }) {
   const [mode, setMode] = useState<'stopwatch' | 'countdown'>(initial.minutes ? 'countdown' : 'stopwatch')
   const [minutes, setMinutes] = useState(initial.minutes ?? 50)
   const [fsPref, setFsPref] = useState(readFsPref)
+  const [manualOpen, setManualOpen] = useState(false)
   useEffect(() => {
     setSubject(initial.subject)
     setContent(initial.content)
@@ -238,6 +240,9 @@ function Setup({ bx, s }: { bx: Bx; s: Stats }) {
         <Btn variant="primary" className="mt-8 !h-14 w-full max-w-md !rounded-2xl !text-base" icon={<Play className="size-5 fill-current" />} onClick={start} loading={actions.pending}>
           Iniciar
         </Btn>
+        <Btn className="mt-2.5 w-full max-w-md !rounded-2xl" icon={<Clock3 className="size-4" />} onClick={() => setManualOpen(true)}>
+          Lançar tempo manual (sem cronômetro)
+        </Btn>
         <label className="mt-4 flex cursor-pointer items-center gap-2.5 text-sm text-ink">
           <Check2
             checked={fsPref}
@@ -251,6 +256,15 @@ function Setup({ bx, s }: { bx: Bx; s: Stats }) {
         </label>
         <p className="mt-2 text-[11px] text-faint">Espaço pausa e continua · F tela cheia · Esc minimiza · {settings.sound ? 'som ligado' : 'som desligado'}</p>
       </Stage>
+      {manualOpen && (
+        <ManualTimeModal
+          bx={bx}
+          s={s}
+          defaultSubject={subject}
+          defaultMinutes={block?.left || minutes}
+          onClose={() => setManualOpen(false)}
+        />
+      )}
     </div>
   )
 }

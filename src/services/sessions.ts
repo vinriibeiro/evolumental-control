@@ -306,6 +306,7 @@ export interface ManualSessionInput {
   started_at: number
   duration_minutes: number
   notes: string | null
+  source?: SessionSource | null
 }
 
 /** Lançamento manual, bloqueando sobreposição com sessões já registradas. */
@@ -334,6 +335,7 @@ export async function addManualSession(backend: DataBackend, input: ManualSessio
       started_at: new Date(start).toISOString(),
       ended_at: new Date(end).toISOString(),
       notes: input.notes,
+      source: input.source ?? null,
     },
   ])
   if (input.topic_id) await backend.update('topics', [eq('id', input.topic_id), eq('status', 'not_started')], { status: 'in_progress' })

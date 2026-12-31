@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { BookOpen, Clapperboard, Flame } from 'lucide-react'
+import { BookOpen, Clapperboard, Clock3, Flame } from 'lucide-react'
 import { useToast } from '@/components/ui/feedback'
 import { addDays, eachDay, formatTime } from '@/lib/time'
 import { cn } from '@/lib/cn'
@@ -7,7 +7,8 @@ import { BxGate } from './Gate'
 import { useUpdateBx, type Bx } from './data'
 import type { Stats } from './stats'
 import { PDF, SUBJECT_INFO, dm, dow, hm, planWeek } from './model'
-import { Bar, Check2, Dot, Page, Panel, Pct, Stat } from './ui'
+import { Bar, Btn, Check2, Dot, Page, Panel, Pct, Stat } from './ui'
+import { ManualTimeModal } from './ManualTimeModal'
 
 export default function DiarioPage() {
   return <BxGate>{(bx, s) => <Diario bx={bx} s={s} />}</BxGate>
@@ -17,6 +18,7 @@ const ACT: Record<string, string> = { theory: 'Teoria', questions: 'Questões', 
 
 function Diario({ bx, s }: { bx: Bx; s: Stats }) {
   const [tab, setTab] = useState<'dias' | 'sessoes'>('dias')
+  const [manualOpen, setManualOpen] = useState(false)
   const update = useUpdateBx()
   const toast = useToast()
   const { cfg, today } = bx
@@ -57,7 +59,16 @@ function Diario({ bx, s }: { bx: Bx; s: Stats }) {
   const vids = bx.studies.reduce((t, x) => t + x.videos, 0)
 
   return (
-    <Page kicker="Sequência de estudo" title="Diário" subtitle={`As horas vêm sozinhas do cronômetro. Estudou sem cronômetro? Marque "Estudei". Um dia conta na sequência com ${cfg.dayMinutes} min ou mais.`}>
+    <Page
+      kicker="Sequência de estudo"
+      title="Diário"
+      subtitle={`As horas vêm sozinhas do cronômetro ou do lançamento manual. Estudou sem marcar o tempo? Marque "Estudei". Um dia conta na sequência com ${cfg.dayMinutes} min ou mais.`}
+      actions={
+        <Btn variant="primary" icon={<Clock3 className="size-4" />} onClick={() => setManualOpen(true)}>
+          Lançar tempo manual
+        </Btn>
+      }
+    >
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
         <Stat label="Sequência atual" value={<span className="flex items-center gap-2"><Flame className="size-6 text-[var(--streak)]" />{s.streak.current}</span>} hint={`meta ${cfg.streakGoal} dias`} accent="#fb923c">
           <Bar value={s.streak.current / cfg.streakGoal} color="#fb923c" />
@@ -167,7 +178,7 @@ function Diario({ bx, s }: { bx: Bx; s: Stats }) {
                         </td>
                         <td className="text-xs text-muted">{ACT[x.activity] ?? x.activity}</td>
                         <td className="bx-num text-right font-semibold text-ink">{hm(x.seconds / 60)}</td>
-                        <td className="max-w-[260px] truncate text-xs text-muted">{x.pdf ? PDF.get(x.pdf)?.title : '—'}</td>
+                        <td className="max-w-[260px] truncate text-xs text-muted">{x.pdf ? PDF.get(x.pdf)?.title : (x.sourceLabel ?? '—')}</td>
                         <td className="bx-num text-right text-muted">{x.pages || '—'}</td>
                         <td className="bx-num text-right text-muted">{x.videos || '—'}</td>
                         <td className="max-w-[240px] truncate text-xs text-muted" title={x.text}>
@@ -183,6 +194,7 @@ function Diario({ bx, s }: { bx: Bx; s: Stats }) {
         </Panel>
       )}
       <p className="text-center text-[11px] text-faint">Plano de {dm(cfg.start)} a {dm(addDays(cfg.end, 0))} · {s.plan.week ? `semana ${s.plan.week} de ${s.plan.weeks}` : 'aquecimento'}</p>
+      {manualOpen && <ManualTimeModal bx={bx} s={s} onClose={() => setManualOpen(false)} />}
     </Page>
   )
 }

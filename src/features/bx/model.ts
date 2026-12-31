@@ -478,6 +478,21 @@ export function qcLink(kw: string, cfg: Pick<BxConfig, 'qcFromYear'>, now = new 
   for (let y = now.getFullYear(); y >= cfg.qcFromYear; y--) years.push(`&publication_year%5B%5D=${y}`)
   return `https://www.qconcursos.com/questoes-de-concursos/questoes?examining_board_ids%5B%5D=63&exclude_outdated=true&exclude_nullified=true&sort=newest${years.join('')}&q=${encodeURIComponent(kw)}`
 }
+/** Link para localizar e resolver uma prova específica da FGV direto no QConcursos (sem imprimir). */
+export function qcProvaLink(name: string) {
+  const head = name.split(' - ')[0].trim()
+  const year = head.match(/\b(20\d{2})\b/)?.[1] ?? name.match(/\b(20\d{2})\b/)?.[1] ?? null
+  const org = head.replace(/\b20\d{2}\b/, '').replace(/\s+/g, ' ').trim()
+  const yearParam = year ? `&publication_year%5B%5D=${year}` : ''
+  return `https://www.qconcursos.com/questoes-de-concursos/provas?examining_board_ids%5B%5D=63${yearParam}&q=${encodeURIComponent(org)}`
+}
+/** Link direto para questões FGV da disciplina (Português ou RLM) no ano da prova no QConcursos. */
+export function qcTrackLink(track: 'port' | 'rlm', name?: string) {
+  const slug = track === 'rlm' ? 'matematica-raciocinio-logico' : 'letras-portugues'
+  const year = name?.match(/\b(20\d{2})\b/)?.[1] ?? null
+  const yearParam = year ? `&publication_year%5B%5D=${year}` : ''
+  return `https://www.qconcursos.com/questoes-de-concursos/disciplinas/${slug}/questoes?examining_board_ids%5B%5D=63&exclude_outdated=true&exclude_nullified=true&sort=newest${yearParam}`
+}
 export function ytSearch(query: string) {
   return `https://www.youtube.com/results?search_query=${encodeURIComponent(query).replace(/%20/g, '+')}`
 }

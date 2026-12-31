@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowDown, ArrowUp, Pencil, Play, Plus, RotateCcw, Trash2 } from 'lucide-react'
+import { ArrowDown, ArrowUp, Clock3, Pencil, Play, Plus, RotateCcw, Trash2 } from 'lucide-react'
 import { Modal } from '@/components/ui/Modal'
 import { useConfirm, useToast } from '@/components/ui/feedback'
 import { cn } from '@/lib/cn'
@@ -9,6 +9,7 @@ import { useUpdateBx, type Bx } from './data'
 import type { Stats } from './stats'
 import { CYCLE_COLOR, CYCLE_KEYS, CYCLE_LABEL, CYCLE_MEMBERS, CYCLE_SHORT, DEFAULT_CYCLE, SUBJECT, WEIGHTS, hm, type CycleKey } from './model'
 import { Bar, Btn, Check2, Chip, Dot, Page, Panel, Stat } from './ui'
+import { ManualTimeModal } from './ManualTimeModal'
 
 export default function CicloPage() {
   return <BxGate>{(bx, s) => <Ciclo bx={bx} s={s} />}</BxGate>
@@ -19,6 +20,7 @@ function Ciclo({ bx, s }: { bx: Bx; s: Stats }) {
   const confirm = useConfirm()
   const toast = useToast()
   const [editing, setEditing] = useState(false)
+  const [manualOpen, setManualOpen] = useState(false)
   const [hover, setHover] = useState<number | null>(null)
   const { blocks, next } = s.cycle
   const focus = blocks[hover ?? next?.index ?? 0]
@@ -61,6 +63,9 @@ function Ciclo({ bx, s }: { bx: Bx; s: Stats }) {
       subtitle={`Siga a ordem dos blocos. O tempo salvo no cronômetro abate sozinho o próximo bloco aberto da matéria. Estudou sem cronômetro? Marque Feito. O ciclo continua de uma semana para a outra: na segunda zera só a contagem de horas da semana.`}
       actions={
         <>
+          <Btn icon={<Clock3 className="size-4" />} onClick={() => setManualOpen(true)}>
+            Lançar tempo
+          </Btn>
           <Btn icon={<Pencil className="size-4" />} onClick={() => setEditing(true)}>
             Editar blocos
           </Btn>
@@ -210,6 +215,7 @@ function Ciclo({ bx, s }: { bx: Bx; s: Stats }) {
       </Panel>
 
       {editing && <EditBlocks bx={bx} onClose={() => setEditing(false)} />}
+      {manualOpen && <ManualTimeModal bx={bx} s={s} onClose={() => setManualOpen(false)} />}
     </Page>
   )
 }

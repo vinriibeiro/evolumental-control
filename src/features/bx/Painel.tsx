@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, BookOpenCheck, Brain, CalendarClock, Clock3, Flame, Layers, NotebookPen, PenLine, Play, RotateCcw, Target, Trophy, type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/cn'
@@ -5,7 +6,8 @@ import { BxGate } from './Gate'
 import type { Bx } from './data'
 import type { Stats } from './stats'
 import { CYCLE_COLOR, CYCLE_LABEL, EXAM_QUESTIONS, SUBJECT_INFO, TONE_COLOR, dm, dow, hm, longDay, pct, planAnchor, tone } from './model'
-import { Bar, Chip, Columns, CountUp, Dot, Panel, Pct, Ring, Stat } from './ui'
+import { Bar, Btn, Chip, Columns, CountUp, Dot, Panel, Pct, Ring, Stat } from './ui'
+import { ManualTimeModal } from './ManualTimeModal'
 
 export default function PainelPage() {
   return <BxGate>{(bx, s) => <Painel bx={bx} s={s} />}</BxGate>
@@ -16,6 +18,7 @@ function Painel({ bx, s }: { bx: Bx; s: Stats }) {
   const { cfg } = bx
   const next = s.cycle.next
   const weekGoal = cfg.weeklyHours * 3600
+  const [manualOpen, setManualOpen] = useState(false)
   return (
     <div className="mx-auto w-full max-w-[1320px] space-y-5 pb-10">
       {/* HERO */}
@@ -72,10 +75,13 @@ function Painel({ bx, s }: { bx: Bx; s: Stats }) {
                         {hm(next.studied)} de {hm(next.minutes)} · faltam <span className="font-semibold text-ink">{hm(next.left)}</span>
                       </p>
                     </div>
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
                       <Link to={`/foco?bloco=${next.index + 1}`} className="bx-btn bx-btn-primary">
                         <Play className="size-4 fill-current" /> Iniciar foco
                       </Link>
+                      <Btn icon={<Clock3 className="size-4" />} onClick={() => setManualOpen(true)}>
+                        Tempo manual
+                      </Btn>
                       <Link to="/ciclo" className="bx-btn bx-btn-ghost">
                         Ciclo
                       </Link>
@@ -323,6 +329,7 @@ function Painel({ bx, s }: { bx: Bx; s: Stats }) {
           </div>
         </Panel>
       </div>
+      {manualOpen && <ManualTimeModal bx={bx} s={s} onClose={() => setManualOpen(false)} />}
     </div>
   )
 }

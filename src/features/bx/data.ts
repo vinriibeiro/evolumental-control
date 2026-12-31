@@ -8,7 +8,8 @@ import { useProfile, useSettings } from '@/hooks/useSettings'
 import { eq, gte, inList, type DataBackend, type Filter, type SessionWithPauses } from '@/lib/data/types'
 import { dayKey, todayKey } from '@/lib/time'
 import { netSeconds } from '@/lib/timer/engine'
-import type { QuestionRecord, Review, Subject as DbSubject, Topic, ActivityType, TableName } from '@/types/db'
+import type { QuestionRecord, Review, Subject as DbSubject, Topic, ActivityType, SessionSource, TableName } from '@/types/db'
+import { addManualSession } from '@/services/sessions'
 import seed from './seed.json'
 import {
   ALL_SUBJECTS,
@@ -56,6 +57,7 @@ export interface Study {
   pages: number
   videos: number
   text: string
+  sourceLabel: string | null
 }
 export interface Erro {
   id: string
@@ -166,6 +168,7 @@ export function useBx() {
         pages: notes.pages,
         videos: notes.videos,
         text: notes.text,
+        sourceLabel: s.source?.label ?? null,
       }
     })
     return { subjectByBx, bxBySubject, topicByPdf, pdfByTopic, redTopics, groups, avulsas, provas, provasRlm, sims, reds, erros, studies }
@@ -428,6 +431,48 @@ export function useSetTheory() {
       ? { status: 'completed', completed_at: new Date(`${date ?? new Date().toISOString().slice(0, 10)}T12:00:00-03:00`).toISOString() }
       : { status: 'in_progress', completed_at: null })
   }, ['topics'])
+}
+
+export interface ManualStudyArgs {
+  subject: string
+  pdf: string | null
+  activity: ActivityType
+  startedAt: number
+  minutes: number
+  pages: number | null
+  videos: number | null
+  note: string
+  source: SessionSource | null
+  markTheory?: boolean
+  day: string
+}
+
+/** Registra tempo de estudo manual (sem usar o cronômetro): entra no ciclo, no Diário e nas metas semanais. */
+export function useAddManualStudy() {
+  return useMut<ManualStudyArgs>(async (db, _uid, a) => {
+    const subjects = await allRows(db, 'subjects')
+    const subject = subjects.find((s) => s.trail_key === subjectTrail(a.subject))
+    let topicId: string | null = null
+    if (a.pdf && subject) {
+      const topics = await allRows(db, 'topics', [eq('subject_id', subject.id), eq('trail_key', pdfTrail(a.pdf))])
+      topicId = topics[0]?.id ?? null
+    }
+    await addManualSession(db, {
+      subject_id: subject?.id ?? null,
+      topic_id: topicId,
+      activity_type: a.activity,
+      started_at: a.startedAt,
+      duration_minutes: a.minutes,
+      notes: encodeSessionNotes(a.pages, a.videos, a.note),
+      source: a.source,
+    })
+    if (a.markTheory && a.pdf && subject) {
+      await db.update('topics', [eq('trail_key', pdfTrail(a.pdf)), eq('subject_id', subject.id)], {
+        status: 'completed',
+        completed_at: new Date(`${a.day}T12:00:00-03:00`).toISOString(),
+      })
+    }
+  }, ['study_sessions', 'study_session_pauses', 'topics'])
 }
 
 export function useSaveGroup() {

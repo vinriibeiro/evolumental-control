@@ -100,14 +100,14 @@ function Edital({ bx, s }: { bx: Bx; s: Stats }) {
         <Panel
           id={subject.id}
           title={
-            <span className="flex items-center gap-2 text-lg">
+            <span className="flex flex-wrap items-center gap-2 text-lg">
               <Dot color={subject.color} /> {subject.name}
               <Chip className="ml-1">{subject.mode === 'questoes' ? 'Direto nas questões' : 'Teoria + questões'}</Chip>
             </span>
           }
           subtitle={`${subject.pdfs.length} PDFs · teoria ${stats.theoryDone}/${subject.pdfs.length} · blocos ${stats.groupsDone}/${subject.pdfs.length * 4} · ${stats.questions} questões`}
           action={
-            <div className="flex items-center gap-3 text-[11px] text-muted">
+            <div className="flex flex-wrap items-center gap-3 text-[11px] text-muted">
               <Legend state="locked" label="ainda não" />
               <Legend state="open" label="fazer agora" />
               <Legend state="good" label={`≥ ${pct(bx.cfg.goal)}`} />
@@ -117,25 +117,19 @@ function Edital({ bx, s }: { bx: Bx; s: Stats }) {
           }
           pad={false}
         >
-          <div className="overflow-x-auto px-2 pb-2">
-            <table className="bx-table min-w-[980px]">
-              <thead>
-                <tr>
-                  <th className="w-10">Nº</th>
-                  <th>PDF</th>
-                  <th className="w-24 text-center">{subject.mode === 'questoes' ? 'Feito' : 'Teoria'}</th>
-                  <th className="w-[290px]">Rodízio G1–G4 · acertos/total</th>
-                  <th className="text-right">Resultado</th>
-                  <th>Links</th>
-                  <th className="w-24" />
-                </tr>
-              </thead>
-              <tbody>
-                {subject.pdfs.map((pdf, i) => (
-                  <PdfRow key={pdf.key} bx={bx} subject={subject} pdf={pdf} index={i} />
-                ))}
-              </tbody>
-            </table>
+          <div className="hidden border-b border-line px-5 py-2.5 text-[10.5px] font-semibold tracking-[0.12em] text-faint uppercase lg:grid lg:grid-cols-[28px_minmax(0,1fr)_52px_236px_58px_82px_84px] lg:items-center lg:gap-3">
+            <span>Nº</span>
+            <span>PDF</span>
+            <span className="text-center">{subject.mode === 'questoes' ? 'Feito' : 'Teoria'}</span>
+            <span>Rodízio G1–G4 · acertos/total</span>
+            <span className="text-right">Acerto</span>
+            <span>Links</span>
+            <span />
+          </div>
+          <div className="divide-y divide-[var(--divider)]">
+            {subject.pdfs.map((pdf, i) => (
+              <PdfRow key={pdf.key} bx={bx} subject={subject} pdf={pdf} index={i} />
+            ))}
           </div>
         </Panel>
       </div>
@@ -164,56 +158,83 @@ function PdfRow({ bx, subject, pdf, index }: { bx: Bx; subject: Subject; pdf: Pd
   const status = pdfStatus(done, results)
   const videos = pdfVideos(pdf)
   return (
-    <tr>
-      <td className="bx-num text-muted">{pdf.n}</td>
-      <td>
-        <div className="flex min-w-0 flex-col">
-          <span className={cn('truncate font-medium', done ? 'text-ink' : 'text-ink/85')}>{pdf.title}</span>
-          <span className="mt-0.5 flex items-center gap-2 text-[11px]">
-            <span className={cn(status === 'Concluído' ? 'text-accent' : status === 'Em questões' ? 'text-gold' : status === 'Teoria feita' ? 'text-info' : 'text-faint')}>{status}</span>
+    <div
+      role="row"
+      className="flex flex-col gap-3 px-4 py-3.5 transition-colors hover:bg-[var(--fill)] lg:grid lg:grid-cols-[28px_minmax(0,1fr)_52px_236px_58px_82px_84px] lg:items-center lg:gap-3 lg:px-5"
+    >
+      {/* Linha superior no celular: Nº + título + Teoria; no desktop cada filho ocupa sua coluna fixa */}
+      <div className="flex items-start gap-3 lg:contents">
+        <span className="bx-num pt-0.5 text-xs font-medium text-muted lg:pt-0">{pdf.n}</span>
+        <div className="min-w-0 flex-1">
+          <p title={pdf.title} className={cn('line-clamp-2 text-[13.5px] leading-snug font-medium break-words', done ? 'text-ink' : 'text-ink/90')}>
+            {pdf.title}
+          </p>
+          <span className="mt-1 flex flex-wrap items-center gap-2 text-[11px]">
+            <span className={cn('font-medium', status === 'Concluído' ? 'text-accent' : status === 'Em questões' ? 'text-gold' : status === 'Teoria feita' ? 'text-info' : 'text-faint')}>
+              {status}
+            </span>
             {date && <span className="text-faint">· teoria em {dm(date)}</span>}
           </span>
         </div>
-      </td>
-      <td className="text-center">
-        <Check2
-          checked={done}
-          label={done ? 'Desmarcar teoria' : 'Marcar teoria concluída'}
-          disabled={setTheory.isPending}
-          onChange={(on) => setTheory.mutate({ pdf: pdf.key, done: on, date: bx.today }, { onError: (e) => toast.error(e), onSuccess: () => on && toast.success('Teoria marcada. Grupos liberados no rodízio.') })}
-        />
-      </td>
-      <td>
-        <div className="flex gap-1.5">
+        <div className="flex shrink-0 flex-col items-center gap-0.5 lg:justify-center">
+          <Check2
+            checked={done}
+            label={done ? 'Desmarcar teoria' : 'Marcar teoria concluída'}
+            disabled={setTheory.isPending}
+            onChange={(on) =>
+              setTheory.mutate(
+                { pdf: pdf.key, done: on, date: bx.today },
+                { onError: (e) => toast.error(e), onSuccess: () => on && toast.success('Teoria marcada. Grupos liberados no rodízio.') },
+              )
+            }
+          />
+          <span className="text-[10px] text-faint lg:hidden">{subject.mode === 'questoes' ? 'Feito' : 'Teoria'}</span>
+        </div>
+      </div>
+
+      {/* Linha inferior no celular: G1–G4 + resultado + links + Estudar; no desktop segue nas colunas fixas */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5 pl-6 lg:contents lg:pl-0">
+        <div className="grid grid-cols-4 gap-1.5">
           {[1, 2, 3, 4].map((g) => (
             <GroupCell key={g} bx={bx} subject={subject} pdf={pdf} index={index} g={g} />
           ))}
         </div>
-      </td>
-      <td className="text-right">
-        {sumT ? (
-          <span className="flex flex-col items-end">
-            <Pct value={sumC / sumT} cfg={bx.cfg} />
-            <span className="bx-num text-[11px] text-faint">
-              {sumC}/{sumT}
+
+        <div className="text-right">
+          {sumT ? (
+            <span className="flex flex-col items-end">
+              <Pct value={sumC / sumT} cfg={bx.cfg} className="text-[13px]" />
+              <span className="bx-num text-[11px] text-faint">
+                {sumC}/{sumT}
+              </span>
             </span>
-          </span>
-        ) : (
-          <span className="text-faint">—</span>
-        )}
-      </td>
-      <td>
-        <div className="flex flex-col gap-0.5">
-          {pdf.kw ? <Ext href={qcLink(pdf.kw, bx.cfg)} title={`QConcursos · FGV · ${pdf.kw}`}>Questões FGV</Ext> : <span className="text-[12px] text-faint">só em vídeo</span>}
-          {videos && <Ext href={videos}>Vídeos</Ext>}
+          ) : (
+            <span className="text-xs text-faint">—</span>
+          )}
         </div>
-      </td>
-      <td className="text-right">
-        <Link to={`/foco?pdf=${pdf.key}&atividade=${done || subject.mode === 'questoes' ? 'questions' : 'theory'}`} className="bx-btn bx-btn-ghost bx-btn-sm">
-          <Play className="size-3 fill-current" /> Estudar
-        </Link>
-      </td>
-    </tr>
+
+        <div className="flex items-center gap-3 lg:flex-col lg:items-start lg:gap-0.5">
+          {pdf.kw ? (
+            <Ext href={qcLink(pdf.kw, bx.cfg)} title={`QConcursos · FGV · ${pdf.kw}`} className="!text-xs">
+              FGV
+            </Ext>
+          ) : (
+            <span className="text-[11px] text-faint">vídeo</span>
+          )}
+          {videos && (
+            <Ext href={videos} className="!text-xs">
+              Vídeos
+            </Ext>
+          )}
+        </div>
+
+        <div className="lg:text-right">
+          <Link to={`/foco?pdf=${pdf.key}&atividade=${done || subject.mode === 'questoes' ? 'questions' : 'theory'}`} className="bx-btn bx-btn-ghost bx-btn-sm">
+            <Play className="size-3 fill-current" /> Estudar
+          </Link>
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -246,7 +267,7 @@ function GroupCell({ bx, subject, pdf, index, g }: { bx: Bx; subject: Subject; p
     return (
       <input
         ref={input}
-        className="bx-input !h-[30px] !w-[66px] !px-1.5 text-center text-xs font-semibold"
+        className="bx-input !h-[30px] !w-[54px] !px-1 text-center text-xs font-semibold"
         value={text}
         placeholder={`__/${bx.cfg.perGroup}`}
         inputMode="numeric"
@@ -262,7 +283,7 @@ function GroupCell({ bx, subject, pdf, index, g }: { bx: Bx; subject: Subject; p
   return (
     <button
       type="button"
-      className="bx-cell"
+      className="bx-cell !min-w-[54px] !px-1.5"
       data-state={state}
       disabled={save.isPending}
       title={state === 'locked' ? `G${g} libera quando a teoria do PDF ${index + g} estiver feita (você pode lançar antes, se quiser)` : `G${g} · clique para lançar acertos/total`}

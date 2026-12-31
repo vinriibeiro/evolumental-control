@@ -25,7 +25,7 @@ try {
 
   // Edital: marcar teoria dos 2 primeiros PDFs de Bancos de Dados libera G1 e G2
   await page.goto(base + '/edital#dados')
-  const row = (title) => page.locator('tr').filter({ hasText: title })
+  const row = (title) => page.locator('[role="row"]').filter({ hasText: title })
   await row('Conceitos de dado').getByRole('checkbox').click()
   await row('Arquiteturas e plataformas de dados').getByRole('checkbox').click()
   await page.waitForFunction(() => document.querySelectorAll('.bx-cell[data-state="open"]').length >= 3)

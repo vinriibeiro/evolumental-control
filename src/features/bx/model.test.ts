@@ -22,6 +22,8 @@ import {
   planWeek,
   planWeeks,
   cycleRounds,
+  qcProvaLink,
+  qcTrackLink,
   readSettings,
   streaks,
 } from './model'
@@ -163,6 +165,20 @@ describe('dados auxiliares e migração pós-edital', () => {
     expect(decodeSessionNotes(n)).toEqual({ pages: 20, videos: 1, text: 'Parei na página 27' })
     expect(decodeSessionNotes('texto livre')).toEqual({ pages: 0, videos: 0, text: 'texto livre' })
     expect(encodeSessionNotes(null, null, '  ')).toBeNull()
+  })
+  it('gera links diretos para resolver provas e questões de RLM/Português no QConcursos', () => {
+    expect(qcProvaLink('DATAPREV 2026 - Inteligência da Informação')).toBe(
+      'https://www.qconcursos.com/questoes-de-concursos/provas?examining_board_ids%5B%5D=63&publication_year%5B%5D=2026&q=DATAPREV',
+    )
+    expect(qcProvaLink('SEFAZ-PR 2025 - Auditor Fiscal da Receita Estadual')).toBe(
+      'https://www.qconcursos.com/questoes-de-concursos/provas?examining_board_ids%5B%5D=63&publication_year%5B%5D=2025&q=SEFAZ-PR',
+    )
+    expect(qcProvaLink('TCE-PE - Analista TI')).toBe(
+      'https://www.qconcursos.com/questoes-de-concursos/provas?examining_board_ids%5B%5D=63&q=TCE-PE',
+    )
+    expect(qcTrackLink('rlm', 'MPRJ 2025 - Analista TI')).toContain('/disciplinas/matematica-raciocinio-logico/questoes?examining_board_ids%5B%5D=63')
+    expect(qcTrackLink('rlm', 'MPRJ 2025 - Analista TI')).toContain('publication_year%5B%5D=2025')
+    expect(qcTrackLink('port', 'TJ-RJ 2026 - Analista de Sistemas')).toContain('/disciplinas/letras-portugues/questoes?examining_board_ids%5B%5D=63')
   })
   it('configurações vazias usam os padrões do Pós-Edital Perfil 3', () => {
     const s = readSettings(undefined)

@@ -7,7 +7,7 @@ import { cn } from '@/lib/cn'
 import { BxGate } from './Gate'
 import { useSaveNumbered, type Bx, type RecMeta } from './data'
 import type { Stats } from './stats'
-import { PROVAS, PROVAS_RLM, SRC, dm, packMeta, pct, unpackMeta } from './model'
+import { PROVAS, PROVAS_RLM, SRC, dm, packMeta, pct, qcProvaLink, qcTrackLink, unpackMeta } from './model'
 import { Btn, Check2, Chip, Ext, Field2, Line, Page, Panel, Pct, Stat } from './ui'
 
 export default function ProvasPage() {
@@ -44,7 +44,7 @@ const META: Record<
     label: 'RLM',
     kicker: 'Provas FGV · Raciocínio Lógico-Matemático',
     title: 'Provas FGV',
-    subtitle: '50 provas reais da FGV com faixa exata de Raciocínio Lógico-Matemático, caderno Tipo 1 e gabarito definitivo. O % entra no Painel e na projeção.',
+    subtitle: '50 provas reais da FGV com link para resolver direto no QConcursos (sem precisar imprimir), além de caderno Tipo 1 e gabarito definitivo. O % entra no Painel e na projeção.',
     accent: '#818cf8',
     prefix: SRC.provaRlm,
     subjectId: 'rlm',
@@ -153,6 +153,9 @@ function Provas({ bx, s }: { bx: Bx; s: Stats }) {
                     <td className="bx-num text-right text-muted">{p.qtd}</td>
                     <td>
                       <div className="flex items-center gap-3 whitespace-nowrap">
+                        <Ext href={qcProvaLink(p.name)} className="!text-accent" title={`Abrir ${p.name} no QConcursos`}>
+                          QConcursos
+                        </Ext>
                         <Ext href={p.caderno}>Caderno</Ext>
                         <Ext href={p.gabarito}>Gabarito</Ext>
                         {p.correcao && (
@@ -235,6 +238,12 @@ function ProvaForm({ bx, track, prova, onClose }: { bx: Bx; track: Track; prova:
       }
     >
       <div className="mb-4 flex flex-wrap gap-3">
+        <Ext href={qcProvaLink(prova.name)} className="!font-semibold !text-accent">
+          Resolver prova no QConcursos
+        </Ext>
+        <Ext href={qcTrackLink(track, prova.name)}>
+          Questões {meta.label} FGV
+        </Ext>
         <Ext href={prova.caderno}>
           <FileText className="size-3.5" /> Caderno
         </Ext>
