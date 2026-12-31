@@ -19,8 +19,8 @@ try {
   await button('Ativar meu plano').click()
   await page.getByText('Próximo bloco do ciclo').waitFor()
   await page.getByText('Prova em 11/04/2027').waitFor()
-  await page.getByText('Matérias 0 + Port 12 + RLM 0 · 6 acertos').waitFor()
-  assert.match(await page.locator('main').innerText(), /2 · Fundamentos, Arquitetura, Modelagem e Bancos de Dados/)
+  await page.getByText('Matérias 0 + Port 0 + RLM 0 · 0 acertos').waitFor()
+  assert.match(await page.locator('main').innerText(), /1 · Língua Portuguesa/)
   await shot('painel')
 
   // Edital: marcar teoria dos 2 primeiros PDFs de Bancos de Dados libera G1 e G2

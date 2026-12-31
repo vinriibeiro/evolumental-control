@@ -129,12 +129,12 @@ describe('calendário', () => {
     expect(dates[0]).toBe('2027-01-10')
     expect(dates.at(-1)).toBe('2027-04-04')
   })
-  it('semanas de segunda a domingo: 26–27/12 é aquecimento e o plano tem 15 semanas até a prova', () => {
-    expect(planWeek({ start: '2026-12-26' }, '2026-12-27')).toBe(0)
-    expect(planWeek({ start: '2026-12-26' }, '2026-12-28')).toBe(1)
-    expect(planWeek({ start: '2026-12-26' }, '2027-01-03')).toBe(1)
-    expect(planWeek({ start: '2026-12-26' }, '2027-01-04')).toBe(2)
-    expect(planWeeks({ start: '2026-12-26', end: '2027-04-11' })).toBe(15)
+  it('semanas de segunda a domingo: 31/12–03/01 é aquecimento e o plano tem 14 semanas até a prova', () => {
+    expect(planWeek({ start: '2026-12-31' }, '2027-01-03')).toBe(0)
+    expect(planWeek({ start: '2026-12-31' }, '2027-01-04')).toBe(1)
+    expect(planWeek({ start: '2026-12-31' }, '2027-01-10')).toBe(1)
+    expect(planWeek({ start: '2026-12-31' }, '2027-01-11')).toBe(2)
+    expect(planWeeks({ start: '2026-12-31', end: '2027-04-11' })).toBe(14)
   })
   it('o ciclo é contínuo: não volta ao bloco 1 na segunda e abre a próxima volta sozinho ao fechar os 19 blocos', () => {
     const h = 3600 * 1000

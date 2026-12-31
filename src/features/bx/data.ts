@@ -12,6 +12,9 @@ import type { QuestionRecord, Review, Subject as DbSubject, Topic, ActivityType,
 import seed from './seed.json'
 import {
   ALL_SUBJECTS,
+  BX_VERSION,
+  DEFAULT_CONFIG,
+  DEFAULT_CYCLE,
   ERRO_PREFIX,
   PDF,
   PDFS,
@@ -178,11 +181,13 @@ export function useBx() {
     return r ? { correct: r.correct, total: r.total } : undefined
   }, [idx])
 
+  const rawBx = profile.data?.settings?.bx as { v?: number } | undefined
+  const rawVersion = typeof rawBx?.v === 'number' ? rawBx.v : 0
   const ready = PDFS.every((p) => idx.topicByPdf.has(p.key)) && ALL_SUBJECTS.every((s) => idx.subjectByBx.has(s.id))
   const loading = subjectsQ.isPending || recordsQ.isPending || reviewsQ.isPending || sessionsQ.isPending || profile.isPending || (subjectIds.length > 0 && topicsQ.isPending)
   const error = subjectsQ.error || topicsQ.error || recordsQ.error || reviewsQ.error || sessionsQ.error || profile.error
 
-  return { ...idx, bx, cfg: bx.config, tz, today, theory, theoryDate, result, ready, loading, error, hourFormat: settingsAll.hourFormat }
+  return { ...idx, bx, rawVersion, cfg: bx.config, tz, today, theory, theoryDate, result, ready, loading, error, hourFormat: settingsAll.hourFormat }
 }
 export type Bx = ReturnType<typeof useBx>
 
@@ -207,48 +212,132 @@ export function useUpdateBx() {
   }, ['profiles'])
 }
 
-/** Cria as matérias e os PDFs do plano (só o que falta) e, se pedido, importa o que já estava na planilha. */
+async function ensureCatalog(db: DataBackend, uid: string) {
+  const subjects = await allRows(db, 'subjects')
+  const have = new Map(subjects.filter((s) => s.trail_key?.startsWith('bx.')).map((s) => [s.trail_key!, s]))
+  const newSubjects = []
+  for (const [i, s] of ALL_SUBJECTS.entries()) {
+    const existing = have.get(subjectTrail(s.id))
+    if (existing) {
+      if (existing.name !== s.name || existing.color !== s.color) {
+        await db.update('subjects', [eq('id', existing.id)], { name: s.name, color: s.color, exam: 'BACEN · Auditor - Perfil 3: Inteligência de Dados (FGV)' })
+      }
+      continue
+    }
+    newSubjects.push({ id: await stableId(`${uid}:${subjectTrail(s.id)}`), name: s.name, color: s.color, trail_key: subjectTrail(s.id), exam: 'BACEN · Auditor - Perfil 3: Inteligência de Dados (FGV)', sort_order: 100 + i })
+  }
+  if (newSubjects.length) for (const row of await db.insert('subjects', newSubjects)) have.set(row.trail_key!, row)
+  const sid = (id: string) => have.get(subjectTrail(id))!.id
+  const topics = await allRows(db, 'topics', [inList('subject_id', [...have.values()].map((s) => s.id))])
+  const haveTopic = new Map(topics.map((t) => [t.trail_key, t]))
+  const newTopics = []
+  for (const p of PDFS) {
+    const existing = haveTopic.get(pdfTrail(p.key))
+    if (existing) {
+      if (existing.name !== p.title) await db.update('topics', [eq('id', existing.id)], { name: p.title })
+      continue
+    }
+    newTopics.push({ id: await stableId(`${uid}:${pdfTrail(p.key)}`), subject_id: sid(p.subject), name: p.title, sort_order: p.n, trail_key: pdfTrail(p.key) })
+  }
+  for (const p of RED_PDFS) {
+    const existing = haveTopic.get(redPdfTrail(p.n))
+    if (existing) {
+      if (existing.name !== p.title) await db.update('topics', [eq('id', existing.id)], { name: p.title })
+      continue
+    }
+    newTopics.push({ id: await stableId(`${uid}:${redPdfTrail(p.n)}`), subject_id: sid('red'), name: p.title, sort_order: p.n, trail_key: redPdfTrail(p.n) })
+  }
+  for (let i = 0; i < newTopics.length; i += 200) await db.insert('topics', newTopics.slice(i, i + 200))
+  return { have, sid }
+}
+
+async function removeChunks(db: DataBackend, table: TableName, col: string, ids: string[]) {
+  for (let i = 0; i < ids.length; i += 100) await db.remove(table, [inList(col, ids.slice(i, i + 100))])
+}
+
+/** Cria as matérias e os PDFs do plano (só o que falta), iniciando limpo do zero. */
 export function useSetup() {
-  return useMut<{ importSheet: boolean }>(async (db, uid, { importSheet }) => {
-    const subjects = await allRows(db, 'subjects')
-    const have = new Map(subjects.filter((s) => s.trail_key?.startsWith('bx.')).map((s) => [s.trail_key!, s]))
-    const newSubjects = []
-    for (const [i, s] of ALL_SUBJECTS.entries()) {
-      const existing = have.get(subjectTrail(s.id))
-      if (existing) {
-        if (existing.name !== s.name || existing.color !== s.color) {
-          await db.update('subjects', [eq('id', existing.id)], { name: s.name, color: s.color, exam: 'BACEN · Auditor - Perfil 3: Inteligência de Dados (FGV)' })
-        }
-        continue
-      }
-      newSubjects.push({ id: await stableId(`${uid}:${subjectTrail(s.id)}`), name: s.name, color: s.color, trail_key: subjectTrail(s.id), exam: 'BACEN · Auditor - Perfil 3: Inteligência de Dados (FGV)', sort_order: 100 + i })
-    }
-    if (newSubjects.length) for (const row of await db.insert('subjects', newSubjects)) have.set(row.trail_key!, row)
-    const sid = (id: string) => have.get(subjectTrail(id))!.id
-    const topics = await allRows(db, 'topics', [inList('subject_id', [...have.values()].map((s) => s.id))])
-    const haveTopic = new Map(topics.map((t) => [t.trail_key, t]))
-    const newTopics = []
-    for (const p of PDFS) {
-      const existing = haveTopic.get(pdfTrail(p.key))
-      if (existing) {
-        if (existing.name !== p.title) await db.update('topics', [eq('id', existing.id)], { name: p.title })
-        continue
-      }
-      newTopics.push({ id: await stableId(`${uid}:${pdfTrail(p.key)}`), subject_id: sid(p.subject), name: p.title, sort_order: p.n, trail_key: pdfTrail(p.key) })
-    }
-    for (const p of RED_PDFS) {
-      const existing = haveTopic.get(redPdfTrail(p.n))
-      if (existing) {
-        if (existing.name !== p.title) await db.update('topics', [eq('id', existing.id)], { name: p.title })
-        continue
-      }
-      newTopics.push({ id: await stableId(`${uid}:${redPdfTrail(p.n)}`), subject_id: sid('red'), name: p.title, sort_order: p.n, trail_key: redPdfTrail(p.n) })
-    }
-    for (let i = 0; i < newTopics.length; i += 200) await db.insert('topics', newTopics.slice(i, i + 200))
+  return useMut<{ importSheet?: boolean }>(async (db, uid, { importSheet }) => {
+    const { sid } = await ensureCatalog(db, uid)
     const current = await db.getProfile()
+    const nowIso = new Date().toISOString()
     const upgraded = readSettings(current.settings?.bx)
+    if (!current.settings?.bx) {
+      upgraded.cycle.since = nowIso
+      upgraded.cycle.doneSince = nowIso
+    }
     await db.updateProfile({ settings: { ...current.settings, bx: upgraded as unknown as Record<string, unknown> } })
     if (importSheet) await importSeed(db, uid, sid)
+  })
+}
+
+/**
+ * Zera completamente o Plano BACEN para iniciar do zero:
+ * apaga sessões e pausas do plano, registros de questões (grupos G1–G4, avulsas, provas PT/RLM,
+ * simulados e discursivas), caderno de erros, tópicos concluídos, matérias obsoletas do pré-edital,
+ * diário, vídeos assistidos e reinicia o ciclo de 26h no bloco 1 com 0 voltas.
+ */
+export function useResetBx() {
+  return useMut<{ today: string }>(async (db, uid, { today }) => {
+    const subjects = await allRows(db, 'subjects')
+    const allBxSubjects = subjects.filter((s) => s.trail_key?.startsWith('bx.'))
+    const bxSubjectIds = new Set(allBxSubjects.map((s) => s.id))
+    const validTrails = new Set(ALL_SUBJECTS.map((s) => subjectTrail(s.id)))
+
+    // 1. Apagar sessões de estudo (e pausas) das matérias do plano
+    const sessions = await allRows(db, 'study_sessions')
+    const bxSessionIds = sessions.filter((s) => (s.subject_id && bxSubjectIds.has(s.subject_id)) || s.source?.id?.startsWith('bx:')).map((s) => s.id)
+    if (bxSessionIds.length) {
+      await removeChunks(db, 'study_session_pauses', 'session_id', bxSessionIds)
+      await removeChunks(db, 'study_sessions', 'id', bxSessionIds)
+    }
+
+    // 2. Apagar todos os registros de questões do plano (G1–G4, avulsas, provas PT/RLM, simulados, discursivas)
+    const records = await allRows(db, 'question_records')
+    const bxRecordIds = records.filter((r) => r.source?.startsWith('bx:') || (r.subject_id && bxSubjectIds.has(r.subject_id))).map((r) => r.id)
+    if (bxRecordIds.length) await removeChunks(db, 'question_records', 'id', bxRecordIds)
+
+    // 3. Apagar caderno de erros do plano
+    const reviews = await allRows(db, 'reviews')
+    const bxErroIds = reviews.filter((r) => r.notes?.startsWith(ERRO_PREFIX) || (r.subject_id && bxSubjectIds.has(r.subject_id))).map((r) => r.id)
+    if (bxErroIds.length) await removeChunks(db, 'reviews', 'id', bxErroIds)
+
+    // 4. Remover matérias obsoletas de versões anteriores do pré-edital (e seus tópicos)
+    const obsoleteSubjectIds = allBxSubjects.filter((s) => !validTrails.has(s.trail_key!)).map((s) => s.id)
+    if (obsoleteSubjectIds.length) {
+      await removeChunks(db, 'topics', 'subject_id', obsoleteSubjectIds)
+      await removeChunks(db, 'subjects', 'id', obsoleteSubjectIds)
+    }
+
+    // 5. Garantir todas as matérias e PDFs do Edital Perfil 3 e resetar o status dos tópicos
+    const { have } = await ensureCatalog(db, uid)
+    const currentSubjectIds = [...have.values()].filter((s) => validTrails.has(s.trail_key!)).map((s) => s.id)
+    if (currentSubjectIds.length) {
+      const topics = await allRows(db, 'topics', [inList('subject_id', currentSubjectIds)])
+      const resetIds = topics.filter((t) => t.status !== 'not_started' || t.completed_at !== null).map((t) => t.id)
+      for (let i = 0; i < resetIds.length; i += 100) {
+        await db.update('topics', [inList('id', resetIds.slice(i, i + 100))], {
+          status: 'not_started',
+          completed_at: null,
+          mastery: 0,
+          knowledge: null,
+          practiced_at: null,
+        })
+      }
+    }
+
+    // 6. Gravar configurações zeradas (ciclo no bloco 1, 0 voltas, início hoje, prova 11/04/2027)
+    const current = await db.getProfile()
+    const nowIso = new Date().toISOString()
+    const fresh: BxSettings = {
+      v: BX_VERSION,
+      config: { ...DEFAULT_CONFIG, start: today, end: DEFAULT_CONFIG.end, examDate: DEFAULT_CONFIG.examDate },
+      cycle: { blocks: DEFAULT_CYCLE.map((b) => ({ ...b })), since: nowIso, rounds: 0, done: [], doneSince: nowIso, restarts: [] },
+      watched: [],
+      redPdfs: {},
+      diary: {},
+    }
+    await db.updateProfile({ settings: { ...current.settings, bx: fresh as unknown as Record<string, unknown> } })
   })
 }
 
@@ -281,15 +370,15 @@ async function importSeed(db: DataBackend, uid: string, sid: (id: string) => str
       subject_id: sid(pdf.subject), topic_id: topicId.get(pdfTrail(g.pdf)) ?? null, date: '2026-12-26', total: g.total, correct: g.correct, wrong: g.total - g.correct, board: 'FGV',
     })
   }
-  for (const p of seed.provas) {
+  for (const p of seed.provas as Array<{ n: number; date?: string; correct: number; minutes?: number; notes?: string }>) {
     const prova = PROVAS.find((x) => x.n === p.n)
     if (!prova) continue
     await upsertRecord(db, uid, SRC.prova + p.n, {
-      subject_id: sid('port'), topic_id: null, date: p.date ?? '2026-12-26', total: prova.qtd ?? 1, correct: p.correct, wrong: (prova.qtd ?? 1) - p.correct, board: 'FGV', exam: prova.name,
+      subject_id: sid('port'), topic_id: null, date: p.date ?? '2026-12-31', total: prova.qtd ?? 1, correct: p.correct, wrong: (prova.qtd ?? 1) - p.correct, board: 'FGV', exam: prova.name,
       notes: packMeta({ m: p.minutes ?? undefined, o: p.notes ?? undefined }),
     })
   }
-  for (const s of seed.sessions) {
+  for (const s of seed.sessions as Array<{ start: string; end: string; net: number; subject: string | null; pdf: string | null; activity: string; pages: number | null; videos: number | null; note: string | null }>) {
     if (s.subject && !knownSubjects.has(s.subject)) continue
     const id = await stableId(`${uid}:sheet-session:${s.start}`)
     if (await db.get('study_sessions', id)) continue

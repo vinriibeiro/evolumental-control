@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Brain, CalendarRange, Database, FileSpreadsheet, Layers3, Save, Settings2, Timer } from 'lucide-react'
-import { useToast } from '@/components/ui/feedback'
+import { Brain, CalendarRange, Database, Layers3, RotateCcw, Save, Settings2, Timer } from 'lucide-react'
+import { useConfirm, useToast } from '@/components/ui/feedback'
 import { BxGate } from './Gate'
-import { useSetup, useUpdateBx, type Bx } from './data'
+import { useResetBx, useSetup, useUpdateBx, type Bx } from './data'
 import { DEFAULT_CONFIG, dm, mockSchedule, type BxConfig } from './model'
-import seed from './seed.json'
 import { Btn, Field2, Page, Panel } from './ui'
 
 export default function AjustesPage() {
@@ -17,6 +16,8 @@ type Num = Exclude<{ [K in keyof BxConfig]: BxConfig[K] extends number ? K : nev
 function Ajustes({ bx }: { bx: Bx }) {
   const update = useUpdateBx()
   const setup = useSetup()
+  const resetBx = useResetBx()
+  const confirm = useConfirm()
   const toast = useToast()
   const [c, setC] = useState<BxConfig>(bx.cfg)
   const set = (p: Partial<BxConfig>) => setC((x) => ({ ...x, ...p }))
@@ -53,7 +54,7 @@ function Ajustes({ bx }: { bx: Bx }) {
             <Field2 label="Início do plano" hint="As semanas contam a partir da primeira segunda-feira.">
               <input type="date" className="bx-input" value={c.start} onChange={(e) => set({ start: e.target.value })} />
             </Field2>
-            <Field2 label="Fim do plano" hint="15 semanas até a prova (11/04/2027).">
+            <Field2 label="Fim do plano" hint="14 semanas completas até a prova (11/04/2027).">
               <input type="date" className="bx-input" value={c.end} onChange={(e) => set({ end: e.target.value })} />
             </Field2>
             <Field2 label="Data da prova" hint="Edital nº 01/2026 (FGV): 11/04/2027. A contagem regressiva e os simulados usam esta data." className="sm:col-span-2">
@@ -100,15 +101,39 @@ function Ajustes({ bx }: { bx: Bx }) {
         <Panel title={<span className="flex items-center gap-2"><Database className="size-4 text-accent" /> Dados</span>}>
           <div className="space-y-4 text-sm">
             <div className="flex items-start gap-3 rounded-xl border border-line bg-[var(--fill)] p-4">
-              <FileSpreadsheet className="mt-0.5 size-5 shrink-0 text-accent" />
+              <RotateCcw className="mt-0.5 size-5 shrink-0 text-danger" />
               <div className="flex-1">
-                <p className="font-semibold text-ink">Edital BACEN 2026 · Perfil 3 (Inteligência de Dados)</p>
+                <p className="font-semibold text-ink">Zerar ciclo e progresso (começar do zero)</p>
                 <p className="mt-1 text-xs text-muted">
-                  {bx.bx.imported ? `Base inicial conferida (${dm(bx.bx.imported.slice(0, 10))}).` : 'Base inicial ainda não importada.'} Inclui {seed.sessions.length} sessões e a prova de português já feita. Rodar de novo sincroniza matérias/PDFs sem duplicar nada.
+                  Apaga todas as sessões, horas, provas PT/RLM, grupos G1–G4, questões avulsas, caderno de erros, simulados, discursivas e diário, e volta o ciclo de 26h para o bloco 1 com 0 voltas.
                 </p>
-                <Btn size="sm" className="mt-3" loading={setup.isPending} onClick={() => setup.mutate({ importSheet: true }, { onError: (e) => toast.error(e), onSuccess: () => toast.success('Base do edital conferida.') })}>
-                  Sincronizar edital
-                </Btn>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <Btn
+                    size="sm"
+                    loading={resetBx.isPending}
+                    onClick={async () => {
+                      const ok = await confirm({
+                        title: 'Zerar ciclo e todo o progresso?',
+                        message: 'Todas as horas, sessões, provas PT/RLM, grupos G1–G4, caderno de erros, simulados, discursivas e diário serão apagados para iniciar do zero.',
+                        confirmLabel: 'Zerar tudo',
+                        danger: true,
+                      })
+                      if (!ok) return
+                      resetBx.mutate(
+                        { today: bx.today },
+                        {
+                          onError: (e) => toast.error(e),
+                          onSuccess: () => toast.success('Ciclo e progresso zerados. Tudo pronto para começar do zero!'),
+                        },
+                      )
+                    }}
+                  >
+                    Zerar ciclo e tudo
+                  </Btn>
+                  <Btn size="sm" loading={setup.isPending} onClick={() => setup.mutate({ importSheet: false }, { onError: (e) => toast.error(e), onSuccess: () => toast.success('Matérias e PDFs conferidos.') })}>
+                    Sincronizar edital
+                  </Btn>
+                </div>
               </div>
             </div>
             <p className="text-xs text-muted">

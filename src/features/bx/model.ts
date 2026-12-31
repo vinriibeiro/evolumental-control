@@ -143,7 +143,7 @@ export const TEMAS = content.redacao.temas
 export const YOUTUBE = content.youtube
 export const REASONS = content.reasons
 export const DEFAULT_CYCLE = content.cycle as Array<{ subject: CycleKey; minutes: number }>
-export const BX_VERSION = 2
+export const BX_VERSION = 3
 
 // ---------- configurações (profiles.settings.bx) ----------
 
