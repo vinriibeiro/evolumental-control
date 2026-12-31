@@ -39,9 +39,9 @@ function Edital({ bx, s }: { bx: Bx; s: Stats }) {
 
   return (
     <Page
-      kicker="Edital · BACEN Analista de TI (FGV) · PDFs do Estratégia"
+      kicker="Edital nº 01/2026 · BACEN Auditor (Perfil 3: Inteligência de Dados) · PDFs do Estratégia"
       title="Edital"
-      subtitle="Marque a teoria ao terminar o PDF: isso libera o G1 dele e o grupo seguinte dos três PDFs anteriores. Em cada grupo, digite acertos/total (ex.: 12/15). Dourado = fazer agora."
+      subtitle="Marque a teoria ao terminar o PDF: isso libera o G1 dele e o grupo seguinte dos três PDFs anteriores. Português e RLM ficam em Provas FGV (50 provas cada). Dourado = fazer agora."
     >
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {s.subjects.map((m) => (

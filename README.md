@@ -6,9 +6,9 @@ Preparação para concursos por ciclo, com revisão ativa e acompanhamento por a
 |---|---|
 | **Painel** | Semana do plano, contagem regressiva, próximo bloco do ciclo, questões e % de acerto, sequência, "o que fazer agora", onde ganhar pontos (peso da prova × o que falta), desempenho por matéria e calendário de horas. |
 | **Modo foco** | Cronômetro ou timer com anel do bloco, pausa na barra de espaço e tela cheia. Ao salvar, o tempo abate o bloco do ciclo da matéria; páginas, vídeos e anotação vão para o Diário. |
-| **Ciclo** | Ciclo semanal de 26h em 19 blocos (Português sempre em 1h). Roda do ciclo, marcação manual de "Feito", edição dos blocos e "Reiniciar ciclo". |
-| **Edital** | Os 95 PDFs do Estratégia por matéria. Marcar a teoria libera o G1 do PDF e o grupo seguinte dos três anteriores (rodízio G1–G4); cada grupo recebe acertos/total. Links de questões FGV no QConcursos e de vídeos. |
-| **Questões · Erros · Provas · Simulados · Redação** | Baterias avulsas, caderno de erros com data para refazer, as 50 provas de português da FGV, simulados aos domingos e temas da discursiva com nota de 0 a 100. |
+| **Ciclo** | Ciclo semanal de 26h em 19 blocos (12 disciplinas do Edital nº 01/2026, com Português e RLM em blocos de 1h). Roda do ciclo, marcação manual de "Feito", edição dos blocos e "Reiniciar ciclo". |
+| **Edital** | Os 117 PDFs do Estratégia (Perfil 3: Inteligência de Dados, sem Bizu nem Passo Estratégico). Marcar a teoria libera o G1 do PDF e o grupo seguinte dos três anteriores (rodízio G1–G4); cada grupo recebe acertos/total. Links de questões FGV no QConcursos e de vídeos. |
+| **Questões · Erros · Provas · Simulados · Discursiva** | Baterias avulsas, caderno de erros com data para refazer, 50 provas de Português + 50 provas de RLM da FGV, simulados aos domingos até 11/04/2027 e 8 aulas + 15 temas da discursiva. |
 | **Diário · Vídeos · Ajustes** | Sequência de estudo e log das sessões, vídeos por tema com "assistido" e as regras do plano (datas, metas, cores, dias para refazer erros). |
 | **Ferramentas** | Cronograma, revisões, flashcards, matérias e a sala de estudos original. |
 

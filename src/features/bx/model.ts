@@ -1,11 +1,12 @@
-// Plano BACEN · Analista de TI (FGV) — o mesmo método da planilha "BACEN TI - Cronograma de 13 semanas",
-// agora dentro do app. Este arquivo é só regra de negócio (funções puras, testadas em model.test.ts).
+// Plano BACEN · Auditor — Perfil 3: Inteligência de Dados (FGV · Edital nº 01/2026).
+// Este arquivo é só regra de negócio (funções puras, testadas em model.test.ts).
 //
 // Onde cada coisa fica no banco (sem tabelas novas):
 //   matérias e PDFs ............ subjects / topics com trail_key 'bx.<matéria>' e 'bx.<matéria>.<nn>'
 //   teoria do PDF concluída .... topics.status = 'completed' (completed_at = data)
 //   grupos G1–G4, avulsas,
-//   provas, simulados, redações  question_records com source 'bx:g:…', 'bx:av', 'bx:prova:n', 'bx:sim:n', 'bx:red:n'
+//   provas PT/RLM, simulados,
+//   discursivas ................ question_records com source 'bx:g:…', 'bx:av', 'bx:prova:n', 'bx:rlm:n', 'bx:sim:n', 'bx:red:n'
 //   caderno de erros ........... reviews (scheduled_for = refazer em; status done = refeita) com notes 'bx:erro|{…}'
 //   tempo de estudo ............ study_sessions (o mesmo cronômetro do app)
 //   ciclo, ajustes, vídeos,
@@ -45,76 +46,104 @@ export const SUBJECT = new Map(SUBJECTS.map((s) => [s.id, s]))
 export const PDFS = SUBJECTS.flatMap((s) => s.pdfs)
 export const PDF = new Map(PDFS.map((p) => [p.key, p]))
 
-/** Matérias que não têm PDFs no edital mas entram no cronômetro. */
+/** Matérias que não têm PDFs no edital mas entram no cronômetro (Português e RLM por provas FGV + Discursiva). */
 export const EXTRA = [
   { id: 'port', name: 'Português', short: 'Português', color: '#e8c26b' },
-  { id: 'red', name: 'Redação', short: 'Redação', color: '#c084fc' },
+  { id: 'rlm', name: 'Raciocínio Lógico-Matemático', short: 'RLM', color: '#818cf8' },
+  { id: 'red', name: 'Discursiva', short: 'Discursiva', color: '#c084fc' },
 ] as const
 export const ALL_SUBJECTS: Array<{ id: string; name: string; short: string; color: string }> = [...SUBJECTS, ...EXTRA]
 export const SUBJECT_INFO = new Map(ALL_SUBJECTS.map((s) => [s.id, s]))
 
-/** "Blocos" do ciclo: Direito Adm. e Gestão em TI dividem o mesmo bloco; Redação fica fora do ciclo. */
-export const CYCLE_KEYS = ['port', 'engsw', 'dev', 'bd', 'infra', 'logica', 'econ', 'seg', 'dirgest'] as const
+/** "Blocos" do ciclo (12 disciplinas do Edital nº 01/2026): Legislação + Ética e Decisão + Setor Público dividem bloco; Discursiva fica fora do ciclo. */
+export const CYCLE_KEYS = [
+  'port',
+  'rlm',
+  'ingles',
+  'legetica',
+  'dados',
+  'estat',
+  'engdados',
+  'ml',
+  'prog',
+  'bi',
+  'govseg',
+  'decset',
+] as const
 export type CycleKey = (typeof CYCLE_KEYS)[number]
 export const CYCLE_LABEL: Record<CycleKey, string> = {
-  port: 'Português',
-  engsw: 'Engenharia de Software',
-  dev: 'Desenvolvimento de Software',
-  bd: 'Banco de Dados e Ciência de Dados',
-  infra: 'Infraestrutura',
-  logica: 'Lógica e Estatística',
-  econ: 'Micro e Macroeconomia',
-  seg: 'Segurança da Informação',
-  dirgest: 'Direito Adm. / Gestão em TI',
+  port: 'Língua Portuguesa',
+  rlm: 'Raciocínio Lógico-Matemático',
+  ingles: 'Língua Inglesa',
+  legetica: 'Legislação e Ética',
+  dados: 'Fundamentos, Arquitetura, Modelagem e Bancos de Dados',
+  estat: 'Probabilidade, Estatística, Econometria e Inferência',
+  engdados: 'Engenharia, Integração e Processamento de Dados',
+  ml: 'Aprendizado de Máquina, Ciência de Dados e IA',
+  prog: 'Programação e Engenharia de Software Aplicada a Dados',
+  bi: 'Análise, Inteligência de Negócios e Visualização de Dados',
+  govseg: 'Qualidade, Governança, Privacidade, Segurança e IA Responsável',
+  decset: 'Inteligência de Decisão, Setor Público e Contexto Institucional',
 }
 export const CYCLE_SHORT: Record<CycleKey, string> = {
   port: 'Português',
-  engsw: 'Eng. de Software',
-  dev: 'Dev. de Software',
-  bd: 'BD e Ciência de Dados',
-  infra: 'Infraestrutura',
-  logica: 'Lógica e Estatística',
-  econ: 'Economia',
-  seg: 'Segurança',
-  dirgest: 'Dir. Adm. / Gestão TI',
+  rlm: 'RLM',
+  ingles: 'Inglês',
+  legetica: 'Legislação e Ética',
+  dados: 'Bancos de Dados',
+  estat: 'Estatística e Econometria',
+  engdados: 'Engenharia de Dados',
+  ml: 'ML, Ciência de Dados e IA',
+  prog: 'Programação e Eng. SW',
+  bi: 'Análise, BI e Visualização',
+  govseg: 'Governança, Seg. e IA',
+  decset: 'Decisão e Setor Público',
 }
 export const CYCLE_COLOR: Record<CycleKey, string> = {
   port: '#e8c26b',
-  engsw: SUBJECT.get('engsw')!.color,
-  dev: SUBJECT.get('dev')!.color,
-  bd: SUBJECT.get('bd')!.color,
-  infra: SUBJECT.get('infra')!.color,
-  logica: SUBJECT.get('logica')!.color,
-  econ: SUBJECT.get('econ')!.color,
-  seg: SUBJECT.get('seg')!.color,
-  dirgest: SUBJECT.get('diradm')!.color,
+  rlm: '#818cf8',
+  ingles: SUBJECT.get('ingles')!.color,
+  legetica: SUBJECT.get('legis')!.color,
+  dados: SUBJECT.get('dados')!.color,
+  estat: SUBJECT.get('estat')!.color,
+  engdados: SUBJECT.get('engdados')!.color,
+  ml: SUBJECT.get('ml')!.color,
+  prog: SUBJECT.get('prog')!.color,
+  bi: SUBJECT.get('bi')!.color,
+  govseg: SUBJECT.get('govseg')!.color,
+  decset: SUBJECT.get('decisao')!.color,
 }
 /** Matérias do cronômetro que abatem cada bloco do ciclo. */
 export const CYCLE_MEMBERS: Record<CycleKey, string[]> = {
   port: ['port'],
-  engsw: ['engsw'],
-  dev: ['dev'],
-  bd: ['bd'],
-  infra: ['infra'],
-  logica: ['logica'],
-  econ: ['econ'],
-  seg: ['seg'],
-  dirgest: ['diradm', 'gestao'],
+  rlm: ['rlm'],
+  ingles: ['ingles'],
+  legetica: ['legis', 'etica'],
+  dados: ['dados'],
+  estat: ['estat'],
+  engdados: ['engdados'],
+  ml: ['ml'],
+  prog: ['prog'],
+  bi: ['bi'],
+  govseg: ['govseg'],
+  decset: ['decisao', 'setpub'],
 }
 export function cycleKeyOf(subjectId: string | null | undefined): CycleKey | null {
   if (!subjectId) return null
   return (CYCLE_KEYS.find((k) => CYCLE_MEMBERS[k].includes(subjectId)) ?? null) as CycleKey | null
 }
-/** Questões de cada bloco na prova de 2024 (FGV): base da projeção e do "onde ganhar pontos". */
+/** Questões de cada bloco no Edital nº 01/2026 (Perfil 3 · FGV): 30 Gerais + 60 Específicas = 90 questões. */
 export const WEIGHTS = content.weights as Record<CycleKey, number>
 export const EXAM_QUESTIONS = CYCLE_KEYS.reduce((t, k) => t + WEIGHTS[k], 0)
 
 export const PROVAS = content.provas
+export const PROVAS_RLM = content.provasRlm
 export const RED_PDFS = content.redacao.pdfs
 export const TEMAS = content.redacao.temas
 export const YOUTUBE = content.youtube
 export const REASONS = content.reasons
 export const DEFAULT_CYCLE = content.cycle as Array<{ subject: CycleKey; minutes: number }>
+export const BX_VERSION = 2
 
 // ---------- configurações (profiles.settings.bx) ----------
 
@@ -136,6 +165,7 @@ export interface BxConfig {
   cutoff: number | null
 }
 export interface BxSettings {
+  v?: number
   config: BxConfig
   cycle: {
     blocks: Array<{ subject: CycleKey; minutes: number }>
@@ -160,16 +190,35 @@ export interface BxSettings {
 
 export const DEFAULT_CONFIG: BxConfig = { ...(content.defaults as BxConfig) }
 
+const VALID_CYCLE_KEYS = new Set<string>(CYCLE_KEYS)
+
 export function readSettings(raw: unknown): BxSettings {
   const r = (raw && typeof raw === 'object' ? raw : {}) as Partial<BxSettings>
   const cycle = (r.cycle ?? {}) as Partial<BxSettings['cycle']>
+  const upgrading = r.v !== BX_VERSION
+  const rawCfg = (r.config ?? {}) as Partial<BxConfig>
+  const config: BxConfig = {
+    ...DEFAULT_CONFIG,
+    ...rawCfg,
+    ...(upgrading
+      ? {
+          examDate: rawCfg.examDate ?? DEFAULT_CONFIG.examDate,
+          end: !rawCfg.end || rawCfg.end === '2027-03-28' ? DEFAULT_CONFIG.end : rawCfg.end,
+          essayGoal: !rawCfg.essayGoal || rawCfg.essayGoal === 13 ? DEFAULT_CONFIG.essayGoal : rawCfg.essayGoal,
+          mockCount: !rawCfg.mockCount || rawCfg.mockCount === 7 ? DEFAULT_CONFIG.mockCount : rawCfg.mockCount,
+        }
+      : {}),
+  }
+  const hasValidBlocks =
+    Array.isArray(cycle.blocks) && cycle.blocks.length > 0 && cycle.blocks.every((b) => VALID_CYCLE_KEYS.has(b.subject))
   return {
-    config: { ...DEFAULT_CONFIG, ...(r.config ?? {}) },
+    v: BX_VERSION,
+    config,
     cycle: {
-      blocks: Array.isArray(cycle.blocks) && cycle.blocks.length ? cycle.blocks : DEFAULT_CYCLE,
+      blocks: hasValidBlocks ? cycle.blocks! : DEFAULT_CYCLE,
       since: cycle.since ?? `${DEFAULT_CONFIG.start}T00:00:00-03:00`,
       rounds: cycle.rounds ?? 0,
-      done: Array.isArray(cycle.done) ? cycle.done : [],
+      done: hasValidBlocks && Array.isArray(cycle.done) ? cycle.done : [],
       doneSince: cycle.doneSince,
       restarts: Array.isArray(cycle.restarts) ? cycle.restarts : [],
     },
@@ -186,7 +235,7 @@ export const subjectTrail = (id: string) => `bx.${id}`
 export const pdfTrail = (key: string) => `bx.${key}`
 export const redPdfTrail = (n: number) => `bx.red.${String(n).padStart(2, '0')}`
 export const groupSource = (pdf: string, g: number) => `bx:g:${pdf}:${g}`
-export const SRC = { avulsa: 'bx:av', prova: 'bx:prova:', sim: 'bx:sim:', red: 'bx:red:', group: 'bx:g:' } as const
+export const SRC = { avulsa: 'bx:av', prova: 'bx:prova:', provaRlm: 'bx:rlm:', sim: 'bx:sim:', red: 'bx:red:', group: 'bx:g:' } as const
 export const ERRO_PREFIX = 'bx:erro|'
 
 /** Metadados pequenos guardados em `notes` (JSON) dos registros do plano. */

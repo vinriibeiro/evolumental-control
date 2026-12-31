@@ -36,7 +36,7 @@ function Ciclo({ bx, s }: { bx: Bx; s: Stats }) {
   const restart = async () => {
     const ok = await confirm({
       title: 'Reiniciar o ciclo?',
-      message: 'O ciclo volta ao bloco 1 agora e a volta atual entra em "Ciclos concluídos". Normalmente não precisa: quando os 19 blocos fecham, a próxima volta começa sozinha. O tempo estudado continua no histórico.',
+      message: `O ciclo volta ao bloco 1 agora e a volta atual entra em "Ciclos concluídos". Normalmente não precisa: quando os ${blocks.length} blocos fecham, a próxima volta começa sozinha. O tempo estudado continua no histórico.`,
       confirmLabel: 'Reiniciar ciclo',
     })
     if (!ok) return
@@ -56,7 +56,7 @@ function Ciclo({ bx, s }: { bx: Bx; s: Stats }) {
 
   return (
     <Page
-      kicker={`Ciclo de ${hm(s.cycle.total)} · 19 blocos · sem redação`}
+      kicker={`Ciclo de ${hm(s.cycle.total)} · ${blocks.length} blocos · sem discursiva`}
       title="Ciclo de estudos"
       subtitle={`Siga a ordem dos blocos. O tempo salvo no cronômetro abate sozinho o próximo bloco aberto da matéria. Estudou sem cronômetro? Marque Feito. O ciclo continua de uma semana para a outra: na segunda zera só a contagem de horas da semana.`}
       actions={
@@ -71,7 +71,7 @@ function Ciclo({ bx, s }: { bx: Bx; s: Stats }) {
       }
     >
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <Stat label="Ciclos concluídos" value={s.cycle.rounds} hint="voltas completas dos 19 blocos" accent="var(--gold)" />
+        <Stat label="Ciclos concluídos" value={s.cycle.rounds} hint={`voltas completas dos ${blocks.length} blocos`} accent="var(--gold)" />
         <Stat label="Estudado no ciclo" value={hm(s.cycle.done)} hint={`de ${hm(s.cycle.total)}`} accent="var(--accent)">
           <Bar value={s.cycle.done / s.cycle.total} />
         </Stat>

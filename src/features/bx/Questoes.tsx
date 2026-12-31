@@ -29,13 +29,13 @@ function Questoes({ bx, s }: { bx: Bx; s: Stats }) {
   const todayQ = rows.filter((r) => r.date === bx.today).reduce((t, r) => t + r.total, 0)
   const portToday = rows.filter((r) => r.date === bx.today && r.subject_id === bx.subjectByBx.get('port')?.id).reduce((t, r) => t + r.total, 0)
 
-  // resumo por matéria: avulsas + rodízio do edital
+  // resumo por matéria: avulsas + rodízio do edital (português e RLM: provas + avulsas)
   const summary = ALL_SUBJECTS.filter((x) => x.id !== 'red').map((x) => {
     const sid = bx.subjectByBx.get(x.id)?.id
     const mine = rows.filter((r) => r.subject_id === sid)
     const st = s.subjects.find((m) => m.subject.id === x.id)
-    const q = x.id === 'port' ? s.port.questions : (st?.questions ?? 0)
-    const c = x.id === 'port' ? s.port.correct : (st?.correct ?? 0)
+    const q = x.id === 'port' ? s.port.questions : x.id === 'rlm' ? s.rlm.questions : (st?.questions ?? 0)
+    const c = x.id === 'port' ? s.port.correct : x.id === 'rlm' ? s.rlm.correct : (st?.correct ?? 0)
     const last7 = mine.filter((r) => r.date > addDays(bx.today, -7)).reduce((t, r) => t + r.total, 0)
     const lastDates = [...mine.map((r) => r.date), ...[...bx.groups.values()].filter((r) => r.subject_id === sid).map((r) => r.date)].sort()
     const last = lastDates.at(-1) ?? null
@@ -225,7 +225,7 @@ function Questoes({ bx, s }: { bx: Bx; s: Stats }) {
             </div>
           )}
         </Panel>
-        <Panel title="Resumo por matéria" subtitle="Rodízio + avulsas (português: provas + avulsas)" pad={false}>
+        <Panel title="Resumo por matéria" subtitle="Rodízio + avulsas (Português e RLM: provas + avulsas)" pad={false}>
           <div className="overflow-x-auto px-2 pb-2">
             <table className="bx-table">
               <thead>

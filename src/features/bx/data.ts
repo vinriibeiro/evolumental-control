@@ -112,6 +112,7 @@ export function useBx() {
     const groups = new Map<string, QuestionRecord>()
     const avulsas: QuestionRecord[] = []
     const provas = new Map<number, QuestionRecord>()
+    const provasRlm = new Map<number, QuestionRecord>()
     const sims = new Map<number, QuestionRecord>()
     const reds = new Map<number, QuestionRecord>()
     for (const r of recordsQ.data ?? []) {
@@ -119,6 +120,7 @@ export function useBx() {
       if (src.startsWith(SRC.group)) groups.set(src.slice(SRC.group.length), r)
       else if (src === SRC.avulsa) avulsas.push(r)
       else if (src.startsWith(SRC.prova)) provas.set(Number(src.slice(SRC.prova.length)), r)
+      else if (src.startsWith(SRC.provaRlm)) provasRlm.set(Number(src.slice(SRC.provaRlm.length)), r)
       else if (src.startsWith(SRC.sim)) sims.set(Number(src.slice(SRC.sim.length)), r)
       else if (src.startsWith(SRC.red)) reds.set(Number(src.slice(SRC.red.length)), r)
     }
@@ -163,7 +165,7 @@ export function useBx() {
         text: notes.text,
       }
     })
-    return { subjectByBx, bxBySubject, topicByPdf, pdfByTopic, redTopics, groups, avulsas, provas, sims, reds, erros, studies }
+    return { subjectByBx, bxBySubject, topicByPdf, pdfByTopic, redTopics, groups, avulsas, provas, provasRlm, sims, reds, erros, studies }
   }, [bxSubjects, topicsQ.data, recordsQ.data, reviewsQ.data, sessionsQ.data, tz])
 
   const theory = useCallback((key: string) => idx.topicByPdf.get(key)?.status === 'completed', [idx])
@@ -212,23 +214,40 @@ export function useSetup() {
     const have = new Map(subjects.filter((s) => s.trail_key?.startsWith('bx.')).map((s) => [s.trail_key!, s]))
     const newSubjects = []
     for (const [i, s] of ALL_SUBJECTS.entries()) {
-      if (have.has(subjectTrail(s.id))) continue
-      newSubjects.push({ id: await stableId(`${uid}:${subjectTrail(s.id)}`), name: s.name, color: s.color, trail_key: subjectTrail(s.id), exam: 'BACEN · Analista de TI (FGV)', sort_order: 100 + i })
+      const existing = have.get(subjectTrail(s.id))
+      if (existing) {
+        if (existing.name !== s.name || existing.color !== s.color) {
+          await db.update('subjects', [eq('id', existing.id)], { name: s.name, color: s.color, exam: 'BACEN · Auditor - Perfil 3: Inteligência de Dados (FGV)' })
+        }
+        continue
+      }
+      newSubjects.push({ id: await stableId(`${uid}:${subjectTrail(s.id)}`), name: s.name, color: s.color, trail_key: subjectTrail(s.id), exam: 'BACEN · Auditor - Perfil 3: Inteligência de Dados (FGV)', sort_order: 100 + i })
     }
     if (newSubjects.length) for (const row of await db.insert('subjects', newSubjects)) have.set(row.trail_key!, row)
     const sid = (id: string) => have.get(subjectTrail(id))!.id
     const topics = await allRows(db, 'topics', [inList('subject_id', [...have.values()].map((s) => s.id))])
-    const haveTopic = new Set(topics.map((t) => t.trail_key))
+    const haveTopic = new Map(topics.map((t) => [t.trail_key, t]))
     const newTopics = []
     for (const p of PDFS) {
-      if (haveTopic.has(pdfTrail(p.key))) continue
+      const existing = haveTopic.get(pdfTrail(p.key))
+      if (existing) {
+        if (existing.name !== p.title) await db.update('topics', [eq('id', existing.id)], { name: p.title })
+        continue
+      }
       newTopics.push({ id: await stableId(`${uid}:${pdfTrail(p.key)}`), subject_id: sid(p.subject), name: p.title, sort_order: p.n, trail_key: pdfTrail(p.key) })
     }
     for (const p of RED_PDFS) {
-      if (haveTopic.has(redPdfTrail(p.n))) continue
+      const existing = haveTopic.get(redPdfTrail(p.n))
+      if (existing) {
+        if (existing.name !== p.title) await db.update('topics', [eq('id', existing.id)], { name: p.title })
+        continue
+      }
       newTopics.push({ id: await stableId(`${uid}:${redPdfTrail(p.n)}`), subject_id: sid('red'), name: p.title, sort_order: p.n, trail_key: redPdfTrail(p.n) })
     }
     for (let i = 0; i < newTopics.length; i += 200) await db.insert('topics', newTopics.slice(i, i + 200))
+    const current = await db.getProfile()
+    const upgraded = readSettings(current.settings?.bx)
+    await db.updateProfile({ settings: { ...current.settings, bx: upgraded as unknown as Record<string, unknown> } })
     if (importSheet) await importSeed(db, uid, sid)
   })
 }
@@ -246,23 +265,32 @@ async function allRows<T extends TableName>(db: DataBackend, table: T, filters: 
 async function importSeed(db: DataBackend, uid: string, sid: (id: string) => string) {
   const topics = await allRows(db, 'topics', [])
   const topicId = new Map(topics.map((t) => [t.trail_key, t.id]))
-  for (const t of seed.theory) {
-    await db.update('topics', [eq('trail_key', pdfTrail(t.pdf)), eq('subject_id', sid(PDF.get(t.pdf)!.subject))], {
+  const knownSubjects = new Set(ALL_SUBJECTS.map((s) => s.id))
+  for (const t of seed.theory as Array<{ pdf: string; date?: string }>) {
+    const pdf = PDF.get(t.pdf)
+    if (!pdf) continue
+    await db.update('topics', [eq('trail_key', pdfTrail(t.pdf)), eq('subject_id', sid(pdf.subject))], {
       status: 'completed',
       completed_at: t.date ? new Date(`${t.date}T12:00:00-03:00`).toISOString() : new Date().toISOString(),
     })
   }
-  for (const g of seed.groups) await upsertRecord(db, uid, groupSource(g.pdf, g.g), {
-    subject_id: sid(PDF.get(g.pdf)!.subject), topic_id: topicId.get(pdfTrail(g.pdf)) ?? null, date: '2026-12-26', total: g.total, correct: g.correct, wrong: g.total - g.correct, board: 'FGV',
-  })
+  for (const g of seed.groups as Array<{ pdf: string; g: number; correct: number; total: number }>) {
+    const pdf = PDF.get(g.pdf)
+    if (!pdf) continue
+    await upsertRecord(db, uid, groupSource(g.pdf, g.g), {
+      subject_id: sid(pdf.subject), topic_id: topicId.get(pdfTrail(g.pdf)) ?? null, date: '2026-12-26', total: g.total, correct: g.correct, wrong: g.total - g.correct, board: 'FGV',
+    })
+  }
   for (const p of seed.provas) {
-    const prova = PROVAS.find((x) => x.n === p.n)!
+    const prova = PROVAS.find((x) => x.n === p.n)
+    if (!prova) continue
     await upsertRecord(db, uid, SRC.prova + p.n, {
       subject_id: sid('port'), topic_id: null, date: p.date ?? '2026-12-26', total: prova.qtd ?? 1, correct: p.correct, wrong: (prova.qtd ?? 1) - p.correct, board: 'FGV', exam: prova.name,
       notes: packMeta({ m: p.minutes ?? undefined, o: p.notes ?? undefined }),
     })
   }
   for (const s of seed.sessions) {
+    if (s.subject && !knownSubjects.has(s.subject)) continue
     const id = await stableId(`${uid}:sheet-session:${s.start}`)
     if (await db.get('study_sessions', id)) continue
     const start = Date.parse(s.start)
@@ -270,7 +298,7 @@ async function importSeed(db: DataBackend, uid: string, sid: (id: string) => str
     await db.insert('study_sessions', [{
       id,
       subject_id: s.subject ? sid(s.subject) : null,
-      topic_id: s.pdf ? (topicId.get(pdfTrail(s.pdf)) ?? null) : null,
+      topic_id: s.pdf && PDF.has(s.pdf) ? (topicId.get(pdfTrail(s.pdf)) ?? null) : null,
       activity_type: s.activity as ActivityType,
       mode: 'stopwatch',
       status: 'completed',

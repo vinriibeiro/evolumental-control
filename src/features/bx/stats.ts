@@ -7,6 +7,7 @@ import {
   CYCLE_LABEL,
   CYCLE_MEMBERS,
   PROVAS,
+  PROVAS_RLM,
   REASONS,
   SUBJECTS,
   TEMAS,
@@ -89,7 +90,7 @@ export function computeStats(bx: Bx) {
     }
   })
 
-  // ---- português (provas + avulsas) ----
+  // ---- português e RLM (provas anteriores FGV + avulsas) ----
   const provasDone = [...bx.provas.values()]
   const portAv = avulsaBy.get('port') ?? { q: 0, c: 0 }
   const portQ = provasDone.reduce((t, r) => t + r.total, 0) + portAv.q
@@ -98,10 +99,18 @@ export function computeStats(bx: Bx) {
   const provaRates = provasDone.map((r) => r.correct / r.total)
   const provaMinutes = provasDone.map((r) => unpackMeta<RecMeta>(r.notes).m).filter((m): m is number => typeof m === 'number')
 
+  const provasRlmDone = [...bx.provasRlm.values()]
+  const rlmAv = avulsaBy.get('rlm') ?? { q: 0, c: 0 }
+  const rlmQ = provasRlmDone.reduce((t, r) => t + r.total, 0) + rlmAv.q
+  const rlmC = provasRlmDone.reduce((t, r) => t + r.correct, 0) + rlmAv.c
+  const nextProvaRlm = PROVAS_RLM.find((p) => !bx.provasRlm.has(p.n)) ?? null
+  const provaRlmRates = provasRlmDone.map((r) => r.correct / r.total)
+  const provaRlmMinutes = provasRlmDone.map((r) => unpackMeta<RecMeta>(r.notes).m).filter((m): m is number => typeof m === 'number')
+
   const matQ = subjects.reduce((t, s) => t + s.questions, 0)
   const matC = subjects.reduce((t, s) => t + s.correct, 0)
-  const totalQ = matQ + portQ
-  const totalC = matC + portC
+  const totalQ = matQ + portQ + rlmQ
+  const totalC = matC + portC + rlmC
 
   // ---- tempo ----
   const secondsByDay = new Map<string, number>()
@@ -148,12 +157,13 @@ export function computeStats(bx: Bx) {
   // ---- projeção: onde ganhar pontos ----
   const rateByKey = (k: CycleKey) => {
     if (k === 'port') return portQ ? portC / portQ : null
+    if (k === 'rlm') return rlmQ ? rlmC / rlmQ : null
     const list = subjects.filter((s) => CYCLE_MEMBERS[k].includes(s.subject.id))
     const q = list.reduce((t, s) => t + s.questions, 0)
     return q ? list.reduce((t, s) => t + s.correct, 0) / q : null
   }
   const theoryByKey = (k: CycleKey) => {
-    if (k === 'port') return null
+    if (k === 'port' || k === 'rlm') return null
     const list = subjects.filter((s) => CYCLE_MEMBERS[k].includes(s.subject.id))
     const total = list.reduce((t, s) => t + s.subject.pdfs.length, 0)
     return total ? list.reduce((t, s) => t + s.theoryDone, 0) / total : 0
@@ -162,7 +172,7 @@ export function computeStats(bx: Bx) {
     const r = rateByKey(k)
     const weight = WEIGHTS[k]
     const subjectsOf = SUBJECTS.filter((s) => CYCLE_MEMBERS[k].includes(s.id))
-    const focus = k === 'port' ? 'Provas FGV' : subjectsOf.every((s) => s.mode === 'questoes') ? 'Questões' : 'Teoria'
+    const focus = k === 'port' || k === 'rlm' ? 'Provas FGV' : subjectsOf.every((s) => s.mode === 'questoes') ? 'Questões' : 'Teoria'
     return { key: k, label: CYCLE_LABEL[k], weight, rate: r, theory: theoryByKey(k), atStake: weight * (1 - (r ?? 0)), focus }
   }).sort((a, b) => b.atStake - a.atStake)
   const measured = points.filter((p) => p.rate !== null)
@@ -202,7 +212,8 @@ export function computeStats(bx: Bx) {
   return {
     subjects,
     port: { questions: portQ, correct: portC, rate: portQ ? portC / portQ : null, provasDone: provasDone.length, provaAvg: provaRates.length ? provaRates.reduce((a, b) => a + b, 0) / provaRates.length : null, provaBest: provaRates.length ? Math.max(...provaRates) : null, provaMinutes: provaMinutes.length ? provaMinutes.reduce((a, b) => a + b, 0) / provaMinutes.length : null, nextProva },
-    totals: { questions: totalQ, correct: totalC, rate: totalQ ? totalC / totalQ : null, matQ, portQ, theoryDone: subjects.reduce((t, s) => t + s.theoryDone, 0), theoryTotal: SUBJECTS.reduce((t, s) => t + s.pdfs.length, 0), groupsDone: subjects.reduce((t, s) => t + s.groupsDone, 0) },
+    rlm: { questions: rlmQ, correct: rlmC, rate: rlmQ ? rlmC / rlmQ : null, provasDone: provasRlmDone.length, provaAvg: provaRlmRates.length ? provaRlmRates.reduce((a, b) => a + b, 0) / provaRlmRates.length : null, provaBest: provaRlmRates.length ? Math.max(...provaRlmRates) : null, provaMinutes: provaRlmMinutes.length ? provaRlmMinutes.reduce((a, b) => a + b, 0) / provaRlmMinutes.length : null, nextProva: nextProvaRlm },
+    totals: { questions: totalQ, correct: totalC, rate: totalQ ? totalC / totalQ : null, matQ, portQ, rlmQ, theoryDone: subjects.reduce((t, s) => t + s.theoryDone, 0), theoryTotal: SUBJECTS.reduce((t, s) => t + s.pdfs.length, 0), groupsDone: subjects.reduce((t, s) => t + s.groupsDone, 0) },
     time: { weekSeconds, todaySeconds, totalSeconds, secondsByDay, weekStart, daysStudied, avgPerDay: daysStudied ? totalSeconds / daysStudied : 0 },
     streak,
     cycle: { blocks, total: cycleTotal, done: cycleDone, next: nextBlock, minutesByKey: cycleMinutes, todayByKey, since: new Date(since).toISOString(), rounds: rounds.completed },

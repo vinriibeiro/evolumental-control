@@ -32,6 +32,7 @@ function Diario({ bx, s }: { bx: Bx; s: Stats }) {
     for (const r of bx.groups.values()) add(r.date, r.total, r.correct)
     for (const r of bx.avulsas) add(r.date, r.total, r.correct)
     for (const r of bx.provas.values()) add(r.date, r.total, r.correct)
+    for (const r of bx.provasRlm.values()) add(r.date, r.total, r.correct)
     for (const r of bx.sims.values()) add(r.date, r.total, r.correct)
     return m
   }, [bx])

@@ -1,576 +1,719 @@
 {
  "subjects": [
   {
-   "id": "engsw",
-   "name": "Engenharia de Software",
-   "short": "Eng. Software",
-   "cycle": "engsw",
+   "id": "dados",
+   "name": "Fundamentos, Arquitetura, Modelagem e Bancos de Dados",
+   "short": "Bancos de Dados",
+   "cycle": "dados",
    "mode": "teoria",
-   "color": "#34d399",
-   "yt": "engenharia de software aula",
+   "color": "#f59e0b",
+   "yt": "banco de dados arquitetura aula concurso",
    "pdfs": [
     {
      "n": 1,
-     "title": "Aula 00 - Metodologias Ágeis",
-     "kw": "métodos ágeis"
+     "title": "Conceitos de dado, informação, conhecimento, evidência e inteligência. Dados abertos, públicos e de acesso restrito. Metadados técnicos, operacionais e de negócio; catálogo, glossário, dicionário, linhagem, proveniência, rastreabilidade e…",
+     "kw": "metadados linhagem de dados"
     },
     {
      "n": 2,
-     "title": "Aula 01 - Scrum",
-     "kw": "scrum"
+     "title": "Arquiteturas e plataformas de dados: data warehouse, data mart, data lake, lakehouse e data mesh; processamento transacional e analítico; arquiteturas híbridas e em nuvem.",
+     "kw": "data warehouse data lake lakehouse data mesh"
     },
     {
      "n": 3,
-     "title": "Aula 02 - Testes de Software",
-     "kw": "teste de software"
+     "title": "Modelagem dimensional: fatos, dimensões, esquemas estrela e floco de neve, dimensões lentamente mutáveis e indicadores.",
+     "kw": "modelagem dimensional estrela floco de neve"
     },
     {
      "n": 4,
-     "title": "Aula 03 - Arquitetura de Software",
-     "kw": "arquitetura de software"
+     "title": "Banco de Dados [não explícito no edital, mas importante para entender as aulas seguintes]",
+     "kw": "banco de dados SGBD"
     },
     {
      "n": 5,
-     "title": "Aula 04 - SOA",
-     "kw": "SOA"
+     "title": "Modelagem conceitual, lógica e física; modelo entidade-relacionamento; entidades, atributos, relacionamentos, cardinalidade - Parte 1",
+     "kw": "modelo entidade relacionamento cardinalidade"
     },
     {
      "n": 6,
-     "title": "Aula 05 - Web Services e REST",
-     "kw": "REST"
+     "title": "Modelagem conceitual, lógica e física; integridade referencial - Parte 2",
+     "kw": "integridade referencial chave estrangeira"
     },
     {
      "n": 7,
-     "title": "Aula 06 - Padrões de Projeto",
-     "kw": "padrões de projeto"
+     "title": "Normalização e desnormalização.",
+     "kw": "normalização formas normais"
     },
     {
      "n": 8,
-     "title": "Aula 07 - Projeto de Interface",
-     "kw": "usabilidade"
-    }
-   ]
-  },
-  {
-   "id": "infra",
-   "name": "Infraestrutura (Redes/SO)",
-   "short": "Infraestrutura",
-   "cycle": "infra",
-   "mode": "teoria",
-   "color": "#38bdf8",
-   "yt": "aula concurso TI",
-   "pdfs": [
-    {
-     "n": 1,
-     "title": "Aula 00 - Conceitos Básicos e Tipos de Redes",
-     "kw": "topologia de rede"
-    },
-    {
-     "n": 2,
-     "title": "Aula 01 - Transmissão de Sinais",
-     "kw": "transmissão de dados"
-    },
-    {
-     "n": 3,
-     "title": "Aula 02 - Equipamentos de Rede, Modelo OSI e TCP-IP",
-     "kw": "modelo OSI"
-    },
-    {
-     "n": 4,
-     "title": "Aula 03 - Ethernet",
-     "kw": "Ethernet"
-    },
-    {
-     "n": 5,
-     "title": "Aula 04 - HTTP",
-     "kw": "HTTP"
-    },
-    {
-     "n": 6,
-     "title": "Aula 05 - LDAP e X.500",
-     "kw": "LDAP"
-    },
-    {
-     "n": 7,
-     "title": "Aula 06 - Gerenciamento de Rede",
-     "kw": "SNMP"
-    },
-    {
-     "n": 8,
-     "title": "Aula 00 - Linux",
-     "kw": "Linux"
+     "title": "SQL: DDL, DML, DQL e DCL; seleção, filtragem, agregação, junções - Parte 1",
+     "kw": "SQL DDL DML JOIN GROUP BY"
     },
     {
      "n": 9,
-     "title": "Aula 01 - Windows Server",
-     "kw": "Windows Server"
+     "title": "SQL: subconsultas, CTEs, operações de conjunto, funções de texto, data, conversão, agregação e janela; views, tabelas temporárias, procedimentos e funções - Parte 2",
+     "kw": "SQL CTE window functions views"
     },
     {
      "n": 10,
-     "title": "Aula 02 - Virtualização",
-     "kw": "virtualização"
+     "title": "Transações, propriedades ACID, concorrência, bloqueios, recuperação.",
+     "kw": "transações ACID concorrência banco de dados"
     },
     {
      "n": 11,
-     "title": "Aula 03 - Servidores Web Apache",
-     "kw": "Apache"
+     "title": "Índices e particionamento.",
+     "kw": "índices particionamento banco de dados"
     },
     {
      "n": 12,
-     "title": "Aula 15 - Cluster, Grid, Balanceamento de Carga e Computação em Nuvem",
-     "kw": "computação em nuvem"
+     "title": "Planos de execução e otimização de consultas.",
+     "kw": "otimização de consultas plano de execução SQL"
     },
     {
      "n": 13,
-     "title": "Aula 16 - RAID",
-     "kw": "RAID"
+     "title": "Bancos relacionais e não relacionais: documentos, chave-valor, colunar, grafos, séries temporais.",
+     "kw": "NoSQL bancos não relacionais"
+    },
+    {
+     "n": 14,
+     "title": "Bancos distribuídos.",
+     "kw": "banco de dados distribuído teorema CAP"
+    },
+    {
+     "n": 15,
+     "title": "Bancos em memória.",
+     "kw": "banco de dados em memória Redis"
     }
    ]
   },
   {
-   "id": "gestao",
-   "name": "Gestão em TI",
-   "short": "Gestão em TI",
-   "cycle": "dirgest",
+   "id": "estat",
+   "name": "Probabilidade, Estatística, Econometria e Inferência",
+   "short": "Estatística e Econometria",
+   "cycle": "estat",
    "mode": "teoria",
-   "color": "#f472b6",
-   "yt": "aula concurso TI",
-   "pdfs": [
-    {
-     "n": 1,
-     "title": "Aula Única - ITIL 4",
-     "kw": "ITIL"
-    }
-   ]
-  },
-  {
-   "id": "logica",
-   "name": "Lógica e Estatística",
-   "short": "Lógica e Estatística",
-   "cycle": "logica",
-   "mode": "questoes",
    "color": "#a78bfa",
-   "yt": "aula concurso",
+   "yt": "estatística probabilidade econometria concurso",
    "pdfs": [
     {
      "n": 1,
-     "title": "Aula 00 - Introdução às Proposições",
-     "kw": "proposição"
-    },
-    {
-     "n": 2,
-     "title": "Aula 01 - Equivalências Lógicas e Álgebra de Proposições",
-     "kw": "equivalência lógica"
-    },
-    {
-     "n": 3,
-     "title": "Aula 02 - Diagramas Lógicos e Proposições Quantificadas",
-     "kw": "quantificador"
-    },
-    {
-     "n": 4,
-     "title": "Aula 03 - Lógica de Primeira Ordem",
-     "kw": "lógica de primeira ordem"
-    },
-    {
-     "n": 5,
-     "title": "Aula 04 - Conectivos Lógicos e Argumentos Dedutivos",
-     "kw": "argumento válido"
-    },
-    {
-     "n": 6,
-     "title": "Aula 05 - Argumentos - Estrutura Básica e Classificação",
-     "kw": "argumento"
-    },
-    {
-     "n": 7,
-     "title": "Aula 06 - Introdução à Estatística",
+     "title": "Apresentação do LDI",
      "kw": "estatística descritiva"
     },
     {
+     "n": 2,
+     "title": "Apresentação de Dados",
+     "kw": "distribuição de frequências gráficos estatística"
+    },
+    {
+     "n": 3,
+     "title": "Médias",
+     "kw": "média aritmética ponderada geométrica"
+    },
+    {
+     "n": 4,
+     "title": "Medidas Separatrizes ou Quantis",
+     "kw": "mediana quartis percentis boxplot"
+    },
+    {
+     "n": 5,
+     "title": "Moda",
+     "kw": "moda estatística"
+    },
+    {
+     "n": 6,
+     "title": "Medidas de Dispersão",
+     "kw": "variância desvio padrão coeficiente de variação"
+    },
+    {
+     "n": 7,
+     "title": "Assimetria e Curtose",
+     "kw": "assimetria curtose estatística"
+    },
+    {
      "n": 8,
-     "title": "Aula 07 - Medidas de Posição e Médias",
-     "kw": "média aritmética"
+     "title": "Análise Combinatória",
+     "kw": "análise combinatória arranjo combinação permutação"
     },
     {
      "n": 9,
-     "title": "Aula 08 - Mediana, Quartis e Box Plot",
-     "kw": "mediana"
+     "title": "Probabilidade",
+     "kw": "probabilidade condicional teorema de Bayes"
     },
     {
      "n": 10,
-     "title": "Aula 09 - Moda",
-     "kw": "moda"
+     "title": "Variáveis Discretas",
+     "kw": "variável aleatória discreta esperança"
     },
     {
      "n": 11,
-     "title": "Aula 10 - Medidas de Dispersão",
-     "kw": "desvio padrão"
+     "title": "Distribuição de Bernoulli; Distribuição Binomial; Distribuição de Poisson",
+     "kw": "distribuição binomial Poisson Bernoulli"
     },
     {
      "n": 12,
-     "title": "Aula 11 - Análise Combinatória",
-     "kw": "análise combinatória"
+     "title": "Variáveis Contínuas",
+     "kw": "variável aleatória contínua densidade"
     },
     {
      "n": 13,
-     "title": "Aula 12 - Probabilidade",
-     "kw": "probabilidade"
+     "title": "Distribuição Normal; Soma de Variáveis e o Teorema Central do Limite; Distribuição Qui-quadrado; Distribuição de t-Student; Distribuição de Pareto",
+     "kw": "distribuição normal teorema central do limite qui-quadrado"
     },
     {
      "n": 14,
-     "title": "Aula 13 - Variáveis Aleatórias Discretas",
-     "kw": "variável aleatória discreta"
+     "title": "Amostragem",
+     "kw": "amostragem probabilística estratificada"
     },
     {
      "n": 15,
-     "title": "Aula 14 - Distribuições Discretas de Probabilidade",
-     "kw": "distribuição binomial"
+     "title": "Estimação Pontual e Intervalar",
+     "kw": "intervalo de confiança estimação pontual"
     },
     {
      "n": 16,
-     "title": "Aula 15 - Variáveis Aleatórias Contínuas",
-     "kw": "variável aleatória contínua"
+     "title": "Testes de Hipóteses",
+     "kw": "teste de hipóteses p-valor erro tipo I"
     },
     {
      "n": 17,
-     "title": "Aula 16 - Distribuições Contínuas de Probabilidade",
-     "kw": "distribuição normal"
+     "title": "Correlação e Regressão Linear Simples",
+     "kw": "correlação regressão linear simples"
+    },
+    {
+     "n": 18,
+     "title": "Regressão Linear Múltipla e Regressão Logística",
+     "kw": "regressão linear múltipla regressão logística econometria"
+    },
+    {
+     "n": 19,
+     "title": "Séries Temporais",
+     "kw": "séries temporais ARIMA estacionariedade"
+    },
+    {
+     "n": 20,
+     "title": "Análise Bidimensional",
+     "kw": "covariância tabela de contingência estatística"
     }
    ]
   },
   {
-   "id": "diradm",
-   "name": "Direito Administrativo",
-   "short": "Dir. Administrativo",
-   "cycle": "dirgest",
+   "id": "engdados",
+   "name": "Engenharia, Integração e Processamento de Dados",
+   "short": "Engenharia de Dados",
+   "cycle": "engdados",
    "mode": "teoria",
-   "color": "#fb7185",
-   "yt": "direito administrativo aula",
+   "color": "#38bdf8",
+   "yt": "engenharia de dados big data concurso",
    "pdfs": [
     {
      "n": 1,
-     "title": "Aula 00 - Regime Jurídico Administrativo e Princípios",
-     "kw": "princípios da administração pública"
+     "title": "Processamento distribuído e Big Data: volume, variedade e velocidade.",
+     "kw": "Big Data processamento distribuído"
     },
     {
      "n": 2,
-     "title": "Aula 01 - Organização Administrativa (Parte 1) - Administração Direta, Indireta e Autarquias",
-     "kw": "administração indireta"
+     "title": "Noções de Hadoop, HDFS, MapReduce, YARN e Hive.",
+     "kw": "Hadoop HDFS MapReduce Hive"
     },
     {
      "n": 3,
-     "title": "Aula 02 - Organização Administrativa (Parte 2) - Empresas Públicas, SEM e Fundações",
-     "kw": "sociedade de economia mista"
+     "title": "Apache Spark, RDD, DataFrame, Spark SQL, particionamento, shuffle e avaliação preguiçosa.",
+     "kw": "Apache Spark RDD DataFrame"
     },
     {
      "n": 4,
-     "title": "Aula 03 - Poderes Administrativos",
-     "kw": "poder de polícia"
+     "title": "ETL e ELT; extração, transformação, carga, validação, reconciliação e captura de alterações.",
+     "kw": "ETL ELT CDC captura de alterações"
     },
     {
      "n": 5,
-     "title": "Aula 04 - Atos Administrativos",
-     "kw": "atos administrativos"
+     "title": "Pipelines em lote, tempo real e streaming; orquestração, agendamento e dependências, inclusive conceitos de Apache Airflow.",
+     "kw": "Apache Airflow pipeline streaming"
     },
     {
      "n": 6,
-     "title": "Aula 05 - Serviços Públicos",
-     "kw": "serviços públicos"
+     "title": "Formatos CSV, JSON, XML e Parquet.",
+     "kw": "Parquet JSON XML CSV"
     },
     {
      "n": 7,
-     "title": "Aula 06 - Agentes Públicos",
-     "kw": "agentes públicos"
+     "title": "Integração por arquivos, APIs REST, mensageria e eventos.",
+     "kw": "API REST mensageria arquitetura orientada a eventos"
     },
     {
      "n": 8,
-     "title": "Aula 07 - Lei 8.112-1990 (Parte 1)",
-     "kw": "Lei nº 8.112"
+     "title": "Filas, tópicos, publicação e assinatura; conceitos de Apache Kafka.",
+     "kw": "Apache Kafka filas tópicos pub sub"
     },
     {
      "n": 9,
-     "title": "Aula 08 - Lei 8.112-1990 (Parte 2)",
-     "kw": "8.112"
+     "title": "Observabilidade de pipelines: logs, métricas, alertas e rastreamento; DataOps e operação segura em escala.",
+     "kw": "DataOps observabilidade pipelines"
     },
     {
      "n": 10,
-     "title": "Aula 09 - Lei 8.112-1990 (Parte 3) - Regime Disciplinar, PAD e Seguridade",
-     "kw": "processo administrativo disciplinar"
+     "title": "Idempotência, repetição, recuperação, escalabilidade, disponibilidade e resiliência.",
+     "kw": "escalabilidade disponibilidade resiliência sistemas distribuídos"
     },
     {
      "n": 11,
-     "title": "Aula 10 - Improbidade Administrativa",
-     "kw": "improbidade administrativa"
+     "title": "Computação em nuvem: modelos de serviço e implantação, armazenamento, bancos e serviços analíticos gerenciados, serverless, elasticidade, custos, continuidade, portabilidade e conformidade.",
+     "kw": "computação em nuvem IaaS PaaS SaaS serverless"
+    }
+   ]
+  },
+  {
+   "id": "ml",
+   "name": "Aprendizado de Máquina, Ciência de Dados e Inteligência Artificial",
+   "short": "ML, Ciência de Dados e IA",
+   "cycle": "ml",
+   "mode": "teoria",
+   "color": "#34d399",
+   "yt": "machine learning ciência de dados inteligência artificial concurso",
+   "pdfs": [
+    {
+     "n": 1,
+     "title": "Fundamentos de inteligência artificial.",
+     "kw": "inteligência artificial fundamentos"
+    },
+    {
+     "n": 2,
+     "title": "Agentes de IA, uso de ferramentas, memória, planejamento, orquestração e sistemas multiagentes.",
+     "kw": "agentes inteligentes sistemas multiagentes IA"
+    },
+    {
+     "n": 3,
+     "title": "Aprendizado supervisionado, não supervisionado, semissupervisionado e noções de aprendizado por reforço; problemas de classificação, regressão, agrupamento, recomendação e detecção de anomalias.",
+     "kw": "aprendizado supervisionado não supervisionado reforço"
+    },
+    {
+     "n": 4,
+     "title": "Treinamento, validação e teste; validação cruzada; ajuste de hiperparâmetros; sobreajuste, subajuste e compromisso viés-variância.",
+     "kw": "overfitting validação cruzada viés variância"
+    },
+    {
+     "n": 5,
+     "title": "Modelos: regressão linear e logística, k-NN, naive Bayes, SVM, árvores de decisão.",
+     "kw": "SVM k-NN Naive Bayes árvore de decisão"
+    },
+    {
+     "n": 6,
+     "title": "Modelos: k-means, agrupamento hierárquico e DBSCAN; PCA.",
+     "kw": "k-means DBSCAN PCA agrupamento"
+    },
+    {
+     "n": 7,
+     "title": "Redes neurais e aprendizado profundo; backpropagation, funções de ativação, CNN e RNN; noções de PyTorch. IA multimodal e modelos de difusão em nível conceitual.",
+     "kw": "redes neurais deep learning backpropagation CNN RNN"
+    },
+    {
+     "n": 8,
+     "title": "Preparação e divisão de dados; engenharia, seleção e redução de atributos; codificação, normalização e padronização; prevenção de vazamento de dados.",
+     "kw": "engenharia de atributos feature selection data leakage"
+    },
+    {
+     "n": 9,
+     "title": "Métricas de classificação, regressão e agrupamento: matriz de confusão, acurácia, precisão, revocação, especificidade, F1, ROC-AUC, curva precisão-revocação e RMSE; desbalanceamento de classes.",
+     "kw": "matriz de confusão precisão revocação F1 ROC AUC"
+    },
+    {
+     "n": 10,
+     "title": "Modelos: random forest, gradient boosting, XGBoost e LightGBM; regularização L1 e L2.",
+     "kw": "random forest gradient boosting XGBoost regularização L1 L2"
+    },
+    {
+     "n": 11,
+     "title": "Processamento de linguagem natural: tokenização, bag of words, TF-IDF, classificação de texto e reconhecimento de entidades; arquitetura Transformer e mecanismo de atenção. Modelos de linguagem de grande porte, pré-treinamento, fine-tuning e…",
+     "kw": "processamento linguagem natural TF-IDF Transformer LLM"
     },
     {
      "n": 12,
-     "title": "Aula 11 - Lei de Acesso à Informação e Conflito de Interesses",
-     "kw": "Lei de Acesso à Informação"
+     "title": "Interpretabilidade e explicabilidade, inclusive importância de atributos e SHAP; robustez, estabilidade, generalização e mitigação de vieses. Ciclo de vida de modelos: rastreamento de experimentos, versionamento, implantação, monitoramento, drift…",
+     "kw": "MLOps explicabilidade SHAP data drift"
     },
     {
      "n": 13,
-     "title": "Aula 12 - LGPD (Lei 13.709-2018)",
-     "kw": "LGPD"
+     "title": "Alucinações, erros factuais, vieses, injeção de prompts, vazamento de dados, guardrails, supervisão humana, rastreabilidade e verificação independente de resultados e códigos sugeridos por IA.",
+     "kw": "IA generativa alucinação prompt injection guardrails"
+    }
+   ]
+  },
+  {
+   "id": "prog",
+   "name": "Programação e Engenharia de Software Aplicada a Dados",
+   "short": "Programação e Eng. SW",
+   "cycle": "prog",
+   "mode": "teoria",
+   "color": "#2dd4bf",
+   "yt": "programação python R engenharia de software dados concurso",
+   "pdfs": [
+    {
+     "n": 1,
+     "title": "Lógica de programação.",
+     "kw": "lógica de programação"
+    },
+    {
+     "n": 2,
+     "title": "Algoritmos e complexidade; busca, ordenação e hashing.",
+     "kw": "algoritmos complexidade ordenação hashing"
+    },
+    {
+     "n": 3,
+     "title": "Tipos e estruturas de dados.",
+     "kw": "estruturas de dados pilha fila árvore grafo"
+    },
+    {
+     "n": 4,
+     "title": "Funções, módulos, pacotes, orientação a objetos. Programação funcional.",
+     "kw": "orientação a objetos programação funcional"
+    },
+    {
+     "n": 5,
+     "title": "Python aplicado à coleta, preparação, exploração, análise e modelagem de dados; leitura e gravação de arquivos; consumo de APIs; automação, tratamento de exceções, depuração e otimização.",
+     "kw": "Python ciência de dados"
+    },
+    {
+     "n": 6,
+     "title": "NumPy, pandas, SciPy, statsmodels e scikit-learn.",
+     "kw": "pandas NumPy scikit-learn Python"
+    },
+    {
+     "n": 7,
+     "title": "Programação em R aplicada à coleta, preparação, exploração, análise e modelagem de dados; tidyverse (dplyr, tidyr, readr e purrr), data.table, ggplot2, Shiny, caret, tidymodels, forecast, survival e mlr3; leitura e gravação de arquivos; consumo de…",
+     "kw": "linguagem R tidyverse dplyr ggplot2"
+    },
+    {
+     "n": 8,
+     "title": "Controle de versão com Git: repositórios, commits, branches, merges, pull requests, code review e resolução de conflitos; organização e documentação de projetos.",
+     "kw": "Git controle de versão branches merge"
+    },
+    {
+     "n": 9,
+     "title": "Testes unitários, de integração, regressão e qualidade de dados.",
+     "kw": "testes de software unitário integração regressão"
+    },
+    {
+     "n": 10,
+     "title": "Ambientes virtuais, dependências, notebooks e scripts; reprodutibilidade.",
+     "kw": "ambientes virtuais Python Jupyter reprodutibilidade"
+    },
+    {
+     "n": 11,
+     "title": "Noções de integração e entrega contínuas.",
+     "kw": "CI CD integração contínua entrega contínua DevOps"
+    },
+    {
+     "n": 12,
+     "title": "Contêineres Docker e orquestração com Kubernetes.",
+     "kw": "Docker Kubernetes contêineres"
+    }
+   ]
+  },
+  {
+   "id": "bi",
+   "name": "Análise, Inteligência de Negócios e Visualização de Dados",
+   "short": "Análise, BI e Visualização",
+   "cycle": "bi",
+   "mode": "teoria",
+   "color": "#fb923c",
+   "yt": "business intelligence power BI visualização de dados concurso",
+   "pdfs": [
+    {
+     "n": 1,
+     "title": "Tratamento de valores ausentes, extremos, inválidos e duplicados; normalização e padronização.",
+     "kw": "tratamento de dados outliers normalização padronização"
+    },
+    {
+     "n": 2,
+     "title": "Análise exploratória: distribuições, relações, padrões, tendências, segmentações, anomalias e análise temporal; formulação e verificação de hipóteses analíticas. Princípios de percepção e representação visual; seleção de gráficos, escalas, eixos…",
+     "kw": "análise exploratória visualização de dados gráficos"
+    },
+    {
+     "n": 3,
+     "title": "Storytelling com dados; comunicação de resultados, riscos, limitações e incertezas para públicos técnicos e executivos; avaliação crítica de estudos, painéis e produtos analíticos.",
+     "kw": "storytelling com dados dashboards"
+    },
+    {
+     "n": 4,
+     "title": "Construção e validação de indicadores e KPIs de resultado, processo, risco, eficácia, eficiência e efetividade.",
+     "kw": "indicadores KPI eficácia eficiência efetividade"
+    },
+    {
+     "n": 5,
+     "title": "Business Intelligence e Power BI: modelagem, relacionamentos, medidas e DAX; painéis operacionais, táticos, executivos e estratégicos; interatividade, filtros e detalhamento.",
+     "kw": "Business Intelligence Power BI DAX"
+    }
+   ]
+  },
+  {
+   "id": "govseg",
+   "name": "Qualidade, Governança, Privacidade, Segurança, Ética e IA Responsável",
+   "short": "Governança, Segurança e IA",
+   "cycle": "govseg",
+   "mode": "teoria",
+   "color": "#f43f5e",
+   "yt": "governança de dados LGPD segurança da informação concurso",
+   "pdfs": [
+    {
+     "n": 1,
+     "title": "Dimensões da qualidade: exatidão ou acurácia, completude, consistência, validade, unicidade, integridade, atualidade e tempestividade; perfilamento, regras, indicadores e monitoramento. Princípios, estruturas e modelos operacionais de governança…",
+     "kw": "qualidade de dados DAMA DMBOK governança"
+    },
+    {
+     "n": 2,
+     "title": "Limpeza, padronização, enriquecimento, reconciliação.",
+     "kw": "limpeza padronização qualidade de dados"
+    },
+    {
+     "n": 3,
+     "title": "Detecção de anomalias, causa-raiz, gestão de incidentes, controles e trilhas de auditoria; qualidade aplicada a modelos analíticos e de IA.",
+     "kw": "trilha de auditoria gestão de incidentes"
+    },
+    {
+     "n": 4,
+     "title": "Governança de IA",
+     "kw": "governança inteligência artificial ética IA"
+    },
+    {
+     "n": 5,
+     "title": "Normas Técnicas de IA",
+     "kw": "ISO 42001 normas inteligência artificial"
+    },
+    {
+     "n": 6,
+     "title": "Lei nº 13.709/2018, Lei Geral de Proteção de Dados Pessoais: princípios, bases legais, direitos dos titulares, agentes de tratamento, encarregado, compartilhamento, registro de operações, incidentes e responsabilização.",
+     "kw": "LGPD Lei 13.709"
+    },
+    {
+     "n": 7,
+     "title": "Privacidade desde a concepção e por padrão; necessidade, adequação e minimização; anonimização, pseudonimização, mascaramento e tokenização; proteção em análises, modelos e ambientes de teste.",
+     "kw": "privacy by design anonimização pseudonimização"
+    },
+    {
+     "n": 8,
+     "title": "Confidencialidade, integridade, disponibilidade, autenticidade e não repúdio; classificação da informação. Gestão de identidades e acessos; RBAC, ABAC, privilégio mínimo e segregação de funções.",
+     "kw": "confidencialidade integridade disponibilidade RBAC controle de acesso"
+    },
+    {
+     "n": 9,
+     "title": "Criptografia, gestão de chaves e segredos.",
+     "kw": "criptografia simétrica assimétrica assinatura digital"
+    },
+    {
+     "n": 10,
+     "title": "Cópias de segurança, continuidade e resposta a incidentes.",
+     "kw": "backup continuidade de negócios resposta a incidentes"
+    },
+    {
+     "n": 11,
+     "title": "Segurança de APIs, bancos, pipelines, nuvem, repositórios e cadeia de suprimentos; noções de Zero Trust.",
+     "kw": "Zero Trust segurança nuvem APIs"
+    },
+    {
+     "n": 12,
+     "title": "ISO/IEC 27001 e 27002.",
+     "kw": "ISO 27001 ISO 27002"
+    }
+   ]
+  },
+  {
+   "id": "decisao",
+   "name": "Inteligência de Decisão",
+   "short": "Inteligência de Decisão",
+   "cycle": "decset",
+   "mode": "teoria",
+   "color": "#ec4899",
+   "yt": "tomada de decisão análise de cenários dados concurso",
+   "pdfs": [
+    {
+     "n": 1,
+     "title": "Inteligência de decisão, setor público e contexto institucional. Definição, estruturação e decomposição de problemas; tradução de necessidades de negócio em perguntas analíticas; hipóteses, premissas, restrições e incertezas. Análise de cenários…",
+     "kw": "tomada de decisão análise de cenários gestão de riscos"
+    }
+   ]
+  },
+  {
+   "id": "setpub",
+   "name": "Setor Público e Contexto Institucional",
+   "short": "Setor Público",
+   "cycle": "decset",
+   "mode": "teoria",
+   "color": "#f472b6",
+   "yt": "administração pública políticas públicas governança FGV",
+   "pdfs": [
+    {
+     "n": 1,
+     "title": "Apresentação do Curso",
+     "kw": "administração pública"
+    },
+    {
+     "n": 2,
+     "title": "Planejamento (Parte I)",
+     "kw": "planejamento estratégico setor público"
+    },
+    {
+     "n": 3,
+     "title": "Planejamento - Ferramentas estratégicas",
+     "kw": "BSC SWOT matriz GUT planejamento estratégico"
+    },
+    {
+     "n": 4,
+     "title": "Controle. Indicadores",
+     "kw": "indicadores de desempenho administração pública"
+    },
+    {
+     "n": 5,
+     "title": "Gestão de Processos",
+     "kw": "gestão de processos BPMN"
+    },
+    {
+     "n": 6,
+     "title": "Gestão de Projetos",
+     "kw": "gestão de projetos PMBOK"
+    },
+    {
+     "n": 7,
+     "title": "Governabilidade. Governança. Accountability",
+     "kw": "governança governabilidade accountability"
+    },
+    {
+     "n": 8,
+     "title": "Transparência",
+     "kw": "transparência pública Lei de Acesso à Informação"
+    },
+    {
+     "n": 9,
+     "title": "Governo Eletrônico",
+     "kw": "governo eletrônico governo digital"
+    },
+    {
+     "n": 10,
+     "title": "Gestão por Resultados",
+     "kw": "gestão por resultados administração pública"
+    },
+    {
+     "n": 11,
+     "title": "Empreendedorismo Governamental",
+     "kw": "empreendedorismo governamental inovação setor público"
+    },
+    {
+     "n": 12,
+     "title": "Políticas Públicas",
+     "kw": "ciclo de políticas públicas"
+    },
+    {
+     "n": 13,
+     "title": "Políticas Públicas no Estado Brasileiro Contemporâneo",
+     "kw": "políticas públicas Brasil"
     },
     {
      "n": 14,
-     "title": "Aula 13 - Decreto 1.171-94 - Código de Ética do Servidor",
-     "kw": "Decreto nº 1.171"
-    },
-    {
-     "n": 15,
-     "title": "Aula 14 - Código de Conduta da Alta Administração",
-     "kw": "Código de Conduta da Alta Administração"
-    },
-    {
-     "n": 16,
-     "title": "Aula 15 - Legislação - Decreto 1.171",
-     "kw": "1.171/1994"
+     "title": "Políticas Públicas - Federalismo, Descentralização, Sistemas e Arranjos",
+     "kw": "federalismo descentralização políticas públicas"
     }
    ]
   },
   {
-   "id": "econ",
-   "name": "Micro e Macroeconomia",
-   "short": "Economia",
-   "cycle": "econ",
-   "mode": "teoria",
-   "color": "#fbbf24",
-   "yt": "economia aula concurso",
-   "pdfs": [
-    {
-     "n": 1,
-     "title": "Aula 00 - Conceitos Fundamentais de Economia",
-     "kw": "custo de oportunidade"
-    },
-    {
-     "n": 2,
-     "title": "Aula 01 - Elasticidade",
-     "kw": "elasticidade"
-    },
-    {
-     "n": 3,
-     "title": "Aula 02 - Teoria do Consumidor",
-     "kw": "teoria do consumidor"
-    },
-    {
-     "n": 4,
-     "title": "Aula 03 - Macroeconomia e Contas Nacionais",
-     "kw": "contas nacionais"
-    },
-    {
-     "n": 5,
-     "title": "Aula 04 - Moeda",
-     "kw": "oferta de moeda"
-    },
-    {
-     "n": 6,
-     "title": "Aula 05 - Balanço de Pagamentos",
-     "kw": "balanço de pagamentos"
-    }
-   ]
-  },
-  {
-   "id": "dev",
-   "name": "Desenvolvimento de Software",
-   "short": "Dev. Software",
-   "cycle": "dev",
-   "mode": "teoria",
-   "color": "#2dd4bf",
-   "yt": "aula concurso TI",
-   "pdfs": [
-    {
-     "n": 1,
-     "title": "Aula 00 - Lógica de Programação",
-     "kw": "algoritmo"
-    },
-    {
-     "n": 2,
-     "title": "Aula 01 - Java",
-     "kw": "Java"
-    },
-    {
-     "n": 3,
-     "title": "Aula 02 - Java EE",
-     "kw": "Java EE"
-    },
-    {
-     "n": 4,
-     "title": "Aula 03 - Python",
-     "kw": "Python"
-    },
-    {
-     "n": 5,
-     "title": "Aula 04 - Controle de Versão e Git",
-     "kw": "Git"
-    },
-    {
-     "n": 6,
-     "title": "Aula 05 - DevOps e Puppet",
-     "kw": "DevOps"
-    },
-    {
-     "n": 7,
-     "title": "Aula 06 - Docker e Kubernetes",
-     "kw": "Kubernetes"
-    },
-    {
-     "n": 8,
-     "title": "Aula 07 - Elasticsearch",
-     "kw": "Elasticsearch"
-    },
-    {
-     "n": 9,
-     "title": "Aula 08 - Aviso Importante (somente em videoaula)",
-     "kw": null
-    },
-    {
-     "n": 10,
-     "title": "Aula 09 - Arquitetura de Software, MASA e API Gateway (somente em videoaula)",
-     "kw": "API Gateway"
-    },
-    {
-     "n": 11,
-     "title": "Aula 10 - ActiveMQ",
-     "kw": "mensageria"
-    },
-    {
-     "n": 12,
-     "title": "Aula 11 - Blockchain",
-     "kw": "blockchain"
-    }
-   ]
-  },
-  {
-   "id": "bd",
-   "name": "Banco de Dados e Ciência de Dados",
-   "short": "BD e Ciência de Dados",
-   "cycle": "bd",
+   "id": "ingles",
+   "name": "Língua Inglesa",
+   "short": "Inglês",
+   "cycle": "ingles",
    "mode": "teoria",
    "color": "#60a5fa",
-   "yt": "aula concurso TI",
+   "yt": "inglês FGV concurso interpretação de texto",
    "pdfs": [
     {
      "n": 1,
-     "title": "Aula 00 - Conceitos Básicos de Banco de Dados",
-     "kw": "SGBD"
+     "title": "Noções Iniciais de Inglês",
+     "kw": "inglês interpretação de texto FGV"
     },
     {
      "n": 2,
-     "title": "Aula 01 - Modelagem Conceitual e Modelo Entidade-Relacionamento",
-     "kw": "entidade-relacionamento"
+     "title": "Formação de Frases, Substantivos, Artigos, Pronomes e Preposições - FGV",
+     "kw": "inglês pronomes preposições"
     },
     {
      "n": 3,
-     "title": "Aula 02 - SGBDs Relacionais, Restrições de Integridade e Álgebra Relacional",
-     "kw": "álgebra relacional"
+     "title": "Conjunções, Adjetivos, Advérbios, Prefixos e Sufixos - FGV",
+     "kw": "inglês conjunções conectivos"
     },
     {
      "n": 4,
-     "title": "Aula 03 - SQL (DDL e DML)",
-     "kw": "SQL"
+     "title": "Verbos Frasais, Auxiliares e Modais - FGV",
+     "kw": "inglês phrasal verbs modal verbs"
     },
     {
      "n": 5,
-     "title": "Aula 04 - BI, Data Warehouse e Modelagem Dimensional",
-     "kw": "data warehouse"
+     "title": "Presente, Passado e Futuro Simples - FGV",
+     "kw": "inglês tempos verbais"
     },
     {
      "n": 6,
-     "title": "Aula 05 - Aprendizado Supervisionado",
-     "kw": "aprendizado supervisionado"
+     "title": "Tempos Verbais Avançados - FGV",
+     "kw": "inglês present perfect voz passiva"
     },
     {
      "n": 7,
-     "title": "Aula 06 - Aprendizado Não Supervisionado",
-     "kw": "clusterização"
+     "title": "Idiomas, Discursos, Numerais, Marcadores, Questions-Tags",
+     "kw": "inglês expressões idiomáticas discurso indireto"
     },
     {
      "n": 8,
-     "title": "Aula 07 - Visão Computacional, Redes Neurais e Deep Learning",
-     "kw": "redes neurais"
-    },
-    {
-     "n": 9,
-     "title": "Aula 08 - Machine Learning Aplicado e PLN",
-     "kw": "processamento de linguagem natural"
-    },
-    {
-     "n": 10,
-     "title": "Aula 09 - Big Data, NoSQL e Hadoop",
-     "kw": "NoSQL"
-    },
-    {
-     "n": 11,
-     "title": "Aula 10 - DMBOK e Qualidade de Dados",
-     "kw": "DMBOK"
-    },
-    {
-     "n": 12,
-     "title": "Aula 11 - MLOps",
-     "kw": "MLOps"
-    },
-    {
-     "n": 13,
-     "title": "Aula 12 - IA Responsável",
-     "kw": "inteligência artificial"
+     "title": "Questões Comentadas FGV",
+     "kw": "língua inglesa FGV"
     }
    ]
   },
   {
-   "id": "seg",
-   "name": "Segurança da Informação",
-   "short": "Segurança",
-   "cycle": "seg",
+   "id": "legis",
+   "name": "Legislação",
+   "short": "Legislação",
+   "cycle": "legetica",
    "mode": "teoria",
-   "color": "#f97316",
-   "yt": "segurança da informação aula",
+   "color": "#fb7185",
+   "yt": "direito administrativo FGV concurso",
    "pdfs": [
     {
      "n": 1,
-     "title": "Aula 07 - Princípios de Segurança",
-     "kw": "segurança da informação"
+     "title": "1. Responsabilidade e Regime Funcional do Servidor Público: 2.1 Deveres e vedações. 2.2 Responsabilização administrativa, civil e penal. 2.3 Processo administrativo disciplinar e sanções. 5.3. Lei no 8.112/1990 e suas alterações [...]",
+     "kw": "Lei 8.112 regime disciplinar PAD"
     },
     {
      "n": 2,
-     "title": "Aula 08 - Firewall e Proxy",
-     "kw": "firewall"
+     "title": "3. Improbidade Administrativa: 3.1 Atos de improbidade administrativa. 3.2 Responsabilização por atos de improbidade. 3.3 Aplicação da legislação em situações concretas. 5. Legislação: 5.1 Lei no 8.429/1992 e suas alterações [...]",
+     "kw": "improbidade administrativa Lei 8.429"
     },
     {
      "n": 3,
-     "title": "Aula 09 - SSL e TLS",
-     "kw": "TLS"
+     "title": "4. Responsabilização de Pessoas Jurídicas por Atos Contra a Administração Pública: 4.1 Responsabilidade objetiva. 4.2 Atos lesivos contra a Administração Pública. 4.3 Acordo de leniência e programas de integridade. 5.2 Lei no 12.846/2013 [...]",
+     "kw": "Lei Anticorrupção Lei 12.846 acordo de leniência"
+    }
+   ]
+  },
+  {
+   "id": "etica",
+   "name": "Ética",
+   "short": "Ética",
+   "cycle": "legetica",
+   "mode": "teoria",
+   "color": "#e879f9",
+   "yt": "ética no serviço público FGV concurso",
+   "pdfs": [
+    {
+     "n": 1,
+     "title": "Apresentação - Ética",
+     "kw": "ética no serviço público"
     },
     {
-     "n": 4,
-     "title": "Aula 10 - Ataques a Redes de Computadores",
-     "kw": "negação de serviço"
+     "n": 2,
+     "title": "Ética, moral, princípios, valores e a lei",
+     "kw": "ética moral princípios valores"
     },
     {
-     "n": 5,
-     "title": "Aula 11 - ISO 27017, NIST, MITRE ATT&CK (somente em PDF)",
-     "kw": "NIST"
-    },
-    {
-     "n": 6,
-     "title": "Aula 12 - CIS Controls 8",
-     "kw": "CIS Controls"
-    },
-    {
-     "n": 7,
-     "title": "Aula 13 - Criptografia",
-     "kw": "criptografia"
-    },
-    {
-     "n": 8,
-     "title": "Aula 14 - Assinatura Digital",
-     "kw": "assinatura digital"
-    },
-    {
-     "n": 9,
-     "title": "Aula 17 - Plano de Continuidade de Negócio e ISO 22313",
-     "kw": "continuidade de negócios"
+     "n": 3,
+     "title": "Ética no Serviço Público",
+     "kw": "Decreto 1.171 código de ética servidor público"
     }
    ]
   }
@@ -581,31 +724,23 @@
    "minutes": 60
   },
   {
-   "subject": "engsw",
-   "minutes": 60
-  },
-  {
-   "subject": "infra",
-   "minutes": 120
-  },
-  {
-   "subject": "port",
-   "minutes": 60
-  },
-  {
-   "subject": "bd",
+   "subject": "dados",
    "minutes": 90
   },
   {
-   "subject": "logica",
+   "subject": "estat",
    "minutes": 120
   },
   {
-   "subject": "port",
+   "subject": "rlm",
    "minutes": 60
   },
   {
-   "subject": "dev",
+   "subject": "ml",
+   "minutes": 90
+  },
+  {
+   "subject": "engdados",
    "minutes": 90
   },
   {
@@ -613,56 +748,67 @@
    "minutes": 60
   },
   {
-   "subject": "econ",
+   "subject": "prog",
+   "minutes": 90
+  },
+  {
+   "subject": "ingles",
+   "minutes": 90
+  },
+  {
+   "subject": "estat",
    "minutes": 120
   },
   {
-   "subject": "infra",
-   "minutes": 120
+   "subject": "govseg",
+   "minutes": 90
+  },
+  {
+   "subject": "rlm",
+   "minutes": 60
+  },
+  {
+   "subject": "dados",
+   "minutes": 90
+  },
+  {
+   "subject": "decset",
+   "minutes": 90
   },
   {
    "subject": "port",
    "minutes": 60
   },
   {
-   "subject": "bd",
+   "subject": "ml",
    "minutes": 90
   },
   {
-   "subject": "engsw",
-   "minutes": 60
-  },
-  {
-   "subject": "port",
-   "minutes": 60
-  },
-  {
-   "subject": "seg",
-   "minutes": 120
-  },
-  {
-   "subject": "dev",
-   "minutes": 60
-  },
-  {
-   "subject": "bd",
+   "subject": "legetica",
    "minutes": 90
   },
   {
-   "subject": "dirgest",
+   "subject": "engdados",
+   "minutes": 60
+  },
+  {
+   "subject": "bi",
    "minutes": 60
   }
  ],
  "weights": {
-  "port": 25,
-  "engsw": 12,
-  "dev": 12,
-  "bd": 18,
-  "infra": 17,
-  "logica": 10,
-  "econ": 10,
-  "seg": 7,
-  "dirgest": 9
+  "port": 10,
+  "ingles": 8,
+  "rlm": 6,
+  "legetica": 6,
+  "dados": 10,
+  "estat": 10,
+  "engdados": 8,
+  "ml": 8,
+  "prog": 6,
+  "bi": 6,
+  "govseg": 6,
+  "decset": 6
  },
  "provas": [
   {
@@ -1166,149 +1312,648 @@
    "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+C%C3%A2mara+do+Recife+2014+FGV+portugu%C3%AAs"
   }
  ],
+ "provasRlm": [
+  {
+   "n": 1,
+   "name": "DATAPREV 2026 - Inteligência da Informação",
+   "range": "25 a 29",
+   "qtd": 5,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista-de-tecnologia-da-informacao-inteligencia-da-informacao-cns004-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/18.11-gabarito-definitivo_ajustado.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+DATAPREV+2026+-+Intelig%C3%AAncia+da+Informa%C3%A7%C3%A3o+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 2,
+   "name": "NAV Brasil 2026 - Analista de Tecnologia",
+   "range": "21 a 30",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/cns308-analista-de-tecnologia-cns308-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/navbrasil26",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+NAV+Brasil+2026+-+Analista+de+Tecnologia+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 3,
+   "name": "TCE-SC 2026 - Auditor Fiscal (Computação)",
+   "range": "16 a 19",
+   "qtd": 4,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/cns003-auditor-fiscal-de-controle-externo-ciencias-da-computacao-sistemas-de-informacao-engenharia-de-computacao-e-engenharia-de-software-cns003-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/tcesc26",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TCE-SC+2026+-+Auditor+Fiscal+%28Computa%C3%A7%C3%A3o%29+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 4,
+   "name": "MPE-ES 2026 - Analista de Sistemas",
+   "range": "11 a 15",
+   "qtd": 5,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/agente-especializado-analista-de-sistemas-cns204-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabarito-definitivo-mpes-servidor-31082026.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+MPE-ES+2026+-+Analista+de+Sistemas+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 5,
+   "name": "SES-TO 2026 - Tecnólogo em TI",
+   "range": "11 a 18",
+   "qtd": 8,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/tecnologo-em-tecnologia-da-informacao-cns122-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabarito-definitivo-ses-to.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+SES-TO+2026+-+Tecn%C3%B3logo+em+TI+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 6,
+   "name": "MPRJ 2025 - Analista TI",
+   "range": "31 a 40",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista-do-ministerio-publico-area-administrativa-tecnologia-da-informacaocns102-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabaritodefinitivo09.09_mprjanalista.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+MPRJ+2025+-+Analista+TI+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 7,
+   "name": "ALE-AM 2025 - Analista de Redes",
+   "range": "21 a 40",
+   "qtd": 20,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista-legislativo-analista-de-redes-de-comunicacao-de-dados-cns302-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabarito-definitivo-ale-am.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+ALE-AM+2025+-+Analista+de+Redes+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 8,
+   "name": "DATAPREV 2024 - Inteligência da Informação",
+   "range": "25 a 30",
+   "qtd": 6,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/ati-inteligencia-da-informacao-cns004-tipo-01.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/dataprev_gabarito_definitivo-1.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+DATAPREV+2024+-+Intelig%C3%AAncia+da+Informa%C3%A7%C3%A3o+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 9,
+   "name": "TCE-PA 2024 - Auditor (Ciência de Dados)",
+   "range": "11 a 15",
+   "qtd": 5,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/cns103-auditor-de-controle-externo-administrativa-ciencia-de-dadoscns103-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/tcepa24",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TCE-PA+2024+-+Auditor+%28Ci%C3%AAncia+de+Dados%29+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 10,
+   "name": "TCE-RR 2024 - Auditor TI (Análise de Dados)",
+   "range": "11 a 20",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/auditor-de-controle-externo-tecnologia-com-especialidade-em-analise-de-dadoscns306-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/tcerr24",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TCE-RR+2024+-+Auditor+TI+%28An%C3%A1lise+de+Dados%29+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 11,
+   "name": "TRF-1 2024 - Técnico Judiciário (TI)",
+   "range": "16 a 20",
+   "qtd": 5,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/56.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/trf1",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TRF-1+2024+-+T%C3%A9cnico+Judici%C3%A1rio+%28TI%29+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 12,
+   "name": "Niterói 2024 - APPGG (Gestão de TIC)",
+   "range": "21 a 25",
+   "qtd": 5,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/cns102-appgg-gestao-de-tecnologia-da-informacao-e-comunicacao-t01.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/seplagcgmnit24",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+Niter%C3%B3i+2024+-+APPGG+%28Gest%C3%A3o+de+TIC%29+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 13,
+   "name": "TRT-24 2024 - Analista Judiciário (TI)",
+   "range": "12 a 15",
+   "qtd": 4,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/area-apoio-especializado-tecnologia-da-informacaocns110-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/trt24",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TRT-24+2024+-+Analista+Judici%C3%A1rio+%28TI%29+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 14,
+   "name": "DNIT 2023 - Analista Administrativo (TI)",
+   "range": "11 a 20",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista-administrativo-tecnologia-da-informacaocns103-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/dnit23",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+DNIT+2023+-+Analista+Administrativo+%28TI%29+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 15,
+   "name": "DPE-RS 2023 - Analista TI (Desenvolvimento)",
+   "range": "21 a 32",
+   "qtd": 12,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista-are-de-apo-esp-tecnologia-da-informacao-desenvolvimento-de-sistemasanaapoesptidessistemas-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/dpe-rs2023",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+DPE-RS+2023+-+Analista+TI+%28Desenvolvimento%29+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 16,
+   "name": "São José dos Campos 2023 - Analista TI",
+   "range": "16 a 25",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista-em-gestao-municipal-tecnologia-da-informacao-cns001-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/prefsjc-analistaetecnico",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+S%C3%A3o+Jos%C3%A9+dos+Campos+2023+-+Analista+TI+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 17,
+   "name": "Senado 2022 - Analista Legislativo (TI)",
+   "range": "11 a 17",
+   "qtd": 7,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/e1cns10_-_analista_legislativo_-_informatica_legislativa_analise_de_suporte_de_sistemase1cns10_tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/senado22",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+Senado+2022+-+Analista+Legislativo+%28TI%29+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 18,
+   "name": "MPSC 2022 - Analista de Dados e Pesquisas",
+   "range": "21 a 28",
+   "qtd": 8,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/mp_sc_2022_analista_de_dados_e_pesquisas_tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/mpsc22",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+MPSC+2022+-+Analista+de+Dados+e+Pesquisas+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 19,
+   "name": "Banestes 2021 - Analista em TI",
+   "range": "26 a 35",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista_em_tecnologia_da_informacao_-_desenvolvimento_de_sistemasan-sist_tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/concursos/banestes21",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+Banestes+2021+-+Analista+em+TI+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 20,
+   "name": "SEFAZ-PR 2025 - Auditor Fiscal da Receita Estadual",
+   "range": "11 a 20",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/auditor-fiscal-manhacns101-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabdefinitivo-seappr-auditor-fiscal.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+SEFAZ-PR+2025+-+Auditor+Fiscal+da+Receita+Estadual+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 21,
+   "name": "SEPLAG-RJ 2026 - EPPGG (Gestão e Governança)",
+   "range": "19 a 24",
+   "qtd": 6,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/cns02-especialista-em-politicas-publicas-e-gestao-governamental-gestao-e-governanca-publica-cns02-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/seplag-rj-2026-gabaritos-para-publicacao_0.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+SEPLAG-RJ+2026+-+EPPGG+%28Gest%C3%A3o+e+Governan%C3%A7a%29+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 22,
+   "name": "SEDUC-PA 2026 - Analista de Gestão Governamental",
+   "range": "11 a 20",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista-de-gestao-governamental-e-infraestrutura-educacional-engenharia-civil-cns20-tipo-1_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/seduc-pa-gabaritos-para-publicacao.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+SEDUC-PA+2026+-+Analista+de+Gest%C3%A3o+Governamental+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 23,
+   "name": "PC-PR 2026 - Agente de Polícia Judiciária",
+   "range": "26 a 30",
+   "qtd": 5,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/cns201-agente-de-policia-judiciaria-cns201-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabaritos-definitivos-v3.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+PC-PR+2026+-+Agente+de+Pol%C3%ADcia+Judici%C3%A1ria+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 24,
+   "name": "ALE-RO 2025 - Assistente Legislativo",
+   "range": "17 a 26",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/cnmas01-assistente-legislativo-sem-especialidade-cnmas01-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/ale_ro-gabarito-definitivo.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+ALE-RO+2025+-+Assistente+Legislativo+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 25,
+   "name": "ALESC 2024 - Analista Legislativo III",
+   "range": "21 a 30",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista-legislativo-iii-qualquer-areacns101-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/alesc2024_gabarito_definitivo.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+ALESC+2024+-+Analista+Legislativo+III+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 26,
+   "name": "CGM-Cuiabá 2024 - Auditor Público Interno",
+   "range": "8 a 11",
+   "qtd": 4,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/auditor-publico-interno-da-controladoria-geral-do-municipio-de-cuiabacns001-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabarito_definitivo_cuiaba_auditor.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+CGM-Cuiab%C3%A1+2024+-+Auditor+P%C3%BAblico+Interno+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 27,
+   "name": "SEMEF Nova Iguaçu 2024 - Auditor Fiscal",
+   "range": "11 a 20",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/auditor-fiscal-do-tesouro-municipalcns01-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabarito_definitivo_semef.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+SEMEF+Nova+Igua%C3%A7u+2024+-+Auditor+Fiscal+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 28,
+   "name": "TCE-RJ 2024 - Pós-Graduação (Controle Externo)",
+   "range": "16 a 30",
+   "qtd": 15,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/estagio-pos-graduacao-cns001-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/tce_rj_gabarito_definitivo.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TCE-RJ+2024+-+P%C3%B3s-Gradua%C3%A7%C3%A3o+%28Controle+Externo%29+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 29,
+   "name": "Prefeitura do Rio 2024 - Gestor de Segurança",
+   "range": "17 a 24",
+   "qtd": 8,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/gestor-de-seguranca-municipal-cns100-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabarito-definitivo-pref-do-rio-gestor-seguranca.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+Prefeitura+do+Rio+2024+-+Gestor+de+Seguran%C3%A7a+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 30,
+   "name": "SMS Nova Iguaçu 2024 - Analista de Planejamento",
+   "range": "1 a 10",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista-tecnico-em-planejamento-de-servicos-de-saude-cns001-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabarito-definitivo-smsnovaiguacu.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+SMS+Nova+Igua%C3%A7u+2024+-+Analista+de+Planejamento+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 31,
+   "name": "Câmara de Fortaleza 2024 - Agente Administrativo",
+   "range": "11 a 15",
+   "qtd": 5,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/agente-administrativocnm001-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/cmfor2024_gabarito_definitivo-retificado-17.05.2024.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+C%C3%A2mara+de+Fortaleza+2024+-+Agente+Administrativo+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 32,
+   "name": "ADAB-BA 2024 - Técnico em Fiscalização",
+   "range": "9 a 22",
+   "qtd": 14,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/tecnico-em-fiscalizacao-agropecuariacnm001-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabarito_definitivo.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+ADAB-BA+2024+-+T%C3%A9cnico+em+Fiscaliza%C3%A7%C3%A3o+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 33,
+   "name": "Canaã dos Carajás 2024 - Agente Administrativo",
+   "range": "11 a 20",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/agente-de-servicos-administrativoscnm101-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/canaa-dos-carajas-gabarito-definitivo-compilado-13.04_0.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+Cana%C3%A3+dos+Caraj%C3%A1s+2024+-+Agente+Administrativo+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 34,
+   "name": "SEAP-BA 2024 - Agente Penitenciário",
+   "range": "11 a 15",
+   "qtd": 5,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/agente-penitenciariocnm-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabarito_definitivo_seapba.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+SEAP-BA+2024+-+Agente+Penitenci%C3%A1rio+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 35,
+   "name": "Prefeitura de Vitória 2024 - Guarda Municipal",
+   "range": "11 a 20",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/guarda-municipal-de-vitoriacnm-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gmvitoria2024_gabarito_definitivo.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+Prefeitura+de+Vit%C3%B3ria+2024+-+Guarda+Municipal+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 36,
+   "name": "TCE-BA 2023 - Auditor Estadual de Controle Externo",
+   "range": "15 a 20",
+   "qtd": 6,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/auditor-estadual-de-controle-externoaud-001-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/tce-ba-gabaritos-definitivo.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TCE-BA+2023+-+Auditor+Estadual+de+Controle+Externo+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 37,
+   "name": "SES-MT 2023 - Nível Médio (RLM)",
+   "range": "13 a 20",
+   "qtd": 8,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/tecnico-em-enfermagemcnm101-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabarito-definitivo-ses-mt-v2.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+SES-MT+2023+-+N%C3%ADvel+M%C3%A9dio+%28RLM%29+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 38,
+   "name": "NITTRANS Niterói 2023 - Contador",
+   "range": "25 a 40",
+   "qtd": 16,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/contadorcns004-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabarito-definitivo-nittrans.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+NITTRANS+Niter%C3%B3i+2023+-+Contador+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 39,
+   "name": "AGESAN-RS 2023 - Agente de Controle Financeiro",
+   "range": "16 a 20",
+   "qtd": 5,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/agente-de-controle-financeiro-contabilcnm001-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/agesan_rs_gabarito-definitivo-retificado.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+AGESAN-RS+2023+-+Agente+de+Controle+Financeiro+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 40,
+   "name": "SEFAZ-MG 2022 - Auditor Fiscal da Receita Estadual",
+   "range": "13 a 16",
+   "qtd": 4,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/auditor_fiscal_da_receita_estadual_-_auditoria_e_fiscalizacao_manha_-_tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/comunicado-sefmg-retificacao-gabarito-definitivo-e-resultado-preliminar__1.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+SEFAZ-MG+2022+-+Auditor+Fiscal+da+Receita+Estadual+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 41,
+   "name": "SEFAZ-AM 2022 - Assistente Administrativo Fazendário",
+   "range": "11 a 20",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/assistente_administrativo_da_fazenda_estadualcnm001_tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabarito_definito_sefazam_reaplicacao.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+SEFAZ-AM+2022+-+Assistente+Administrativo+Fazend%C3%A1rio+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 42,
+   "name": "SEFAZ-ES 2022 - Consultor do Tesouro Estadual",
+   "range": "11 a 20",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/consultor_do_tesouro_estadual_-_ciencias_economicas_e_ciencias_contabeis_manhans001_tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/sefazestesouro2021_gabarito_definitivo_atualizado_final.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+SEFAZ-ES+2022+-+Consultor+do+Tesouro+Estadual+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 43,
+   "name": "CGU 2022 - Técnico Federal de Finanças e Controle",
+   "range": "21 a 25",
+   "qtd": 5,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/cgu_2021_tecnico_federal_de_financas_e_controletffc_tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/comunicado_gabarito_definitivo_tecnico.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+CGU+2022+-+T%C3%A9cnico+Federal+de+Finan%C3%A7as+e+Controle+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 44,
+   "name": "AGENERSA-RJ 2022 - Analista Técnico",
+   "range": "11 a 20",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/cns001-analista-tecnicocns001-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/agenersa-gabaritos-definitivos.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+AGENERSA-RJ+2022+-+Analista+T%C3%A9cnico+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 45,
+   "name": "TRT-16 2022 - Analista Judiciário",
+   "range": "11 a 16",
+   "qtd": 6,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/analista_judiciario_area_administrativa_-_biblioteconomiacnsm005_tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/trt_-_16_2022_-_gabarito_definitivo_8913849131354864.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TRT-16+2022+-+Analista+Judici%C3%A1rio+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 46,
+   "name": "TRT-13 2022 - Técnico Judiciário (TI)",
+   "range": "11 a 20",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/cnm204_-_tecnico_judiciario_tecnologia_da_informacaocnm204_tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/trtpb2022_gabarito_definitivo_-_atualizado_2023-01-12.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+TRT-13+2022+-+T%C3%A9cnico+Judici%C3%A1rio+%28TI%29+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 47,
+   "name": "MP-GO 2022 - Assistente Administrativo",
+   "range": "16 a 25",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/assistente_administrativompgo-nm001_tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/mpgo2022serv_gabarito_definitivo.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+MP-GO+2022+-+Assistente+Administrativo+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 48,
+   "name": "PM-SP 2022 - Cabo PM",
+   "range": "21 a 30",
+   "qtd": 10,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/cabo-pmcnm001-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/pmespcabo2022_gabarito_definitivo.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+PM-SP+2022+-+Cabo+PM+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 49,
+   "name": "CBM-AM 2021 - 2º Tenente Bombeiro Militar",
+   "range": "16 a 30",
+   "qtd": 15,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/2o_tenente_bombeiro_militarns001_tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/cbam2021_gabarito_definitivo.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+CBM-AM+2021+-+2%C2%BA+Tenente+Bombeiro+Militar+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  },
+  {
+   "n": 50,
+   "name": "SSP-AM 2021 - Assistente Operacional",
+   "range": "16 a 30",
+   "qtd": 15,
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/assistente_operacionalnm001_tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/sspam2021_gabarito_definitivo.pdf",
+   "gabaritoLabel": "Gabarito ↗",
+   "correcao": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+SSP-AM+2021+-+Assistente+Operacional+FGV+racioc%C3%ADnio+l%C3%B3gico"
+  }
+ ],
  "redacao": {
   "pdfs": [
    {
     "n": 1,
-    "title": "Aula 00 - Apresentação e Estratégia para a Prova Discursiva"
+    "title": "Aula 0 - Apresentação do Curso"
    },
    {
     "n": 2,
-    "title": "Aula 01 - Estrutura do Texto Dissertativo e Estudo de Caso"
+    "title": "Aula 1 - Teoria Geral da Produção Textual - Aspectos Estruturais"
    },
    {
     "n": 3,
-    "title": "Aula 02 - Apresentação do Texto e Cuidados ao Redigir"
+    "title": "Aula 2 - Teoria Geral da Produção Textual - Aspectos de Apresentação do Texto"
    },
    {
     "n": 4,
-    "title": "Aula 03 - Orientações e Prática de Redação"
+    "title": "Aula 3 - Aspectos Microestruturais"
    },
    {
     "n": 5,
-    "title": "Aula 04 - Estudos de Caso de Engenharia de Software (Rodada 1)"
+    "title": "Aula 4 - Folha de Respostas"
    },
    {
     "n": 6,
-    "title": "Aula 05 - Estudos de Caso de Segurança da Informação (Rodada 2)"
+    "title": "Aula 5 - Rodada de Temas 1"
    },
    {
     "n": 7,
-    "title": "Aula 06 - Atualidades BCB (Rodada 3)"
+    "title": "Aula 6 - Rodada de Temas 2"
+   },
+   {
+    "n": 8,
+    "title": "Aula 7 - Rodada de Temas 3"
    }
   ],
   "temas": [
    {
     "n": 1,
     "week": 1,
-    "tema": "Pix: como garantir disponibilidade e segurança em um sistema de pagamentos instantâneos de alcance nacional",
-    "tipo": "Dissertação",
-    "eixo": "Atualidades BCB"
+    "tema": "Arquitetura Lakehouse vs. Data Mesh no setor público: critérios de escolha, governança federada e garantias de linhagem e qualidade de dados",
+    "tipo": "Questão discursiva (30 linhas)",
+    "eixo": "Arquitetura e Bancos de Dados"
    },
    {
     "n": 2,
     "week": 2,
-    "tema": "Estudo de caso: uma equipe que mantém sistemas legados vai adotar Scrum. Proponha papéis, eventos e artefatos e aponte os riscos da transição",
-    "tipo": "Estudo de caso",
-    "eixo": "Eng. de Software"
+    "tema": "Pipelines de dados em tempo real (streaming) para supervisão financeira no BACEN: papel de mensageria (Kafka), idempotência, observabilidade e tolerância a falhas",
+    "tipo": "Questão discursiva (30 linhas)",
+    "eixo": "Engenharia de Dados"
    },
    {
     "n": 3,
     "week": 3,
-    "tema": "Estudo de caso: plano de testes para um sistema crítico do banco (unitário, integração, regressão e carga) e critérios de aceite",
-    "tipo": "Estudo de caso",
-    "eixo": "Eng. de Software"
+    "tema": "Prevenção de vazamento de dados (data leakage), desbalanceamento de classes e escolha de métricas (PR-AUC, ROC-AUC, F1) em modelos de detecção de fraudes no Pix",
+    "tipo": "Questão discursiva (30 linhas)",
+    "eixo": "ML e Ciência de Dados"
    },
    {
     "n": 4,
     "week": 4,
-    "tema": "Estudo de caso: uma instituição financeira sofreu ataque de ransomware. Descreva contenção, erradicação, recuperação e lições aprendidas",
-    "tipo": "Estudo de caso",
-    "eixo": "Segurança"
+    "tema": "LGPD e privacidade desde a concepção em ambientes analíticos: anonimização, pseudonimização, minimização e bases legais no compartilhamento de dados públicos",
+    "tipo": "Questão discursiva (30 linhas)",
+    "eixo": "Governança e Privacidade"
    },
    {
     "n": 5,
     "week": 5,
-    "tema": "Open Finance: compartilhamento de dados por APIs, consentimento do cliente e LGPD",
-    "tipo": "Dissertação",
-    "eixo": "Atualidades BCB"
+    "tema": "Modelagem dimensional (estrela e floco de neve) e dimensões lentamente mutáveis (SCD) na construção de indicadores estratégicos para o Banco Central",
+    "tipo": "Questão discursiva (30 linhas)",
+    "eixo": "Arquitetura e Bancos de Dados"
    },
    {
     "n": 6,
     "week": 6,
-    "tema": "Estudo de caso: modelagem de um data warehouse para supervisão bancária (fatos, dimensões e granularidade)",
-    "tipo": "Estudo de caso",
-    "eixo": "Banco de Dados"
+    "tema": "Testes de hipóteses, erros tipo I e II, p-valor e intervalo de confiança na avaliação de impacto de políticas públicas orientadas por evidências",
+    "tipo": "Questão discursiva (30 linhas)",
+    "eixo": "Estatística e Inferência"
    },
    {
     "n": 7,
     "week": 7,
-    "tema": "Zero Trust e gestão de identidades em ambiente híbrido (nuvem e datacenter próprio)",
-    "tipo": "Dissertação",
-    "eixo": "Segurança"
+    "tema": "Modelos de linguagem de grande porte (LLMs) e agentes de IA na administração pública: riscos de alucinação, injeção de prompts, guardrails e supervisão humana",
+    "tipo": "Questão discursiva (30 linhas)",
+    "eixo": "IA Generativa e IA Responsável"
    },
    {
     "n": 8,
     "week": 8,
-    "tema": "Microsserviços ou monolito: critérios de decisão e riscos de migração em sistemas governamentais",
-    "tipo": "Dissertação",
-    "eixo": "Arquitetura"
+    "tema": "Explicabilidade e ciclo de vida de modelos (MLOps): uso de SHAP, monitoramento de data/concept drift e mitigação de vieses algorítmicos em decisões regulatórias",
+    "tipo": "Questão discursiva (30 linhas)",
+    "eixo": "MLOps e Governança de IA"
    },
    {
     "n": 9,
     "week": 9,
-    "tema": "Continuidade de negócios para sistemas de pagamento: BIA, RTO, RPO e testes de recuperação",
-    "tipo": "Estudo de caso",
-    "eixo": "Segurança e Infra"
+    "tema": "Séries temporais e econometria aplicada: estacionariedade, sazonalidade, autocorrelação e cuidados na previsão de indicadores macroeconômicos",
+    "tipo": "Questão discursiva (30 linhas)",
+    "eixo": "Estatística e Econometria"
    },
    {
     "n": 10,
     "week": 10,
-    "tema": "Governança e qualidade de dados (DMBOK) em uma autoridade monetária",
-    "tipo": "Dissertação",
-    "eixo": "Ciência de Dados"
+    "tema": "Dimensões da qualidade de dados e gestão de incidentes: perfilamento, regras de validação, trilhas de auditoria e impacto sobre modelos analíticos",
+    "tipo": "Questão discursiva (30 linhas)",
+    "eixo": "Qualidade e Governança"
    },
    {
     "n": 11,
     "week": 11,
-    "tema": "Machine learning para detectar fraudes: dados desbalanceados, métricas de avaliação e explicabilidade",
-    "tipo": "Estudo de caso",
-    "eixo": "Ciência de Dados"
+    "tema": "Engenharia de software aplicada a dados: reprodutibilidade com controle de versão (Git), testes automatizados de dados, CI/CD e contêineres Docker/Kubernetes",
+    "tipo": "Questão discursiva (30 linhas)",
+    "eixo": "Programação e Eng. SW"
    },
    {
     "n": 12,
     "week": 12,
-    "tema": "Política de segurança cibernética e contratação de nuvem por instituições financeiras",
-    "tipo": "Dissertação",
-    "eixo": "Atualidades BCB"
+    "tema": "Visualização de dados e storytelling executivo: escolhas de gráficos, escalas, comunicação de incertezas e avaliação crítica de painéis em Power BI",
+    "tipo": "Questão discursiva (30 linhas)",
+    "eixo": "BI e Visualização"
    },
    {
     "n": 13,
     "week": 13,
-    "tema": "IA generativa no setor público: oportunidades, riscos e governança",
-    "tipo": "Dissertação",
-    "eixo": "Ciência de Dados"
+    "tema": "Segurança em plataformas analíticas e nuvem: arquitetura Zero Trust, controle de acesso (RBAC/ABAC), gestão de segredos e ISO/IEC 27001/27002",
+    "tipo": "Questão discursiva (30 linhas)",
+    "eixo": "Segurança da Informação"
    },
    {
     "n": 14,
-    "week": "Extra",
-    "tema": "DevSecOps: entrega contínua com segurança em órgãos públicos",
-    "tipo": "Dissertação",
-    "eixo": "Desenvolvimento"
+    "week": 14,
+    "tema": "Inteligência de decisão no setor público: decomposição de problemas, tradução de demandas institucionais em perguntas analíticas, análise de cenários e accountability",
+    "tipo": "Questão discursiva (30 linhas)",
+    "eixo": "Inteligência de Decisão"
    },
    {
     "n": 15,
-    "week": "Extra",
-    "tema": "Moeda digital do Banco Central (Drex) e tecnologias de registro distribuído",
-    "tipo": "Dissertação",
-    "eixo": "Atualidades BCB"
-   },
-   {
-    "n": 16,
-    "week": "Extra",
-    "tema": "LGPD no setor público: bases legais, papel do encarregado e resposta a incidentes com dados pessoais",
-    "tipo": "Dissertação",
-    "eixo": "Direito e Dados"
+    "week": 15,
+    "tema": "Otimização de consultas SQL e desempenho em bancos relacionais e distribuídos: índices, particionamento, planos de execução e propriedades ACID",
+    "tipo": "Questão discursiva (30 linhas)",
+    "eixo": "Bancos de Dados"
    }
   ]
  },
@@ -1456,53 +2101,59 @@
    ]
   },
   {
-   "title": "Discursiva e atualidades do BCB",
+   "title": "RLM FGV por assunto",
    "kind": "list",
    "groups": [
     {
      "title": null,
      "items": [
       {
-       "id": "yt21",
-       "group": "Discursiva",
-       "content": "Pix: como funciona e como é protegido",
-       "link": "https://www.youtube.com/results?search_query=Pix+Banco+Central+como+funciona+seguran%C3%A7a"
+       "id": "ytr1",
+       "group": "RLM",
+       "content": "Proposições, conectivos e tabela-verdade FGV",
+       "link": "https://www.youtube.com/results?search_query=proposi%C3%A7%C3%B5es+tabela+verdade+FGV+aula"
       },
       {
-       "id": "yt22",
-       "group": "Discursiva",
-       "content": "Open Finance",
-       "link": "https://www.youtube.com/results?search_query=Open+Finance+Banco+Central+explicado"
+       "id": "ytr2",
+       "group": "RLM",
+       "content": "Equivalências e negações lógicas FGV",
+       "link": "https://www.youtube.com/results?search_query=equival%C3%AAncias+nega%C3%A7%C3%B5es+l%C3%B3gicas+FGV+aula"
       },
       {
-       "id": "yt23",
-       "group": "Discursiva",
-       "content": "Drex, a moeda digital do Banco Central",
-       "link": "https://www.youtube.com/results?search_query=Drex+Banco+Central+explicado"
+       "id": "ytr3",
+       "group": "RLM",
+       "content": "Diagramas lógicos e quantificadores FGV",
+       "link": "https://www.youtube.com/results?search_query=diagramas+l%C3%B3gicos+quantificadores+FGV+aula"
       },
       {
-       "id": "yt24",
-       "group": "Discursiva",
-       "content": "Segurança cibernética no sistema financeiro",
-       "link": "https://www.youtube.com/results?search_query=seguran%C3%A7a+cibern%C3%A9tica+sistema+financeiro+Banco+Central"
+       "id": "ytr4",
+       "group": "RLM",
+       "content": "Lógica de argumentação e verdades/mentiras FGV",
+       "link": "https://www.youtube.com/results?search_query=l%C3%B3gica+de+argumenta%C3%A7%C3%A3o+verdades+e+mentiras+FGV+aula"
       },
       {
-       "id": "yt25",
-       "group": "Discursiva",
-       "content": "Política monetária e Copom",
-       "link": "https://www.youtube.com/results?search_query=Copom+pol%C3%ADtica+monet%C3%A1ria+explicado"
+       "id": "ytr5",
+       "group": "RLM",
+       "content": "Conjuntos e problemas aritméticos FGV",
+       "link": "https://www.youtube.com/results?search_query=conjuntos+porcentagem+raz%C3%A3o+propor%C3%A7%C3%A3o+FGV+aula"
       },
       {
-       "id": "yt26",
-       "group": "Discursiva",
-       "content": "Como fazer a discursiva da FGV (estudo de caso)",
-       "link": "https://www.youtube.com/results?search_query=discursiva+FGV+estudo+de+caso+TI+dicas"
+       "id": "ytr6",
+       "group": "RLM",
+       "content": "Sequências, padrões e raciocínio analítico FGV",
+       "link": "https://www.youtube.com/results?search_query=sequ%C3%AAncias+l%C3%B3gicas+racioc%C3%ADnio+anal%C3%ADtico+FGV+aula"
       },
       {
-       "id": "yt27",
-       "group": "Discursiva",
-       "content": "Correção de discursivas de TI",
-       "link": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+discursiva+TI+FGV"
+       "id": "ytr7",
+       "group": "RLM",
+       "content": "Análise combinatória e princípio da casa dos pombos FGV",
+       "link": "https://www.youtube.com/results?search_query=an%C3%A1lise+combinat%C3%B3ria+FGV+quest%C3%B5es+comentadas"
+      },
+      {
+       "id": "ytr8",
+       "group": "RLM",
+       "content": "Probabilidade em provas FGV",
+       "link": "https://www.youtube.com/results?search_query=probabilidade+FGV+quest%C3%B5es+comentadas"
       }
      ]
     }
@@ -1513,754 +2164,764 @@
    "kind": "edital",
    "groups": [
     {
-     "title": "Engenharia de Software",
+     "title": "Fundamentos, Arquitetura, Modelagem e Bancos de Dados",
      "items": [
       {
-       "id": "yt28",
-       "group": "Eng. Software",
-       "content": "Aula 00 - Metodologias Ágeis",
-       "link": null,
-       "pdf": "engsw.01"
+       "id": "pdf:dados.01",
+       "group": "Fundamentos, Arquitetura, Modelagem e Bancos de Dados",
+       "content": "Conceitos de dado, informação, conhecimento, evidência e inteligência. Dados abertos, públicos e de acesso restrito. Metadados técnicos, operacionais e de negócio; catálogo, glossário, dicionário, linhagem, proveniência, rastreabilidade e…",
+       "pdf": "dados.01"
       },
       {
-       "id": "yt29",
-       "group": "Eng. Software",
-       "content": "Aula 01 - Scrum",
-       "link": null,
-       "pdf": "engsw.02"
+       "id": "pdf:dados.02",
+       "group": "Fundamentos, Arquitetura, Modelagem e Bancos de Dados",
+       "content": "Arquiteturas e plataformas de dados: data warehouse, data mart, data lake, lakehouse e data mesh; processamento transacional e analítico; arquiteturas híbridas e em nuvem.",
+       "pdf": "dados.02"
       },
       {
-       "id": "yt30",
-       "group": "Eng. Software",
-       "content": "Aula 02 - Testes de Software",
-       "link": null,
-       "pdf": "engsw.03"
+       "id": "pdf:dados.03",
+       "group": "Fundamentos, Arquitetura, Modelagem e Bancos de Dados",
+       "content": "Modelagem dimensional: fatos, dimensões, esquemas estrela e floco de neve, dimensões lentamente mutáveis e indicadores.",
+       "pdf": "dados.03"
       },
       {
-       "id": "yt31",
-       "group": "Eng. Software",
-       "content": "Aula 03 - Arquitetura de Software",
-       "link": null,
-       "pdf": "engsw.04"
+       "id": "pdf:dados.04",
+       "group": "Fundamentos, Arquitetura, Modelagem e Bancos de Dados",
+       "content": "Banco de Dados [não explícito no edital, mas importante para entender as aulas seguintes]",
+       "pdf": "dados.04"
       },
       {
-       "id": "yt32",
-       "group": "Eng. Software",
-       "content": "Aula 04 - SOA",
-       "link": null,
-       "pdf": "engsw.05"
+       "id": "pdf:dados.05",
+       "group": "Fundamentos, Arquitetura, Modelagem e Bancos de Dados",
+       "content": "Modelagem conceitual, lógica e física; modelo entidade-relacionamento; entidades, atributos, relacionamentos, cardinalidade - Parte 1",
+       "pdf": "dados.05"
       },
       {
-       "id": "yt33",
-       "group": "Eng. Software",
-       "content": "Aula 05 - Web Services e REST",
-       "link": null,
-       "pdf": "engsw.06"
+       "id": "pdf:dados.06",
+       "group": "Fundamentos, Arquitetura, Modelagem e Bancos de Dados",
+       "content": "Modelagem conceitual, lógica e física; integridade referencial - Parte 2",
+       "pdf": "dados.06"
       },
       {
-       "id": "yt34",
-       "group": "Eng. Software",
-       "content": "Aula 06 - Padrões de Projeto",
-       "link": null,
-       "pdf": "engsw.07"
+       "id": "pdf:dados.07",
+       "group": "Fundamentos, Arquitetura, Modelagem e Bancos de Dados",
+       "content": "Normalização e desnormalização.",
+       "pdf": "dados.07"
       },
       {
-       "id": "yt35",
-       "group": "Eng. Software",
-       "content": "Aula 07 - Projeto de Interface",
-       "link": null,
-       "pdf": "engsw.08"
+       "id": "pdf:dados.08",
+       "group": "Fundamentos, Arquitetura, Modelagem e Bancos de Dados",
+       "content": "SQL: DDL, DML, DQL e DCL; seleção, filtragem, agregação, junções - Parte 1",
+       "pdf": "dados.08"
+      },
+      {
+       "id": "pdf:dados.09",
+       "group": "Fundamentos, Arquitetura, Modelagem e Bancos de Dados",
+       "content": "SQL: subconsultas, CTEs, operações de conjunto, funções de texto, data, conversão, agregação e janela; views, tabelas temporárias, procedimentos e funções - Parte 2",
+       "pdf": "dados.09"
+      },
+      {
+       "id": "pdf:dados.10",
+       "group": "Fundamentos, Arquitetura, Modelagem e Bancos de Dados",
+       "content": "Transações, propriedades ACID, concorrência, bloqueios, recuperação.",
+       "pdf": "dados.10"
+      },
+      {
+       "id": "pdf:dados.11",
+       "group": "Fundamentos, Arquitetura, Modelagem e Bancos de Dados",
+       "content": "Índices e particionamento.",
+       "pdf": "dados.11"
+      },
+      {
+       "id": "pdf:dados.12",
+       "group": "Fundamentos, Arquitetura, Modelagem e Bancos de Dados",
+       "content": "Planos de execução e otimização de consultas.",
+       "pdf": "dados.12"
+      },
+      {
+       "id": "pdf:dados.13",
+       "group": "Fundamentos, Arquitetura, Modelagem e Bancos de Dados",
+       "content": "Bancos relacionais e não relacionais: documentos, chave-valor, colunar, grafos, séries temporais.",
+       "pdf": "dados.13"
+      },
+      {
+       "id": "pdf:dados.14",
+       "group": "Fundamentos, Arquitetura, Modelagem e Bancos de Dados",
+       "content": "Bancos distribuídos.",
+       "pdf": "dados.14"
+      },
+      {
+       "id": "pdf:dados.15",
+       "group": "Fundamentos, Arquitetura, Modelagem e Bancos de Dados",
+       "content": "Bancos em memória.",
+       "pdf": "dados.15"
       }
      ]
     },
     {
-     "title": "Infraestrutura (Redes/SO)",
+     "title": "Probabilidade, Estatística, Econometria e Inferência",
      "items": [
       {
-       "id": "yt36",
-       "group": "Infraestrutura",
-       "content": "Aula 00 - Conceitos Básicos e Tipos de Redes",
-       "link": null,
-       "pdf": "infra.01"
+       "id": "pdf:estat.01",
+       "group": "Probabilidade, Estatística, Econometria e Inferência",
+       "content": "Apresentação do LDI",
+       "pdf": "estat.01"
       },
       {
-       "id": "yt37",
-       "group": "Infraestrutura",
-       "content": "Aula 01 - Transmissão de Sinais",
-       "link": null,
-       "pdf": "infra.02"
+       "id": "pdf:estat.02",
+       "group": "Probabilidade, Estatística, Econometria e Inferência",
+       "content": "Apresentação de Dados",
+       "pdf": "estat.02"
       },
       {
-       "id": "yt38",
-       "group": "Infraestrutura",
-       "content": "Aula 02 - Equipamentos de Rede, Modelo OSI e TCP-IP",
-       "link": null,
-       "pdf": "infra.03"
+       "id": "pdf:estat.03",
+       "group": "Probabilidade, Estatística, Econometria e Inferência",
+       "content": "Médias",
+       "pdf": "estat.03"
       },
       {
-       "id": "yt39",
-       "group": "Infraestrutura",
-       "content": "Aula 03 - Ethernet",
-       "link": null,
-       "pdf": "infra.04"
+       "id": "pdf:estat.04",
+       "group": "Probabilidade, Estatística, Econometria e Inferência",
+       "content": "Medidas Separatrizes ou Quantis",
+       "pdf": "estat.04"
       },
       {
-       "id": "yt40",
-       "group": "Infraestrutura",
-       "content": "Aula 04 - HTTP",
-       "link": null,
-       "pdf": "infra.05"
+       "id": "pdf:estat.05",
+       "group": "Probabilidade, Estatística, Econometria e Inferência",
+       "content": "Moda",
+       "pdf": "estat.05"
       },
       {
-       "id": "yt41",
-       "group": "Infraestrutura",
-       "content": "Aula 05 - LDAP e X.500",
-       "link": null,
-       "pdf": "infra.06"
+       "id": "pdf:estat.06",
+       "group": "Probabilidade, Estatística, Econometria e Inferência",
+       "content": "Medidas de Dispersão",
+       "pdf": "estat.06"
       },
       {
-       "id": "yt42",
-       "group": "Infraestrutura",
-       "content": "Aula 06 - Gerenciamento de Rede",
-       "link": null,
-       "pdf": "infra.07"
+       "id": "pdf:estat.07",
+       "group": "Probabilidade, Estatística, Econometria e Inferência",
+       "content": "Assimetria e Curtose",
+       "pdf": "estat.07"
       },
       {
-       "id": "yt43",
-       "group": "Infraestrutura",
-       "content": "Aula 00 - Linux",
-       "link": null,
-       "pdf": "infra.08"
+       "id": "pdf:estat.08",
+       "group": "Probabilidade, Estatística, Econometria e Inferência",
+       "content": "Análise Combinatória",
+       "pdf": "estat.08"
       },
       {
-       "id": "yt44",
-       "group": "Infraestrutura",
-       "content": "Aula 01 - Windows Server",
-       "link": null,
-       "pdf": "infra.09"
+       "id": "pdf:estat.09",
+       "group": "Probabilidade, Estatística, Econometria e Inferência",
+       "content": "Probabilidade",
+       "pdf": "estat.09"
       },
       {
-       "id": "yt45",
-       "group": "Infraestrutura",
-       "content": "Aula 02 - Virtualização",
-       "link": null,
-       "pdf": "infra.10"
+       "id": "pdf:estat.10",
+       "group": "Probabilidade, Estatística, Econometria e Inferência",
+       "content": "Variáveis Discretas",
+       "pdf": "estat.10"
       },
       {
-       "id": "yt46",
-       "group": "Infraestrutura",
-       "content": "Aula 03 - Servidores Web Apache",
-       "link": null,
-       "pdf": "infra.11"
+       "id": "pdf:estat.11",
+       "group": "Probabilidade, Estatística, Econometria e Inferência",
+       "content": "Distribuição de Bernoulli; Distribuição Binomial; Distribuição de Poisson",
+       "pdf": "estat.11"
       },
       {
-       "id": "yt47",
-       "group": "Infraestrutura",
-       "content": "Aula 15 - Cluster, Grid, Balanceamento de Carga e Computação em Nuvem",
-       "link": null,
-       "pdf": "infra.12"
+       "id": "pdf:estat.12",
+       "group": "Probabilidade, Estatística, Econometria e Inferência",
+       "content": "Variáveis Contínuas",
+       "pdf": "estat.12"
       },
       {
-       "id": "yt48",
-       "group": "Infraestrutura",
-       "content": "Aula 16 - RAID",
-       "link": null,
-       "pdf": "infra.13"
+       "id": "pdf:estat.13",
+       "group": "Probabilidade, Estatística, Econometria e Inferência",
+       "content": "Distribuição Normal; Soma de Variáveis e o Teorema Central do Limite; Distribuição Qui-quadrado; Distribuição de t-Student; Distribuição de Pareto",
+       "pdf": "estat.13"
+      },
+      {
+       "id": "pdf:estat.14",
+       "group": "Probabilidade, Estatística, Econometria e Inferência",
+       "content": "Amostragem",
+       "pdf": "estat.14"
+      },
+      {
+       "id": "pdf:estat.15",
+       "group": "Probabilidade, Estatística, Econometria e Inferência",
+       "content": "Estimação Pontual e Intervalar",
+       "pdf": "estat.15"
+      },
+      {
+       "id": "pdf:estat.16",
+       "group": "Probabilidade, Estatística, Econometria e Inferência",
+       "content": "Testes de Hipóteses",
+       "pdf": "estat.16"
+      },
+      {
+       "id": "pdf:estat.17",
+       "group": "Probabilidade, Estatística, Econometria e Inferência",
+       "content": "Correlação e Regressão Linear Simples",
+       "pdf": "estat.17"
+      },
+      {
+       "id": "pdf:estat.18",
+       "group": "Probabilidade, Estatística, Econometria e Inferência",
+       "content": "Regressão Linear Múltipla e Regressão Logística",
+       "pdf": "estat.18"
+      },
+      {
+       "id": "pdf:estat.19",
+       "group": "Probabilidade, Estatística, Econometria e Inferência",
+       "content": "Séries Temporais",
+       "pdf": "estat.19"
+      },
+      {
+       "id": "pdf:estat.20",
+       "group": "Probabilidade, Estatística, Econometria e Inferência",
+       "content": "Análise Bidimensional",
+       "pdf": "estat.20"
       }
      ]
     },
     {
-     "title": "Gestão em TI",
+     "title": "Engenharia, Integração e Processamento de Dados",
      "items": [
       {
-       "id": "yt49",
-       "group": "Gestão TI",
-       "content": "Aula Única - ITIL 4",
-       "link": null,
-       "pdf": "gestao.01"
+       "id": "pdf:engdados.01",
+       "group": "Engenharia, Integração e Processamento de Dados",
+       "content": "Processamento distribuído e Big Data: volume, variedade e velocidade.",
+       "pdf": "engdados.01"
+      },
+      {
+       "id": "pdf:engdados.02",
+       "group": "Engenharia, Integração e Processamento de Dados",
+       "content": "Noções de Hadoop, HDFS, MapReduce, YARN e Hive.",
+       "pdf": "engdados.02"
+      },
+      {
+       "id": "pdf:engdados.03",
+       "group": "Engenharia, Integração e Processamento de Dados",
+       "content": "Apache Spark, RDD, DataFrame, Spark SQL, particionamento, shuffle e avaliação preguiçosa.",
+       "pdf": "engdados.03"
+      },
+      {
+       "id": "pdf:engdados.04",
+       "group": "Engenharia, Integração e Processamento de Dados",
+       "content": "ETL e ELT; extração, transformação, carga, validação, reconciliação e captura de alterações.",
+       "pdf": "engdados.04"
+      },
+      {
+       "id": "pdf:engdados.05",
+       "group": "Engenharia, Integração e Processamento de Dados",
+       "content": "Pipelines em lote, tempo real e streaming; orquestração, agendamento e dependências, inclusive conceitos de Apache Airflow.",
+       "pdf": "engdados.05"
+      },
+      {
+       "id": "pdf:engdados.06",
+       "group": "Engenharia, Integração e Processamento de Dados",
+       "content": "Formatos CSV, JSON, XML e Parquet.",
+       "pdf": "engdados.06"
+      },
+      {
+       "id": "pdf:engdados.07",
+       "group": "Engenharia, Integração e Processamento de Dados",
+       "content": "Integração por arquivos, APIs REST, mensageria e eventos.",
+       "pdf": "engdados.07"
+      },
+      {
+       "id": "pdf:engdados.08",
+       "group": "Engenharia, Integração e Processamento de Dados",
+       "content": "Filas, tópicos, publicação e assinatura; conceitos de Apache Kafka.",
+       "pdf": "engdados.08"
+      },
+      {
+       "id": "pdf:engdados.09",
+       "group": "Engenharia, Integração e Processamento de Dados",
+       "content": "Observabilidade de pipelines: logs, métricas, alertas e rastreamento; DataOps e operação segura em escala.",
+       "pdf": "engdados.09"
+      },
+      {
+       "id": "pdf:engdados.10",
+       "group": "Engenharia, Integração e Processamento de Dados",
+       "content": "Idempotência, repetição, recuperação, escalabilidade, disponibilidade e resiliência.",
+       "pdf": "engdados.10"
+      },
+      {
+       "id": "pdf:engdados.11",
+       "group": "Engenharia, Integração e Processamento de Dados",
+       "content": "Computação em nuvem: modelos de serviço e implantação, armazenamento, bancos e serviços analíticos gerenciados, serverless, elasticidade, custos, continuidade, portabilidade e conformidade.",
+       "pdf": "engdados.11"
       }
      ]
     },
     {
-     "title": "Lógica e Estatística",
+     "title": "Aprendizado de Máquina, Ciência de Dados e Inteligência Artificial",
      "items": [
       {
-       "id": "yt50",
-       "group": "RLM e Estatística",
-       "content": "Aula 00 - Introdução às Proposições",
-       "link": null,
-       "pdf": "logica.01"
+       "id": "pdf:ml.01",
+       "group": "Aprendizado de Máquina, Ciência de Dados e Inteligência Artificial",
+       "content": "Fundamentos de inteligência artificial.",
+       "pdf": "ml.01"
       },
       {
-       "id": "yt51",
-       "group": "RLM e Estatística",
-       "content": "Aula 01 - Equivalências Lógicas e Álgebra de Proposições",
-       "link": null,
-       "pdf": "logica.02"
+       "id": "pdf:ml.02",
+       "group": "Aprendizado de Máquina, Ciência de Dados e Inteligência Artificial",
+       "content": "Agentes de IA, uso de ferramentas, memória, planejamento, orquestração e sistemas multiagentes.",
+       "pdf": "ml.02"
       },
       {
-       "id": "yt52",
-       "group": "RLM e Estatística",
-       "content": "Aula 02 - Diagramas Lógicos e Proposições Quantificadas",
-       "link": null,
-       "pdf": "logica.03"
+       "id": "pdf:ml.03",
+       "group": "Aprendizado de Máquina, Ciência de Dados e Inteligência Artificial",
+       "content": "Aprendizado supervisionado, não supervisionado, semissupervisionado e noções de aprendizado por reforço; problemas de classificação, regressão, agrupamento, recomendação e detecção de anomalias.",
+       "pdf": "ml.03"
       },
       {
-       "id": "yt53",
-       "group": "RLM e Estatística",
-       "content": "Aula 03 - Lógica de Primeira Ordem",
-       "link": null,
-       "pdf": "logica.04"
+       "id": "pdf:ml.04",
+       "group": "Aprendizado de Máquina, Ciência de Dados e Inteligência Artificial",
+       "content": "Treinamento, validação e teste; validação cruzada; ajuste de hiperparâmetros; sobreajuste, subajuste e compromisso viés-variância.",
+       "pdf": "ml.04"
       },
       {
-       "id": "yt54",
-       "group": "RLM e Estatística",
-       "content": "Aula 04 - Conectivos Lógicos e Argumentos Dedutivos",
-       "link": null,
-       "pdf": "logica.05"
+       "id": "pdf:ml.05",
+       "group": "Aprendizado de Máquina, Ciência de Dados e Inteligência Artificial",
+       "content": "Modelos: regressão linear e logística, k-NN, naive Bayes, SVM, árvores de decisão.",
+       "pdf": "ml.05"
       },
       {
-       "id": "yt55",
-       "group": "RLM e Estatística",
-       "content": "Aula 05 - Argumentos - Estrutura Básica e Classificação",
-       "link": null,
-       "pdf": "logica.06"
+       "id": "pdf:ml.06",
+       "group": "Aprendizado de Máquina, Ciência de Dados e Inteligência Artificial",
+       "content": "Modelos: k-means, agrupamento hierárquico e DBSCAN; PCA.",
+       "pdf": "ml.06"
       },
       {
-       "id": "yt56",
-       "group": "RLM e Estatística",
-       "content": "Aula 06 - Introdução à Estatística",
-       "link": null,
-       "pdf": "logica.07"
+       "id": "pdf:ml.07",
+       "group": "Aprendizado de Máquina, Ciência de Dados e Inteligência Artificial",
+       "content": "Redes neurais e aprendizado profundo; backpropagation, funções de ativação, CNN e RNN; noções de PyTorch. IA multimodal e modelos de difusão em nível conceitual.",
+       "pdf": "ml.07"
       },
       {
-       "id": "yt57",
-       "group": "RLM e Estatística",
-       "content": "Aula 07 - Medidas de Posição e Médias",
-       "link": null,
-       "pdf": "logica.08"
+       "id": "pdf:ml.08",
+       "group": "Aprendizado de Máquina, Ciência de Dados e Inteligência Artificial",
+       "content": "Preparação e divisão de dados; engenharia, seleção e redução de atributos; codificação, normalização e padronização; prevenção de vazamento de dados.",
+       "pdf": "ml.08"
       },
       {
-       "id": "yt58",
-       "group": "RLM e Estatística",
-       "content": "Aula 08 - Mediana, Quartis e Box Plot",
-       "link": null,
-       "pdf": "logica.09"
+       "id": "pdf:ml.09",
+       "group": "Aprendizado de Máquina, Ciência de Dados e Inteligência Artificial",
+       "content": "Métricas de classificação, regressão e agrupamento: matriz de confusão, acurácia, precisão, revocação, especificidade, F1, ROC-AUC, curva precisão-revocação e RMSE; desbalanceamento de classes.",
+       "pdf": "ml.09"
       },
       {
-       "id": "yt59",
-       "group": "RLM e Estatística",
-       "content": "Aula 09 - Moda",
-       "link": null,
-       "pdf": "logica.10"
+       "id": "pdf:ml.10",
+       "group": "Aprendizado de Máquina, Ciência de Dados e Inteligência Artificial",
+       "content": "Modelos: random forest, gradient boosting, XGBoost e LightGBM; regularização L1 e L2.",
+       "pdf": "ml.10"
       },
       {
-       "id": "yt60",
-       "group": "RLM e Estatística",
-       "content": "Aula 10 - Medidas de Dispersão",
-       "link": null,
-       "pdf": "logica.11"
+       "id": "pdf:ml.11",
+       "group": "Aprendizado de Máquina, Ciência de Dados e Inteligência Artificial",
+       "content": "Processamento de linguagem natural: tokenização, bag of words, TF-IDF, classificação de texto e reconhecimento de entidades; arquitetura Transformer e mecanismo de atenção. Modelos de linguagem de grande porte, pré-treinamento, fine-tuning e…",
+       "pdf": "ml.11"
       },
       {
-       "id": "yt61",
-       "group": "RLM e Estatística",
-       "content": "Aula 11 - Análise Combinatória",
-       "link": null,
-       "pdf": "logica.12"
+       "id": "pdf:ml.12",
+       "group": "Aprendizado de Máquina, Ciência de Dados e Inteligência Artificial",
+       "content": "Interpretabilidade e explicabilidade, inclusive importância de atributos e SHAP; robustez, estabilidade, generalização e mitigação de vieses. Ciclo de vida de modelos: rastreamento de experimentos, versionamento, implantação, monitoramento, drift…",
+       "pdf": "ml.12"
       },
       {
-       "id": "yt62",
-       "group": "RLM e Estatística",
-       "content": "Aula 12 - Probabilidade",
-       "link": null,
-       "pdf": "logica.13"
-      },
-      {
-       "id": "yt63",
-       "group": "RLM e Estatística",
-       "content": "Aula 13 - Variáveis Aleatórias Discretas",
-       "link": null,
-       "pdf": "logica.14"
-      },
-      {
-       "id": "yt64",
-       "group": "RLM e Estatística",
-       "content": "Aula 14 - Distribuições Discretas de Probabilidade",
-       "link": null,
-       "pdf": "logica.15"
-      },
-      {
-       "id": "yt65",
-       "group": "RLM e Estatística",
-       "content": "Aula 15 - Variáveis Aleatórias Contínuas",
-       "link": null,
-       "pdf": "logica.16"
-      },
-      {
-       "id": "yt66",
-       "group": "RLM e Estatística",
-       "content": "Aula 16 - Distribuições Contínuas de Probabilidade",
-       "link": null,
-       "pdf": "logica.17"
+       "id": "pdf:ml.13",
+       "group": "Aprendizado de Máquina, Ciência de Dados e Inteligência Artificial",
+       "content": "Alucinações, erros factuais, vieses, injeção de prompts, vazamento de dados, guardrails, supervisão humana, rastreabilidade e verificação independente de resultados e códigos sugeridos por IA.",
+       "pdf": "ml.13"
       }
      ]
     },
     {
-     "title": "Direito Administrativo",
+     "title": "Programação e Engenharia de Software Aplicada a Dados",
      "items": [
       {
-       "id": "yt67",
-       "group": "Dir. Adm.",
-       "content": "Aula 00 - Regime Jurídico Administrativo e Princípios",
-       "link": null,
-       "pdf": "diradm.01"
+       "id": "pdf:prog.01",
+       "group": "Programação e Engenharia de Software Aplicada a Dados",
+       "content": "Lógica de programação.",
+       "pdf": "prog.01"
       },
       {
-       "id": "yt68",
-       "group": "Dir. Adm.",
-       "content": "Aula 01 - Organização Administrativa (Parte 1) - Administração Direta, Indireta e Autarquias",
-       "link": null,
-       "pdf": "diradm.02"
+       "id": "pdf:prog.02",
+       "group": "Programação e Engenharia de Software Aplicada a Dados",
+       "content": "Algoritmos e complexidade; busca, ordenação e hashing.",
+       "pdf": "prog.02"
       },
       {
-       "id": "yt69",
-       "group": "Dir. Adm.",
-       "content": "Aula 02 - Organização Administrativa (Parte 2) - Empresas Públicas, SEM e Fundações",
-       "link": null,
-       "pdf": "diradm.03"
+       "id": "pdf:prog.03",
+       "group": "Programação e Engenharia de Software Aplicada a Dados",
+       "content": "Tipos e estruturas de dados.",
+       "pdf": "prog.03"
       },
       {
-       "id": "yt70",
-       "group": "Dir. Adm.",
-       "content": "Aula 03 - Poderes Administrativos",
-       "link": null,
-       "pdf": "diradm.04"
+       "id": "pdf:prog.04",
+       "group": "Programação e Engenharia de Software Aplicada a Dados",
+       "content": "Funções, módulos, pacotes, orientação a objetos. Programação funcional.",
+       "pdf": "prog.04"
       },
       {
-       "id": "yt71",
-       "group": "Dir. Adm.",
-       "content": "Aula 04 - Atos Administrativos",
-       "link": null,
-       "pdf": "diradm.05"
+       "id": "pdf:prog.05",
+       "group": "Programação e Engenharia de Software Aplicada a Dados",
+       "content": "Python aplicado à coleta, preparação, exploração, análise e modelagem de dados; leitura e gravação de arquivos; consumo de APIs; automação, tratamento de exceções, depuração e otimização.",
+       "pdf": "prog.05"
       },
       {
-       "id": "yt72",
-       "group": "Dir. Adm.",
-       "content": "Aula 05 - Serviços Públicos",
-       "link": null,
-       "pdf": "diradm.06"
+       "id": "pdf:prog.06",
+       "group": "Programação e Engenharia de Software Aplicada a Dados",
+       "content": "NumPy, pandas, SciPy, statsmodels e scikit-learn.",
+       "pdf": "prog.06"
       },
       {
-       "id": "yt73",
-       "group": "Dir. Adm.",
-       "content": "Aula 06 - Agentes Públicos",
-       "link": null,
-       "pdf": "diradm.07"
+       "id": "pdf:prog.07",
+       "group": "Programação e Engenharia de Software Aplicada a Dados",
+       "content": "Programação em R aplicada à coleta, preparação, exploração, análise e modelagem de dados; tidyverse (dplyr, tidyr, readr e purrr), data.table, ggplot2, Shiny, caret, tidymodels, forecast, survival e mlr3; leitura e gravação de arquivos; consumo de…",
+       "pdf": "prog.07"
       },
       {
-       "id": "yt74",
-       "group": "Dir. Adm.",
-       "content": "Aula 07 - Lei 8.112-1990 (Parte 1)",
-       "link": null,
-       "pdf": "diradm.08"
+       "id": "pdf:prog.08",
+       "group": "Programação e Engenharia de Software Aplicada a Dados",
+       "content": "Controle de versão com Git: repositórios, commits, branches, merges, pull requests, code review e resolução de conflitos; organização e documentação de projetos.",
+       "pdf": "prog.08"
       },
       {
-       "id": "yt75",
-       "group": "Dir. Adm.",
-       "content": "Aula 08 - Lei 8.112-1990 (Parte 2)",
-       "link": null,
-       "pdf": "diradm.09"
+       "id": "pdf:prog.09",
+       "group": "Programação e Engenharia de Software Aplicada a Dados",
+       "content": "Testes unitários, de integração, regressão e qualidade de dados.",
+       "pdf": "prog.09"
       },
       {
-       "id": "yt76",
-       "group": "Dir. Adm.",
-       "content": "Aula 09 - Lei 8.112-1990 (Parte 3) - Regime Disciplinar, PAD e Seguridade",
-       "link": null,
-       "pdf": "diradm.10"
+       "id": "pdf:prog.10",
+       "group": "Programação e Engenharia de Software Aplicada a Dados",
+       "content": "Ambientes virtuais, dependências, notebooks e scripts; reprodutibilidade.",
+       "pdf": "prog.10"
       },
       {
-       "id": "yt77",
-       "group": "Dir. Adm.",
-       "content": "Aula 10 - Improbidade Administrativa",
-       "link": null,
-       "pdf": "diradm.11"
+       "id": "pdf:prog.11",
+       "group": "Programação e Engenharia de Software Aplicada a Dados",
+       "content": "Noções de integração e entrega contínuas.",
+       "pdf": "prog.11"
       },
       {
-       "id": "yt78",
-       "group": "Dir. Adm.",
-       "content": "Aula 11 - Lei de Acesso à Informação e Conflito de Interesses",
-       "link": null,
-       "pdf": "diradm.12"
-      },
-      {
-       "id": "yt79",
-       "group": "Dir. Adm.",
-       "content": "Aula 12 - LGPD (Lei 13.709-2018)",
-       "link": null,
-       "pdf": "diradm.13"
-      },
-      {
-       "id": "yt80",
-       "group": "Dir. Adm.",
-       "content": "Aula 13 - Decreto 1.171-94 - Código de Ética do Servidor",
-       "link": null,
-       "pdf": "diradm.14"
-      },
-      {
-       "id": "yt81",
-       "group": "Dir. Adm.",
-       "content": "Aula 14 - Código de Conduta da Alta Administração",
-       "link": null,
-       "pdf": "diradm.15"
-      },
-      {
-       "id": "yt82",
-       "group": "Dir. Adm.",
-       "content": "Aula 15 - Legislação - Decreto 1.171",
-       "link": null,
-       "pdf": "diradm.16"
+       "id": "pdf:prog.12",
+       "group": "Programação e Engenharia de Software Aplicada a Dados",
+       "content": "Contêineres Docker e orquestração com Kubernetes.",
+       "pdf": "prog.12"
       }
      ]
     },
     {
-     "title": "Micro e Macroeconomia",
+     "title": "Análise, Inteligência de Negócios e Visualização de Dados",
      "items": [
       {
-       "id": "yt83",
-       "group": "Economia",
-       "content": "Aula 00 - Conceitos Fundamentais de Economia",
-       "link": null,
-       "pdf": "econ.01"
+       "id": "pdf:bi.01",
+       "group": "Análise, Inteligência de Negócios e Visualização de Dados",
+       "content": "Tratamento de valores ausentes, extremos, inválidos e duplicados; normalização e padronização.",
+       "pdf": "bi.01"
       },
       {
-       "id": "yt84",
-       "group": "Economia",
-       "content": "Aula 01 - Elasticidade",
-       "link": null,
-       "pdf": "econ.02"
+       "id": "pdf:bi.02",
+       "group": "Análise, Inteligência de Negócios e Visualização de Dados",
+       "content": "Análise exploratória: distribuições, relações, padrões, tendências, segmentações, anomalias e análise temporal; formulação e verificação de hipóteses analíticas. Princípios de percepção e representação visual; seleção de gráficos, escalas, eixos…",
+       "pdf": "bi.02"
       },
       {
-       "id": "yt85",
-       "group": "Economia",
-       "content": "Aula 02 - Teoria do Consumidor",
-       "link": null,
-       "pdf": "econ.03"
+       "id": "pdf:bi.03",
+       "group": "Análise, Inteligência de Negócios e Visualização de Dados",
+       "content": "Storytelling com dados; comunicação de resultados, riscos, limitações e incertezas para públicos técnicos e executivos; avaliação crítica de estudos, painéis e produtos analíticos.",
+       "pdf": "bi.03"
       },
       {
-       "id": "yt86",
-       "group": "Economia",
-       "content": "Aula 03 - Macroeconomia e Contas Nacionais",
-       "link": null,
-       "pdf": "econ.04"
+       "id": "pdf:bi.04",
+       "group": "Análise, Inteligência de Negócios e Visualização de Dados",
+       "content": "Construção e validação de indicadores e KPIs de resultado, processo, risco, eficácia, eficiência e efetividade.",
+       "pdf": "bi.04"
       },
       {
-       "id": "yt87",
-       "group": "Economia",
-       "content": "Aula 04 - Moeda",
-       "link": null,
-       "pdf": "econ.05"
-      },
-      {
-       "id": "yt88",
-       "group": "Economia",
-       "content": "Aula 05 - Balanço de Pagamentos",
-       "link": null,
-       "pdf": "econ.06"
+       "id": "pdf:bi.05",
+       "group": "Análise, Inteligência de Negócios e Visualização de Dados",
+       "content": "Business Intelligence e Power BI: modelagem, relacionamentos, medidas e DAX; painéis operacionais, táticos, executivos e estratégicos; interatividade, filtros e detalhamento.",
+       "pdf": "bi.05"
       }
      ]
     },
     {
-     "title": "Desenvolvimento de Software",
+     "title": "Qualidade, Governança, Privacidade, Segurança, Ética e IA Responsável",
      "items": [
       {
-       "id": "yt89",
-       "group": "Dev. Software",
-       "content": "Aula 00 - Lógica de Programação",
-       "link": null,
-       "pdf": "dev.01"
+       "id": "pdf:govseg.01",
+       "group": "Qualidade, Governança, Privacidade, Segurança, Ética e IA Responsável",
+       "content": "Dimensões da qualidade: exatidão ou acurácia, completude, consistência, validade, unicidade, integridade, atualidade e tempestividade; perfilamento, regras, indicadores e monitoramento. Princípios, estruturas e modelos operacionais de governança…",
+       "pdf": "govseg.01"
       },
       {
-       "id": "yt90",
-       "group": "Dev. Software",
-       "content": "Aula 01 - Java",
-       "link": null,
-       "pdf": "dev.02"
+       "id": "pdf:govseg.02",
+       "group": "Qualidade, Governança, Privacidade, Segurança, Ética e IA Responsável",
+       "content": "Limpeza, padronização, enriquecimento, reconciliação.",
+       "pdf": "govseg.02"
       },
       {
-       "id": "yt91",
-       "group": "Dev. Software",
-       "content": "Aula 02 - Java EE",
-       "link": null,
-       "pdf": "dev.03"
+       "id": "pdf:govseg.03",
+       "group": "Qualidade, Governança, Privacidade, Segurança, Ética e IA Responsável",
+       "content": "Detecção de anomalias, causa-raiz, gestão de incidentes, controles e trilhas de auditoria; qualidade aplicada a modelos analíticos e de IA.",
+       "pdf": "govseg.03"
       },
       {
-       "id": "yt92",
-       "group": "Dev. Software",
-       "content": "Aula 03 - Python",
-       "link": null,
-       "pdf": "dev.04"
+       "id": "pdf:govseg.04",
+       "group": "Qualidade, Governança, Privacidade, Segurança, Ética e IA Responsável",
+       "content": "Governança de IA",
+       "pdf": "govseg.04"
       },
       {
-       "id": "yt93",
-       "group": "Dev. Software",
-       "content": "Aula 04 - Controle de Versão e Git",
-       "link": null,
-       "pdf": "dev.05"
+       "id": "pdf:govseg.05",
+       "group": "Qualidade, Governança, Privacidade, Segurança, Ética e IA Responsável",
+       "content": "Normas Técnicas de IA",
+       "pdf": "govseg.05"
       },
       {
-       "id": "yt94",
-       "group": "Dev. Software",
-       "content": "Aula 05 - DevOps e Puppet",
-       "link": null,
-       "pdf": "dev.06"
+       "id": "pdf:govseg.06",
+       "group": "Qualidade, Governança, Privacidade, Segurança, Ética e IA Responsável",
+       "content": "Lei nº 13.709/2018, Lei Geral de Proteção de Dados Pessoais: princípios, bases legais, direitos dos titulares, agentes de tratamento, encarregado, compartilhamento, registro de operações, incidentes e responsabilização.",
+       "pdf": "govseg.06"
       },
       {
-       "id": "yt95",
-       "group": "Dev. Software",
-       "content": "Aula 06 - Docker e Kubernetes",
-       "link": null,
-       "pdf": "dev.07"
+       "id": "pdf:govseg.07",
+       "group": "Qualidade, Governança, Privacidade, Segurança, Ética e IA Responsável",
+       "content": "Privacidade desde a concepção e por padrão; necessidade, adequação e minimização; anonimização, pseudonimização, mascaramento e tokenização; proteção em análises, modelos e ambientes de teste.",
+       "pdf": "govseg.07"
       },
       {
-       "id": "yt96",
-       "group": "Dev. Software",
-       "content": "Aula 07 - Elasticsearch",
-       "link": null,
-       "pdf": "dev.08"
+       "id": "pdf:govseg.08",
+       "group": "Qualidade, Governança, Privacidade, Segurança, Ética e IA Responsável",
+       "content": "Confidencialidade, integridade, disponibilidade, autenticidade e não repúdio; classificação da informação. Gestão de identidades e acessos; RBAC, ABAC, privilégio mínimo e segregação de funções.",
+       "pdf": "govseg.08"
       },
       {
-       "id": "yt97",
-       "group": "Dev. Software",
-       "content": "Aula 08 - Aviso Importante (somente em videoaula)",
-       "link": null,
-       "pdf": "dev.09"
+       "id": "pdf:govseg.09",
+       "group": "Qualidade, Governança, Privacidade, Segurança, Ética e IA Responsável",
+       "content": "Criptografia, gestão de chaves e segredos.",
+       "pdf": "govseg.09"
       },
       {
-       "id": "yt98",
-       "group": "Dev. Software",
-       "content": "Aula 09 - Arquitetura de Software, MASA e API Gateway (somente em videoaula)",
-       "link": null,
-       "pdf": "dev.10"
+       "id": "pdf:govseg.10",
+       "group": "Qualidade, Governança, Privacidade, Segurança, Ética e IA Responsável",
+       "content": "Cópias de segurança, continuidade e resposta a incidentes.",
+       "pdf": "govseg.10"
       },
       {
-       "id": "yt99",
-       "group": "Dev. Software",
-       "content": "Aula 10 - ActiveMQ",
-       "link": null,
-       "pdf": "dev.11"
+       "id": "pdf:govseg.11",
+       "group": "Qualidade, Governança, Privacidade, Segurança, Ética e IA Responsável",
+       "content": "Segurança de APIs, bancos, pipelines, nuvem, repositórios e cadeia de suprimentos; noções de Zero Trust.",
+       "pdf": "govseg.11"
       },
       {
-       "id": "yt100",
-       "group": "Dev. Software",
-       "content": "Aula 11 - Blockchain",
-       "link": null,
-       "pdf": "dev.12"
+       "id": "pdf:govseg.12",
+       "group": "Qualidade, Governança, Privacidade, Segurança, Ética e IA Responsável",
+       "content": "ISO/IEC 27001 e 27002.",
+       "pdf": "govseg.12"
       }
      ]
     },
     {
-     "title": "Banco de Dados e Ciência de Dados",
+     "title": "Inteligência de Decisão",
      "items": [
       {
-       "id": "yt101",
-       "group": "BD e Ciência Dados",
-       "content": "Aula 00 - Conceitos Básicos de Banco de Dados",
-       "link": null,
-       "pdf": "bd.01"
-      },
-      {
-       "id": "yt102",
-       "group": "BD e Ciência Dados",
-       "content": "Aula 01 - Modelagem Conceitual e Modelo Entidade-Relacionamento",
-       "link": null,
-       "pdf": "bd.02"
-      },
-      {
-       "id": "yt103",
-       "group": "BD e Ciência Dados",
-       "content": "Aula 02 - SGBDs Relacionais, Restrições de Integridade e Álgebra Relacional",
-       "link": null,
-       "pdf": "bd.03"
-      },
-      {
-       "id": "yt104",
-       "group": "BD e Ciência Dados",
-       "content": "Aula 03 - SQL (DDL e DML)",
-       "link": null,
-       "pdf": "bd.04"
-      },
-      {
-       "id": "yt105",
-       "group": "BD e Ciência Dados",
-       "content": "Aula 04 - BI, Data Warehouse e Modelagem Dimensional",
-       "link": null,
-       "pdf": "bd.05"
-      },
-      {
-       "id": "yt106",
-       "group": "BD e Ciência Dados",
-       "content": "Aula 05 - Aprendizado Supervisionado",
-       "link": null,
-       "pdf": "bd.06"
-      },
-      {
-       "id": "yt107",
-       "group": "BD e Ciência Dados",
-       "content": "Aula 06 - Aprendizado Não Supervisionado",
-       "link": null,
-       "pdf": "bd.07"
-      },
-      {
-       "id": "yt108",
-       "group": "BD e Ciência Dados",
-       "content": "Aula 07 - Visão Computacional, Redes Neurais e Deep Learning",
-       "link": null,
-       "pdf": "bd.08"
-      },
-      {
-       "id": "yt109",
-       "group": "BD e Ciência Dados",
-       "content": "Aula 08 - Machine Learning Aplicado e PLN",
-       "link": null,
-       "pdf": "bd.09"
-      },
-      {
-       "id": "yt110",
-       "group": "BD e Ciência Dados",
-       "content": "Aula 09 - Big Data, NoSQL e Hadoop",
-       "link": null,
-       "pdf": "bd.10"
-      },
-      {
-       "id": "yt111",
-       "group": "BD e Ciência Dados",
-       "content": "Aula 10 - DMBOK e Qualidade de Dados",
-       "link": null,
-       "pdf": "bd.11"
-      },
-      {
-       "id": "yt112",
-       "group": "BD e Ciência Dados",
-       "content": "Aula 11 - MLOps",
-       "link": null,
-       "pdf": "bd.12"
-      },
-      {
-       "id": "yt113",
-       "group": "BD e Ciência Dados",
-       "content": "Aula 12 - IA Responsável",
-       "link": null,
-       "pdf": "bd.13"
+       "id": "pdf:decisao.01",
+       "group": "Inteligência de Decisão",
+       "content": "Inteligência de decisão, setor público e contexto institucional. Definição, estruturação e decomposição de problemas; tradução de necessidades de negócio em perguntas analíticas; hipóteses, premissas, restrições e incertezas. Análise de cenários…",
+       "pdf": "decisao.01"
       }
      ]
     },
     {
-     "title": "Segurança da Informação",
+     "title": "Setor Público e Contexto Institucional",
      "items": [
       {
-       "id": "yt114",
-       "group": "Segurança",
-       "content": "Aula 07 - Princípios de Segurança",
-       "link": null,
-       "pdf": "seg.01"
+       "id": "pdf:setpub.01",
+       "group": "Setor Público e Contexto Institucional",
+       "content": "Apresentação do Curso",
+       "pdf": "setpub.01"
       },
       {
-       "id": "yt115",
-       "group": "Segurança",
-       "content": "Aula 08 - Firewall e Proxy",
-       "link": null,
-       "pdf": "seg.02"
+       "id": "pdf:setpub.02",
+       "group": "Setor Público e Contexto Institucional",
+       "content": "Planejamento (Parte I)",
+       "pdf": "setpub.02"
       },
       {
-       "id": "yt116",
-       "group": "Segurança",
-       "content": "Aula 09 - SSL e TLS",
-       "link": null,
-       "pdf": "seg.03"
+       "id": "pdf:setpub.03",
+       "group": "Setor Público e Contexto Institucional",
+       "content": "Planejamento - Ferramentas estratégicas",
+       "pdf": "setpub.03"
       },
       {
-       "id": "yt117",
-       "group": "Segurança",
-       "content": "Aula 10 - Ataques a Redes de Computadores",
-       "link": null,
-       "pdf": "seg.04"
+       "id": "pdf:setpub.04",
+       "group": "Setor Público e Contexto Institucional",
+       "content": "Controle. Indicadores",
+       "pdf": "setpub.04"
       },
       {
-       "id": "yt118",
-       "group": "Segurança",
-       "content": "Aula 11 - ISO 27017, NIST, MITRE ATT&CK (somente em PDF)",
-       "link": null,
-       "pdf": "seg.05"
+       "id": "pdf:setpub.05",
+       "group": "Setor Público e Contexto Institucional",
+       "content": "Gestão de Processos",
+       "pdf": "setpub.05"
       },
       {
-       "id": "yt119",
-       "group": "Segurança",
-       "content": "Aula 12 - CIS Controls 8",
-       "link": null,
-       "pdf": "seg.06"
+       "id": "pdf:setpub.06",
+       "group": "Setor Público e Contexto Institucional",
+       "content": "Gestão de Projetos",
+       "pdf": "setpub.06"
       },
       {
-       "id": "yt120",
-       "group": "Segurança",
-       "content": "Aula 13 - Criptografia",
-       "link": null,
-       "pdf": "seg.07"
+       "id": "pdf:setpub.07",
+       "group": "Setor Público e Contexto Institucional",
+       "content": "Governabilidade. Governança. Accountability",
+       "pdf": "setpub.07"
       },
       {
-       "id": "yt121",
-       "group": "Segurança",
-       "content": "Aula 14 - Assinatura Digital",
-       "link": null,
-       "pdf": "seg.08"
+       "id": "pdf:setpub.08",
+       "group": "Setor Público e Contexto Institucional",
+       "content": "Transparência",
+       "pdf": "setpub.08"
       },
       {
-       "id": "yt122",
-       "group": "Segurança",
-       "content": "Aula 17 - Plano de Continuidade de Negócio e ISO 22313",
-       "link": null,
-       "pdf": "seg.09"
+       "id": "pdf:setpub.09",
+       "group": "Setor Público e Contexto Institucional",
+       "content": "Governo Eletrônico",
+       "pdf": "setpub.09"
+      },
+      {
+       "id": "pdf:setpub.10",
+       "group": "Setor Público e Contexto Institucional",
+       "content": "Gestão por Resultados",
+       "pdf": "setpub.10"
+      },
+      {
+       "id": "pdf:setpub.11",
+       "group": "Setor Público e Contexto Institucional",
+       "content": "Empreendedorismo Governamental",
+       "pdf": "setpub.11"
+      },
+      {
+       "id": "pdf:setpub.12",
+       "group": "Setor Público e Contexto Institucional",
+       "content": "Políticas Públicas",
+       "pdf": "setpub.12"
+      },
+      {
+       "id": "pdf:setpub.13",
+       "group": "Setor Público e Contexto Institucional",
+       "content": "Políticas Públicas no Estado Brasileiro Contemporâneo",
+       "pdf": "setpub.13"
+      },
+      {
+       "id": "pdf:setpub.14",
+       "group": "Setor Público e Contexto Institucional",
+       "content": "Políticas Públicas - Federalismo, Descentralização, Sistemas e Arranjos",
+       "pdf": "setpub.14"
       }
      ]
-    }
-   ]
-  },
-  {
-   "title": "Revisão, edital e prova",
-   "kind": "list",
-   "groups": [
+    },
     {
-     "title": null,
+     "title": "Língua Inglesa",
      "items": [
       {
-       "id": "yt123",
-       "group": "Provas",
-       "content": "Correções das provas de português: ficam na coluna Correção da aba Provas",
-       "link": null,
-       "note": "Abrir Provas"
+       "id": "pdf:ingles.01",
+       "group": "Língua Inglesa",
+       "content": "Noções Iniciais de Inglês",
+       "pdf": "ingles.01"
       },
       {
-       "id": "yt124",
-       "group": "Revisão",
-       "content": "Análise do edital BACEN Analista TI",
-       "link": "https://www.youtube.com/results?search_query=concurso+BACEN+analista+TI+edital+an%C3%A1lise"
+       "id": "pdf:ingles.02",
+       "group": "Língua Inglesa",
+       "content": "Formação de Frases, Substantivos, Artigos, Pronomes e Preposições - FGV",
+       "pdf": "ingles.02"
       },
       {
-       "id": "yt125",
-       "group": "Revisão",
-       "content": "Revisão e aulões BACEN TI",
-       "link": "https://www.youtube.com/results?search_query=BACEN+analista+TI+revis%C3%A3o+aul%C3%A3o"
+       "id": "pdf:ingles.03",
+       "group": "Língua Inglesa",
+       "content": "Conjunções, Adjetivos, Advérbios, Prefixos e Sufixos - FGV",
+       "pdf": "ingles.03"
       },
       {
-       "id": "yt126",
-       "group": "Revisão",
-       "content": "Como a FGV cobra TI",
-       "link": "https://www.youtube.com/results?search_query=FGV+quest%C3%B5es+de+TI+como+a+banca+cobra"
+       "id": "pdf:ingles.04",
+       "group": "Língua Inglesa",
+       "content": "Verbos Frasais, Auxiliares e Modais - FGV",
+       "pdf": "ingles.04"
       },
       {
-       "id": "yt127",
-       "group": "Revisão",
-       "content": "Correção de provas FGV de TI",
-       "link": "https://www.youtube.com/results?search_query=corre%C3%A7%C3%A3o+prova+FGV+analista+TI"
+       "id": "pdf:ingles.05",
+       "group": "Língua Inglesa",
+       "content": "Presente, Passado e Futuro Simples - FGV",
+       "pdf": "ingles.05"
+      },
+      {
+       "id": "pdf:ingles.06",
+       "group": "Língua Inglesa",
+       "content": "Tempos Verbais Avançados - FGV",
+       "pdf": "ingles.06"
+      },
+      {
+       "id": "pdf:ingles.07",
+       "group": "Língua Inglesa",
+       "content": "Idiomas, Discursos, Numerais, Marcadores, Questions-Tags",
+       "pdf": "ingles.07"
+      },
+      {
+       "id": "pdf:ingles.08",
+       "group": "Língua Inglesa",
+       "content": "Questões Comentadas FGV",
+       "pdf": "ingles.08"
+      }
+     ]
+    },
+    {
+     "title": "Legislação",
+     "items": [
+      {
+       "id": "pdf:legis.01",
+       "group": "Legislação",
+       "content": "1. Responsabilidade e Regime Funcional do Servidor Público: 2.1 Deveres e vedações. 2.2 Responsabilização administrativa, civil e penal. 2.3 Processo administrativo disciplinar e sanções. 5.3. Lei no 8.112/1990 e suas alterações [...]",
+       "pdf": "legis.01"
+      },
+      {
+       "id": "pdf:legis.02",
+       "group": "Legislação",
+       "content": "3. Improbidade Administrativa: 3.1 Atos de improbidade administrativa. 3.2 Responsabilização por atos de improbidade. 3.3 Aplicação da legislação em situações concretas. 5. Legislação: 5.1 Lei no 8.429/1992 e suas alterações [...]",
+       "pdf": "legis.02"
+      },
+      {
+       "id": "pdf:legis.03",
+       "group": "Legislação",
+       "content": "4. Responsabilização de Pessoas Jurídicas por Atos Contra a Administração Pública: 4.1 Responsabilidade objetiva. 4.2 Atos lesivos contra a Administração Pública. 4.3 Acordo de leniência e programas de integridade. 5.2 Lei no 12.846/2013 [...]",
+       "pdf": "legis.03"
+      }
+     ]
+    },
+    {
+     "title": "Ética",
+     "items": [
+      {
+       "id": "pdf:etica.01",
+       "group": "Ética",
+       "content": "Apresentação - Ética",
+       "pdf": "etica.01"
+      },
+      {
+       "id": "pdf:etica.02",
+       "group": "Ética",
+       "content": "Ética, moral, princípios, valores e a lei",
+       "pdf": "etica.02"
+      },
+      {
+       "id": "pdf:etica.03",
+       "group": "Ética",
+       "content": "Ética no Serviço Público",
+       "pdf": "etica.03"
       }
      ]
     }
@@ -2269,19 +2930,19 @@
  ],
  "defaults": {
   "start": "2026-12-26",
-  "end": "2027-03-28",
-  "examDate": null,
+  "end": "2027-04-11",
+  "examDate": "2027-04-11",
   "goal": 0.8,
   "alert": 0.6,
   "weeklyHours": 26.0,
   "portPerDay": 15,
   "dayMinutes": 30,
   "streakGoal": 30,
-  "essayGoal": 13,
+  "essayGoal": 15,
   "perGroup": 15,
   "qcFromYear": 2022,
   "redoDays": 7,
-  "mockCount": 7,
+  "mockCount": 8,
   "cutoff": null
  },
  "reasons": [

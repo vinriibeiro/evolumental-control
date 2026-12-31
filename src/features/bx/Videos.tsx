@@ -12,7 +12,7 @@ export default function VideosPage() {
   return <BxGate>{(bx) => <Videos bx={bx} />}</BxGate>
 }
 
-type Item = (typeof YOUTUBE)[number]['groups'][number]['items'][number] & { pdf?: string; note?: string }
+type Item = { id: string; group: string; content: string; link?: string | null; pdf?: string; note?: string }
 const linkOf = (i: Item) => (i.pdf ? (PDF.get(i.pdf) ? pdfVideos(PDF.get(i.pdf)!) : null) : i.link)
 const subjectIdByGroup = (title: string | null) => (title ? [...SUBJECT.values()].find((s) => s.name === title)?.id : undefined)
 

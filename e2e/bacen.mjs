@@ -1,5 +1,5 @@
-// Plano BACEN de ponta a ponta no modo local: ativa o plano importando a planilha, usa o rodízio do Edital,
-// o modo foco (cronômetro → salvar), o caderno de erros, as provas de português e os ajustes.
+// Plano BACEN (Perfil 3: Inteligência de Dados) de ponta a ponta no modo local:
+// ativa o plano, usa o rodízio do Edital, o modo foco, o caderno de erros, provas PT + RLM e ajustes.
 // Requer `npx vite --port 5186` em outro terminal.
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
@@ -18,20 +18,21 @@ try {
   await page.goto(base)
   await button('Ativar meu plano').click()
   await page.getByText('Próximo bloco do ciclo').waitFor()
-  // números da planilha em 27/12: 27 questões, 67% de acerto, 2h08 na semana, bloco 3 de Infraestrutura faltando 1h54
-  await page.getByText('Matérias 15 + Português 12 · 18 acertos').waitFor()
-  assert.match(await page.locator('main').innerText(), /3 · Infraestrutura[\s\S]*faltam 1h54/)
+  await page.getByText('Prova em 11/04/2027').waitFor()
+  await page.getByText('Matérias 0 + Port 12 + RLM 0 · 6 acertos').waitFor()
+  assert.match(await page.locator('main').innerText(), /2 · Fundamentos, Arquitetura, Modelagem e Bancos de Dados/)
   await shot('painel')
 
-  // Edital: marcar a teoria do PDF 2 libera o G1 dele e o G2 do PDF 1
-  await page.goto(base + '/edital#engsw')
+  // Edital: marcar teoria dos 2 primeiros PDFs de Bancos de Dados libera G1 e G2
+  await page.goto(base + '/edital#dados')
   const row = (title) => page.locator('tr').filter({ hasText: title })
-  await row('Aula 01 - Scrum').getByRole('checkbox').click()
-  await page.waitForFunction(() => document.querySelectorAll('.bx-cell[data-state="open"]').length >= 2)
-  await row('Aula 01 - Scrum').getByRole('button', { name: 'G1', exact: true }).click()
-  await page.getByLabel('G1 de Aula 01 - Scrum: acertos/total').fill('10/15')
+  await row('Conceitos de dado').getByRole('checkbox').click()
+  await row('Arquiteturas e plataformas de dados').getByRole('checkbox').click()
+  await page.waitForFunction(() => document.querySelectorAll('.bx-cell[data-state="open"]').length >= 3)
+  await row('Arquiteturas e plataformas de dados').getByRole('button', { name: 'G1', exact: true }).click()
+  await page.locator('input[aria-label^="G1 de Arquiteturas"]').fill('12/15')
   await page.keyboard.press('Enter')
-  await row('Aula 01 - Scrum').getByRole('button', { name: '10/15', exact: true }).waitFor()
+  await row('Arquiteturas e plataformas de dados').getByRole('button', { name: '12/15', exact: true }).waitFor()
   await shot('edital')
 
   // Modo foco: cronômetro → finalizar → salvar
@@ -45,12 +46,12 @@ try {
   await shot('foco')
   await button('Finalizar e salvar').click()
   await page.getByText('Finalizar e salvar').first().waitFor()
-  await page.getByPlaceholder('Ex.: parei na página 27').fill('Teste do modo foco')
+  await page.getByPlaceholder('Ex.: parei na página 27').fill('Teste do modo foco RLM')
   await button('Salvar sessão').click()
   await button('Iniciar').waitFor()
   await page.goto(base + '/diario')
   await button('Sessões do cronômetro').click()
-  await page.getByText('Teste do modo foco').waitFor()
+  await page.getByText('Teste do modo foco RLM').waitFor()
 
   // Caderno de erros
   await page.goto(base + '/erros')
@@ -61,12 +62,17 @@ try {
   await page.getByRole('heading', { name: 'Crase antes de verbo' }).waitFor()
   await shot('erros')
 
-  // Provas de português
+  // Provas FGV: Português e RLM (50 cada)
   await page.goto(base + '/provas')
   await page.getByRole('button', { name: 'TJ-RJ 2026 - Analista de Sistemas' }).click()
   await page.getByLabel('Acertos (de 20)').fill('15')
   await button('Salvar').click()
   await page.getByText('15/20', { exact: true }).waitFor()
+  await page.getByRole('button', { name: /RLM/ }).click()
+  await page.getByRole('button', { name: 'DATAPREV 2026 - Inteligência da Informação' }).click()
+  await page.getByLabel('Acertos (de 5)').fill('4')
+  await button('Salvar').click()
+  await page.getByText('4/5', { exact: true }).waitFor()
 
   // Ajustes
   await page.goto(base + '/ajustes')
@@ -77,7 +83,7 @@ try {
   // Painel depois de tudo e celular sem rolagem lateral
   await page.goto(base + '/')
   await page.getByText('meta 28h', { exact: false }).waitFor()
-  for (const path of ['/', '/foco', '/ciclo', '/edital', '/erros', '/provas', '/diario']) {
+  for (const path of ['/', '/foco', '/ciclo', '/edital', '/erros', '/provas', '/provas?materia=rlm', '/diario']) {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto(base + path)
     await page.waitForTimeout(600)

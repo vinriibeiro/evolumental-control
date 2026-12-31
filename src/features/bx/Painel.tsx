@@ -23,7 +23,8 @@ function Painel({ bx, s }: { bx: Bx; s: Stats }) {
         <span className="bx-orb -top-24 left-1/3 size-72" style={{ background: 'var(--accent)', opacity: 0.12 }} aria-hidden />
         <div className="relative flex min-w-0 flex-col">
           <div className="flex flex-wrap items-center gap-2">
-            <Chip color="var(--gold)">BACEN · Analista de TI · FGV</Chip>
+            <Chip color="var(--gold)">BACEN · Inteligência de Dados · FGV</Chip>
+            {cfg.examDate && <Chip color="var(--accent)">Prova em {dm(cfg.examDate)}/{cfg.examDate.slice(0, 4)}</Chip>}
             {s.streak.current > 0 && (
               <Chip color="var(--streak)">
                 <Flame className="size-3.5" /> {s.streak.current} {s.streak.current === 1 ? 'dia seguido' : 'dias seguidos'}
@@ -119,7 +120,7 @@ function Painel({ bx, s }: { bx: Bx; s: Stats }) {
 
       {/* KPIs */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <Stat label="Questões resolvidas" icon={<Target />} accent="var(--accent)" value={<CountUp value={s.totals.questions} />} hint={`Matérias ${s.totals.matQ} + Português ${s.totals.portQ} · ${s.totals.correct} acertos`} />
+        <Stat label="Questões resolvidas" icon={<Target />} accent="var(--accent)" value={<CountUp value={s.totals.questions} />} hint={`Matérias ${s.totals.matQ} + Port ${s.totals.portQ} + RLM ${s.totals.rlmQ} · ${s.totals.correct} acertos`} />
         <Stat
           label="Acerto geral"
           icon={<Brain />}
@@ -137,12 +138,13 @@ function Painel({ bx, s }: { bx: Bx; s: Stats }) {
         </Stat>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-7">
         <Mini to="/edital" icon={BookOpenCheck} label="Teoria" value={`${s.totals.theoryDone} / ${s.totals.theoryTotal}`} progress={s.totals.theoryDone / s.totals.theoryTotal} />
         <Mini to="/edital" icon={Layers} label="Blocos G1–G4" value={`${s.totals.groupsDone} / ${s.totals.theoryTotal * 4}`} progress={s.totals.groupsDone / (s.totals.theoryTotal * 4)} />
         <Mini to="/provas" icon={NotebookPen} label="Provas PT" value={`${s.port.provasDone} / 50`} progress={s.port.provasDone / 50} hint={s.port.provaAvg !== null ? `média ${pct(s.port.provaAvg)}` : undefined} />
+        <Mini to="/provas?materia=rlm" icon={NotebookPen} label="Provas RLM" value={`${s.rlm.provasDone} / 50`} progress={s.rlm.provasDone / 50} hint={s.rlm.provaAvg !== null ? `média ${pct(s.rlm.provaAvg)}` : undefined} color="#818cf8" />
         <Mini to="/simulados" icon={Trophy} label="Simulados" value={`${s.sims.done} / ${cfg.mockCount}`} progress={s.sims.done / cfg.mockCount} hint={s.sims.next ? `próximo ${dm(s.sims.next.date)}` : undefined} color="var(--gold)" />
-        <Mini to="/redacao" icon={PenLine} label="Redações" value={`${s.redacao.done} / ${cfg.essayGoal}`} progress={s.redacao.done / cfg.essayGoal} hint={s.redacao.avg !== null ? `nota média ${Math.round(s.redacao.avg)}` : undefined} color="#c084fc" />
+        <Mini to="/redacao" icon={PenLine} label="Discursivas" value={`${s.redacao.done} / ${cfg.essayGoal}`} progress={s.redacao.done / cfg.essayGoal} hint={s.redacao.avg !== null ? `nota média ${Math.round(s.redacao.avg)}` : undefined} color="#c084fc" />
         <Mini to="/erros" icon={RotateCcw} label="Para refazer" value={String(s.erros.today.length)} hint={`${s.erros.total} erros anotados`} color={s.erros.today.length ? 'var(--danger)' : undefined} />
       </div>
 
@@ -155,10 +157,13 @@ function Painel({ bx, s }: { bx: Bx; s: Stats }) {
             <Todo n={2} to="/erros" title="Erros" done={s.erros.today.length === 0}>
               {s.erros.today.length ? `${s.erros.today.length} ${s.erros.today.length === 1 ? 'questão' : 'questões'} para refazer hoje` : 'Nenhuma questão para refazer hoje'}
             </Todo>
-            <Todo n={3} to="/provas" title="Português">
+            <Todo n={3} to="/provas" title="Português (FGV)">
               {cfg.portPerDay} questões no dia{s.port.nextProva ? ` · próxima prova: ${s.port.nextProva.name}` : ''}
             </Todo>
-            <Todo n={4} to="/redacao" title="Redação" done={!s.redacao.nextTema}>
+            <Todo n={4} to="/provas?materia=rlm" title="RLM (FGV)">
+              {s.rlm.nextProva ? `Próxima prova: ${s.rlm.nextProva.name} (${s.rlm.nextProva.qtd}q)` : 'Todas as 50 provas de RLM feitas'}
+            </Todo>
+            <Todo n={5} to="/redacao" title="Discursiva" done={!s.redacao.nextTema}>
               {s.redacao.nextTema ? `Tema da semana: ${s.redacao.nextTema.tema}` : 'Todos os temas feitos'}
             </Todo>
           </ol>
@@ -179,18 +184,18 @@ function Painel({ bx, s }: { bx: Bx; s: Stats }) {
                   <Dot color={CYCLE_COLOR[p.key]} />
                   <span className="truncate text-ink">{p.label}</span>
                 </span>
-                <span className="bx-num hidden text-right text-muted sm:block" title="Questões na prova (2024)">
+                <span className="bx-num hidden text-right text-muted sm:block" title="Questões na prova (Edital 2026)">
                   {p.weight}q
                 </span>
                 <Pct value={p.rate} cfg={cfg} className="text-right" />
                 <div className="flex items-center gap-2">
-                  <Bar className="flex-1" value={p.atStake / 25} color={CYCLE_COLOR[p.key]} label="Pontos em jogo" />
+                  <Bar className="flex-1" value={p.atStake / 10} color={CYCLE_COLOR[p.key]} label="Pontos em jogo" />
                   <span className="bx-num w-8 text-right font-semibold text-ink">{p.atStake.toFixed(p.atStake % 1 ? 1 : 0)}</span>
                 </div>
                 <Chip className="hidden justify-center sm:inline-flex">{p.focus}</Chip>
               </div>
             ))}
-            <p className="pt-2 text-[11px] text-faint">Base: {EXAM_QUESTIONS} questões da prova FGV de 2024, por bloco do ciclo.</p>
+            <p className="pt-2 text-[11px] text-faint">Base: {EXAM_QUESTIONS} questões do Edital nº 01/2026 (Perfil 3 · Inteligência de Dados · FGV).</p>
           </div>
         </Panel>
       </div>
@@ -251,9 +256,9 @@ function Painel({ bx, s }: { bx: Bx; s: Stats }) {
               ))}
               <tr>
                 <td>
-                  <span className="flex items-center gap-2 font-medium text-ink">
+                  <Link to="/provas" className="flex items-center gap-2 font-medium text-ink hover:text-accent">
                     <Dot color={SUBJECT_INFO.get('port')!.color} /> Português (provas + avulsas)
-                  </span>
+                  </Link>
                 </td>
                 <td className="text-xs text-faint">—</td>
                 <td className="text-xs text-faint">—</td>
@@ -263,6 +268,21 @@ function Painel({ bx, s }: { bx: Bx; s: Stats }) {
                 </td>
                 <td className="bx-num text-right text-muted">{hm(bx.studies.filter((x) => x.subject === 'port').reduce((t, x) => t + x.seconds, 0) / 60)}</td>
                 <td className="truncate text-xs text-muted">{s.port.nextProva ? `Próxima: ${s.port.nextProva.name}` : 'Todas as provas feitas'}</td>
+              </tr>
+              <tr>
+                <td>
+                  <Link to="/provas?materia=rlm" className="flex items-center gap-2 font-medium text-ink hover:text-accent">
+                    <Dot color={SUBJECT_INFO.get('rlm')!.color} /> Raciocínio Lógico-Matemático (provas + avulsas)
+                  </Link>
+                </td>
+                <td className="text-xs text-faint">—</td>
+                <td className="text-xs text-faint">—</td>
+                <td className="bx-num text-right text-muted">{s.rlm.questions}</td>
+                <td className="text-right">
+                  <Pct value={s.rlm.rate} cfg={cfg} />
+                </td>
+                <td className="bx-num text-right text-muted">{hm(bx.studies.filter((x) => x.subject === 'rlm').reduce((t, x) => t + x.seconds, 0) / 60)}</td>
+                <td className="truncate text-xs text-muted">{s.rlm.nextProva ? `Próxima: ${s.rlm.nextProva.name}` : 'Todas as provas feitas'}</td>
               </tr>
             </tbody>
           </table>
@@ -284,7 +304,10 @@ function Painel({ bx, s }: { bx: Bx; s: Stats }) {
             <div className="space-y-2.5">
               {s.subjects
                 .map((m) => ({ id: m.subject.id, label: m.subject.short, color: m.subject.color, sec: m.seconds }))
-                .concat([{ id: 'port', label: 'Português', color: SUBJECT_INFO.get('port')!.color, sec: bx.studies.filter((x) => x.subject === 'port').reduce((t, x) => t + x.seconds, 0) }])
+                .concat([
+                  { id: 'port', label: 'Português', color: SUBJECT_INFO.get('port')!.color, sec: bx.studies.filter((x) => x.subject === 'port').reduce((t, x) => t + x.seconds, 0) },
+                  { id: 'rlm', label: 'RLM', color: SUBJECT_INFO.get('rlm')!.color, sec: bx.studies.filter((x) => x.subject === 'rlm').reduce((t, x) => t + x.seconds, 0) },
+                ])
                 .sort((a, b) => b.sec - a.sec)
                 .slice(0, 6)
                 .map((r, _i, arr) => (

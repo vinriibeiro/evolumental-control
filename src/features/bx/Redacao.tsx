@@ -26,11 +26,11 @@ function Redacao({ bx, s }: { bx: Bx; s: Stats }) {
 
   return (
     <Page
-      kicker="Discursiva FGV"
-      title="Redação"
-      subtitle="Escreva à mão no tempo da prova (1 hora), conte as linhas e se avalie nos três critérios de 0 a 10. A nota final é a média em escala de 0 a 100. No cronômetro, use a matéria Redação."
+      kicker="Discursiva FGV · Perfil 3: Inteligência de Dados"
+      title="Discursiva"
+      subtitle="Edital nº 01/2026: 2 questões discursivas de até 30 linhas (20 pontos cada, mínimo de 10 pontos por questão). Treine à mão, conte as linhas e se avalie nos três critérios. No cronômetro, use a matéria Discursiva."
       actions={
-        <Btn icon={<Plus className="size-4" />} onClick={() => setOpen({ n: nextN, week: 'Seu tema', tema: '', tipo: 'Dissertação', eixo: null })}>
+        <Btn icon={<Plus className="size-4" />} onClick={() => setOpen({ n: nextN, week: 'Seu tema', tema: '', tipo: 'Questão discursiva (30 linhas)', eixo: null })}>
           Tema próprio
         </Btn>
       }

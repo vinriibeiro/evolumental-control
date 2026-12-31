@@ -22,6 +22,7 @@ import {
   CYCLE_MEMBERS,
   PDF,
   PROVAS,
+  PROVAS_RLM,
   SUBJECT,
   SUBJECT_INFO,
   TEMAS,
@@ -67,7 +68,9 @@ function contentsOf(bx: Bx, subject: string) {
   }
   if (subject === 'port')
     return { label: 'Provas FGV de português', items: PROVAS.map((p) => ({ id: `prova:${p.n}`, label: `${bx.provas.has(p.n) ? '✓ ' : ''}${p.n}. ${p.name}`, source: { kind: 'exercise', id: `bx:prova:${p.n}`, label: p.name } as SessionSource })) }
-  if (subject === 'red') return { label: 'Temas de redação', items: TEMAS.map((t) => ({ id: `tema:${t.n}`, label: `${t.n}. ${t.tema}`, source: { kind: 'exercise', id: `bx:red:${t.n}`, label: t.tema } as SessionSource })) }
+  if (subject === 'rlm')
+    return { label: 'Provas FGV de RLM', items: PROVAS_RLM.map((p) => ({ id: `rlm:${p.n}`, label: `${bx.provasRlm.has(p.n) ? '✓ ' : ''}${p.n}. ${p.name}`, source: { kind: 'exercise', id: `bx:rlm:${p.n}`, label: p.name } as SessionSource })) }
+  if (subject === 'red') return { label: 'Temas de discursiva', items: TEMAS.map((t) => ({ id: `tema:${t.n}`, label: `${t.n}. ${t.tema}`, source: { kind: 'exercise', id: `bx:red:${t.n}`, label: t.tema } as SessionSource })) }
   return { label: '', items: [] }
 }
 
@@ -87,8 +90,19 @@ function Setup({ bx, s }: { bx: Bx; s: Stats }) {
       const subject = CYCLE_MEMBERS[block.subject][0]
       const sub = SUBJECT.get(subject)
       const step = s.subjects.find((x) => x.subject.id === subject)?.next
-      const content = step && step.kind !== 'done' ? step.pdf.key : subject === 'port' ? (s.port.nextProva ? `prova:${s.port.nextProva.n}` : '') : ''
-      const activity: ActivityType = step?.kind === 'group' || sub?.mode === 'questoes' || subject === 'port' ? 'questions' : 'theory'
+      const content =
+        step && step.kind !== 'done'
+          ? step.pdf.key
+          : subject === 'port'
+            ? s.port.nextProva
+              ? `prova:${s.port.nextProva.n}`
+              : ''
+            : subject === 'rlm'
+              ? s.rlm.nextProva
+                ? `rlm:${s.rlm.nextProva.n}`
+                : ''
+              : ''
+      const activity: ActivityType = step?.kind === 'group' || sub?.mode === 'questoes' || subject === 'port' || subject === 'rlm' ? 'questions' : 'theory'
       return { subject, content, activity, minutes: block.left || null }
     }
     return { subject: 'port', content: '', activity: 'questions' as ActivityType, minutes: null }
@@ -148,7 +162,7 @@ function Setup({ bx, s }: { bx: Bx; s: Stats }) {
                 onChange={(e) => {
                   setSubject(e.target.value)
                   setContent('')
-                  if (e.target.value === 'port') setActivity('questions')
+                  if (e.target.value === 'port' || e.target.value === 'rlm') setActivity('questions')
                 }}
               >
                 {ALL_SUBJECTS.map((x) => (
@@ -501,7 +515,15 @@ function Review({ bx, s, session }: { bx: Bx; s: Stats; session: SessionWithPaus
   const settings = useSettings()
   const net = netSeconds(session, session.pauses)
   const [subject, setSubject] = useState(session.subject_id ? (bx.bxBySubject.get(session.subject_id) ?? '') : '')
-  const initialContent = session.topic_id ? (bx.pdfByTopic.get(session.topic_id) ?? '') : session.source?.id?.startsWith('bx:prova:') ? `prova:${session.source.id.slice(9)}` : session.source?.id?.startsWith('bx:red:') ? `tema:${session.source.id.slice(7)}` : ''
+  const initialContent = session.topic_id
+    ? (bx.pdfByTopic.get(session.topic_id) ?? '')
+    : session.source?.id?.startsWith('bx:prova:')
+      ? `prova:${session.source.id.slice(9)}`
+      : session.source?.id?.startsWith('bx:rlm:')
+        ? `rlm:${session.source.id.slice(7)}`
+        : session.source?.id?.startsWith('bx:red:')
+          ? `tema:${session.source.id.slice(7)}`
+          : ''
   const [content, setContent] = useState(initialContent)
   const [activity, setActivity] = useState<ActivityType>(session.activity_type)
   const [pages, setPages] = useState('')

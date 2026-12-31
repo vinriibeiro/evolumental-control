@@ -1,5 +1,5 @@
 {
- "snapshot": "2026-12-27T16:00:00-03:00",
+ "snapshot": "2026-12-31T13:00:00-03:00",
  "sessions": [
   {
    "start": "2026-12-26T12:01:54-03:00",
@@ -7,7 +7,7 @@
    "net": 1805,
    "paused": 0,
    "subject": "port",
-   "activity": "theory",
+   "activity": "questions",
    "pdf": null,
    "content": "DATAPREV 2026 - Inteligência da Informação",
    "pages": null,
@@ -20,7 +20,7 @@
    "net": 862,
    "paused": 430,
    "subject": "port",
-   "activity": "theory",
+   "activity": "questions",
    "pdf": null,
    "content": "DATAPREV 2026 - Inteligência da Informação",
    "pages": null,
@@ -33,80 +33,16 @@
    "net": 960,
    "paused": 5,
    "subject": "port",
-   "activity": "theory",
+   "activity": "questions",
    "pdf": null,
    "content": "DATAPREV 2026 - Inteligência da Informação",
    "pages": null,
    "videos": null,
    "note": null
-  },
-  {
-   "start": "2026-12-26T15:10:49-03:00",
-   "end": "2026-12-26T15:21:28-03:00",
-   "net": 639,
-   "paused": 0,
-   "subject": "engsw",
-   "activity": "questions",
-   "pdf": "engsw.01",
-   "content": "Aula 00 - Metodologias Ágeis",
-   "pages": null,
-   "videos": null,
-   "note": null
-  },
-  {
-   "start": "2026-12-26T16:21:52-03:00",
-   "end": "2026-12-26T16:55:04-03:00",
-   "net": 1992,
-   "paused": 0,
-   "subject": "engsw",
-   "activity": "theory",
-   "pdf": "engsw.02",
-   "content": "Aula 01 - Scrum",
-   "pages": 20,
-   "videos": null,
-   "note": null
-  },
-  {
-   "start": "2026-12-26T19:28:38-03:00",
-   "end": "2026-12-26T19:35:24-03:00",
-   "net": 388,
-   "paused": 17,
-   "subject": "infra",
-   "activity": "theory",
-   "pdf": "infra.01",
-   "content": "Aula 00 - Conceitos Básicos e Tipos de Redes",
-   "pages": null,
-   "videos": null,
-   "note": null
-  },
-  {
-   "start": "2026-12-26T23:01:56-03:00",
-   "end": "2026-12-26T23:19:28-03:00",
-   "net": 1016,
-   "paused": 37,
-   "subject": "engsw",
-   "activity": "theory",
-   "pdf": "engsw.02",
-   "content": "Aula 01 - Scrum",
-   "pages": 7,
-   "videos": null,
-   "note": "Parei na página 27"
   }
  ],
- "theory": [
-  {
-   "pdf": "engsw.01",
-   "date": "2026-12-26"
-  }
- ],
- "groups": [
-  {
-   "pdf": "engsw.01",
-   "g": 1,
-   "correct": 12,
-   "total": 15
-  }
- ],
+ "theory": [],
+ "groups": [],
  "provas": [
   {
    "n": 1,

@@ -53,10 +53,10 @@ function Ajustes({ bx }: { bx: Bx }) {
             <Field2 label="Início do plano" hint="As semanas contam a partir da primeira segunda-feira.">
               <input type="date" className="bx-input" value={c.start} onChange={(e) => set({ start: e.target.value })} />
             </Field2>
-            <Field2 label="Fim do plano" hint="13 semanas de plano.">
+            <Field2 label="Fim do plano" hint="15 semanas até a prova (11/04/2027).">
               <input type="date" className="bx-input" value={c.end} onChange={(e) => set({ end: e.target.value })} />
             </Field2>
-            <Field2 label="Data da prova" hint="Preencha quando o edital sair: a contagem regressiva e os simulados passam a usar esta data." className="sm:col-span-2">
+            <Field2 label="Data da prova" hint="Edital nº 01/2026 (FGV): 11/04/2027. A contagem regressiva e os simulados usam esta data." className="sm:col-span-2">
               <input type="date" className="bx-input" value={c.examDate ?? ''} onChange={(e) => set({ examDate: e.target.value || null })} />
             </Field2>
             {num('mockCount', 'Simulados no plano', 'A cada 2 semanas e semanais na reta final, sempre no domingo.')}
@@ -92,7 +92,7 @@ function Ajustes({ bx }: { bx: Bx }) {
               <Layers3 className="size-3.5" /> Editar os blocos do ciclo
             </Link>
             <Btn size="sm" onClick={() => setC({ ...DEFAULT_CONFIG, start: c.start, end: c.end, examDate: c.examDate })}>
-              Restaurar padrões da planilha
+              Restaurar padrões do edital
             </Btn>
           </div>
         </Panel>
@@ -102,12 +102,12 @@ function Ajustes({ bx }: { bx: Bx }) {
             <div className="flex items-start gap-3 rounded-xl border border-line bg-[var(--fill)] p-4">
               <FileSpreadsheet className="mt-0.5 size-5 shrink-0 text-accent" />
               <div className="flex-1">
-                <p className="font-semibold text-ink">Planilha "BACEN TI - Cronograma de 13 semanas"</p>
+                <p className="font-semibold text-ink">Edital BACEN 2026 · Perfil 3 (Inteligência de Dados)</p>
                 <p className="mt-1 text-xs text-muted">
-                  {bx.bx.imported ? `Importada (retrato de ${dm(bx.bx.imported.slice(0, 10))}).` : 'Ainda não importada.'} Inclui {seed.sessions.length} sessões, a teoria e o G1 já lançados e a prova de português feita. Rodar de novo não duplica nada.
+                  {bx.bx.imported ? `Base inicial conferida (${dm(bx.bx.imported.slice(0, 10))}).` : 'Base inicial ainda não importada.'} Inclui {seed.sessions.length} sessões e a prova de português já feita. Rodar de novo sincroniza matérias/PDFs sem duplicar nada.
                 </p>
-                <Btn size="sm" className="mt-3" loading={setup.isPending} onClick={() => setup.mutate({ importSheet: true }, { onError: (e) => toast.error(e), onSuccess: () => toast.success('Dados da planilha conferidos.') })}>
-                  Importar novamente
+                <Btn size="sm" className="mt-3" loading={setup.isPending} onClick={() => setup.mutate({ importSheet: true }, { onError: (e) => toast.error(e), onSuccess: () => toast.success('Base do edital conferida.') })}>
+                  Sincronizar edital
                 </Btn>
               </div>
             </div>

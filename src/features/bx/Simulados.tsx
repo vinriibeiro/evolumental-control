@@ -117,7 +117,7 @@ function SimForm({ bx, n, planned, onClose }: { bx: Bx; n: number; planned?: str
   const toast = useToast()
   const r = bx.sims.get(n)
   const m = unpackMeta<RecMeta>(r?.notes)
-  const [d, setD] = useState({ date: r?.date ?? bx.today, fonte: r?.exam ?? '', total: r ? String(r.total) : '70', correct: r ? String(r.correct) : '', minutes: m.m ? String(m.m) : '', disc: m.d !== undefined ? String(m.d) : '', obs: m.o ?? '' })
+  const [d, setD] = useState({ date: r?.date ?? bx.today, fonte: r?.exam ?? '', total: r ? String(r.total) : '90', correct: r ? String(r.correct) : '', minutes: m.m ? String(m.m) : '', disc: m.d !== undefined ? String(m.d) : '', obs: m.o ?? '' })
   const set = (p: Partial<typeof d>) => setD((x) => ({ ...x, ...p }))
   const t = Number(d.total)
   const c = Number(d.correct)
@@ -160,7 +160,7 @@ function SimForm({ bx, n, planned, onClose }: { bx: Bx; n: number; planned?: str
           <input type="date" className="bx-input" value={d.date} onChange={(e) => set({ date: e.target.value })} />
         </Field2>
         <Field2 label="Simulado (fonte)" className="sm:col-span-2">
-          <input className="bx-input" value={d.fonte} onChange={(e) => set({ fonte: e.target.value })} placeholder="Ex.: Estratégia · BACEN TI #1" />
+          <input className="bx-input" value={d.fonte} onChange={(e) => set({ fonte: e.target.value })} placeholder="Ex.: Estratégia · BACEN Inteligência de Dados #1" />
         </Field2>
         <Field2 label="Questões">
           <input className="bx-input" inputMode="numeric" value={d.total} onChange={(e) => set({ total: e.target.value.replace(/\D/g, '') })} />
@@ -171,7 +171,7 @@ function SimForm({ bx, n, planned, onClose }: { bx: Bx; n: number; planned?: str
         <Field2 label="Tempo (min)">
           <input className="bx-input" inputMode="numeric" value={d.minutes} onChange={(e) => set({ minutes: e.target.value.replace(/\D/g, '') })} />
         </Field2>
-        <Field2 label="Discursiva (0–100)">
+        <Field2 label="Discursiva (0–40)">
           <input className="bx-input" inputMode="numeric" value={d.disc} onChange={(e) => set({ disc: e.target.value.replace(/\D/g, '').slice(0, 3) })} />
         </Field2>
         <Field2 label="O que revisar" className="sm:col-span-2">
