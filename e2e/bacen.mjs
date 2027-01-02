@@ -16,7 +16,6 @@ const button = (name) => page.getByRole('button', { name, exact: true })
 const shot = (name) => page.screenshot({ path: 'e2e/screens/bacen-' + name + '.png', fullPage: true })
 try {
   await page.goto(base)
-  await button('Ativar meu plano').click()
   await page.getByText('Próximo bloco do ciclo').waitFor()
   await page.getByText('Prova em 11/04/2027').waitFor()
   await page.getByText('Matérias 0 + Port 0 + RLM 0 · 0 acertos').waitFor()

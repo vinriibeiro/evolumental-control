@@ -11,9 +11,9 @@ function AuthLayout({ title, subtitle, children, footer }: { title: string; subt
   return (
     <div className="grid min-h-full bg-bg lg:grid-cols-[1.05fr_1fr]">
       <div className="bacen-cycle relative hidden flex-col justify-center overflow-hidden px-[12%] text-white lg:flex">
-        <p className="text-xs font-medium tracking-[.24em] text-teal-200 uppercase">Banco Central do Brasil</p>
-        <p className="mt-5 text-5xl leading-tight font-semibold tracking-tight">Seu ciclo<br/>de estudos.</p>
-        <p className="mt-5 max-w-sm text-lg text-cyan-50/80">Retome a próxima disciplina, revise o que estudou e refaça as questões que errou.</p>
+        <p className="text-xs font-medium tracking-[.24em] text-teal-200 uppercase">Banco Central · Perfil 3 (FGV)</p>
+        <p className="mt-5 text-5xl leading-tight font-semibold tracking-tight">Inteligência<br/>de Dados.</p>
+        <p className="mt-5 max-w-sm text-lg text-cyan-50/80">Ciclo de 26h, edital verticalizado com os PDFs do Pós-Edital, provas FGV de Português e RLM, simulados e discursiva — tudo na sua própria conta.</p>
         <svg className="absolute inset-x-0 bottom-0 w-full" viewBox="0 0 600 200" aria-hidden="true">{Array.from({length:24},(_,i)=><path key={i} d={`M -5 ${100+i*6} C 160 ${35+i*9}, 300 ${320-i*6}, 620 ${i*5}`} fill="none" stroke="#96eee6" strokeOpacity=".27"/>)}</svg>
       </div>
       <div className="mx-auto w-full max-w-md self-center px-5 py-10">
@@ -139,7 +139,7 @@ export function SignUpPage() {
   return (
     <AuthLayout
       title="Criar conta"
-      subtitle="Organize matérias, tempo e revisões em um só lugar."
+      subtitle="Ao cadastrar, o plano completo do BACEN (Inteligência de Dados · ciclo de 26h, 117 PDFs e provas FGV) já é criado do zero só no seu usuário."
       footer={
         <>
           Já tem conta?{' '}

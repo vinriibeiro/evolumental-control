@@ -1,5 +1,5 @@
-// Carrega o plano: na primeira vez, cria as matérias/PDFs do zero; em contas migradas (v < BX_VERSION),
-// zera automaticamente o ciclo e o progresso anterior uma única vez para começar do zero.
+// Carrega o plano: em contas novas, provisiona automaticamente as matérias, PDFs, ciclo e provas do BACEN;
+// em contas migradas (v < BX_VERSION), zera automaticamente o ciclo e o progresso anterior uma única vez.
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Database, Loader2, Rocket, RotateCcw, Sparkles } from 'lucide-react'
 import { ErrorState, useToast } from '@/components/ui/feedback'
@@ -14,7 +14,7 @@ export function BxGate({ children }: { children: (bx: Bx, stats: Stats) => React
   if (bx.loading) return <Loading />
   const needsFreshReset = bx.subjectByBx.size > 0 && bx.rawVersion < BX_VERSION
   if (needsFreshReset) return <AutoReset today={bx.today} />
-  if (!bx.ready) return <Setup />
+  if (!bx.ready) return <Setup today={bx.today} />
   return <Ready bx={bx}>{children}</Ready>
 }
 
@@ -76,9 +76,22 @@ function Loading() {
   )
 }
 
-function Setup() {
+function Setup({ today }: { today: string }) {
   const setup = useSetup()
   const toast = useToast()
+  const started = useRef(false)
+  useEffect(() => {
+    if (started.current) return
+    started.current = true
+    setup.mutate(
+      { today, importSheet: false },
+      {
+        onSuccess: () => toast.success('Plano BACEN pronto na sua conta!'),
+        onError: (e) => toast.error(e),
+      },
+    )
+  }, [setup, toast, today])
+
   return (
     <div className="mx-auto flex min-h-[70dvh] max-w-3xl items-center">
       <div className="bx-hero bx-rise w-full p-8 sm:p-10">
@@ -87,14 +100,16 @@ function Setup() {
           <span className="bx-chip mb-5" style={{ color: 'var(--gold)', borderColor: 'color-mix(in srgb, var(--gold) 40%, transparent)' }}>
             <Sparkles className="size-3.5" /> Plano BACEN · Perfil 3
           </span>
-          <h1 className="text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">BACEN · Inteligência de Dados em um ciclo de 26h.</h1>
+          <h1 className="text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
+            {setup.isError ? 'Não foi possível preparar o plano automaticamente.' : 'Preparando seu Plano BACEN…'}
+          </h1>
           <p className="mt-3 max-w-xl text-sm text-muted">
-            Vou configurar do zero as {SUBJECTS.length} matérias e os {PDFS.length} PDFs do Pós-Edital (Estratégia), o ciclo de 26h em {DEFAULT_CYCLE.length} blocos, as {PROVAS.length} provas de Português + {PROVAS_RLM.length} provas de RLM (FGV), a data da prova em 11/04/2027, os simulados e a discursiva.
+            Configurando na sua conta as {SUBJECTS.length} matérias e os {PDFS.length} PDFs do Pós-Edital (Estratégia), o ciclo de 26h em {DEFAULT_CYCLE.length} blocos, as {PROVAS.length} provas de Português + {PROVAS_RLM.length} provas de RLM (FGV), a data da prova em 11/04/2027, os simulados e a discursiva.
           </p>
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
             {[
-              { icon: <Database />, t: 'Sincroniza', d: 'Celular e computador com a mesma conta.' },
-              { icon: <Rocket />, t: 'Cronômetro integrado', d: 'O tempo abate o ciclo sozinho.' },
+              { icon: <Database />, t: 'Conta individual', d: 'Seu progresso fica salvo só no seu usuário.' },
+              { icon: <Rocket />, t: 'Cronômetro integrado', d: 'O tempo abate o ciclo de 26h sozinho.' },
               { icon: <RotateCcw />, t: 'Início limpo', d: 'Começa do bloco 1 com tudo zerado.' },
             ].map((f) => (
               <div key={f.t} className="rounded-2xl border border-line bg-[var(--fill)] p-4">
@@ -105,10 +120,21 @@ function Setup() {
             ))}
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Btn variant="primary" loading={setup.isPending} icon={<Rocket className="size-4" />} onClick={() => setup.mutate({ importSheet: false }, { onError: (e) => toast.error(e), onSuccess: () => toast.success('Plano BACEN ativado do zero.') })}>
-              Ativar meu plano
-            </Btn>
-            <span className="text-xs text-faint">Leva alguns segundos.</span>
+            {setup.isError ? (
+              <Btn
+                variant="primary"
+                loading={setup.isPending}
+                icon={<Rocket className="size-4" />}
+                onClick={() => setup.mutate({ today, importSheet: false }, { onError: (e) => toast.error(e), onSuccess: () => toast.success('Plano BACEN pronto na sua conta!') })}
+              >
+                Tentar novamente
+              </Btn>
+            ) : (
+              <div className="flex items-center gap-2.5 text-sm font-medium text-accent">
+                <Loader2 className="size-4 animate-spin" />
+                <span>Montando matérias, PDFs e ciclo na sua conta…</span>
+              </div>
+            )}
           </div>
         </div>
       </div>

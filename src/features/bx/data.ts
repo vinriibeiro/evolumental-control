@@ -229,7 +229,14 @@ async function ensureCatalog(db: DataBackend, uid: string) {
     }
     newSubjects.push({ id: await stableId(`${uid}:${subjectTrail(s.id)}`), name: s.name, color: s.color, trail_key: subjectTrail(s.id), exam: 'BACEN · Auditor - Perfil 3: Inteligência de Dados (FGV)', sort_order: 100 + i })
   }
-  if (newSubjects.length) for (const row of await db.insert('subjects', newSubjects)) have.set(row.trail_key!, row)
+  if (newSubjects.length) {
+    try {
+      for (const row of await db.insert('subjects', newSubjects)) have.set(row.trail_key!, row)
+    } catch (e) {
+      if ((e as { code?: string })?.code !== 'duplicate') throw e
+      for (const s of await allRows(db, 'subjects')) if (s.trail_key?.startsWith('bx.')) have.set(s.trail_key, s)
+    }
+  }
   const sid = (id: string) => have.get(subjectTrail(id))!.id
   const topics = await allRows(db, 'topics', [inList('subject_id', [...have.values()].map((s) => s.id))])
   const haveTopic = new Map(topics.map((t) => [t.trail_key, t]))
@@ -250,7 +257,13 @@ async function ensureCatalog(db: DataBackend, uid: string) {
     }
     newTopics.push({ id: await stableId(`${uid}:${redPdfTrail(p.n)}`), subject_id: sid('red'), name: p.title, sort_order: p.n, trail_key: redPdfTrail(p.n) })
   }
-  for (let i = 0; i < newTopics.length; i += 200) await db.insert('topics', newTopics.slice(i, i + 200))
+  for (let i = 0; i < newTopics.length; i += 200) {
+    try {
+      await db.insert('topics', newTopics.slice(i, i + 200))
+    } catch (e) {
+      if ((e as { code?: string })?.code !== 'duplicate') throw e
+    }
+  }
   return { have, sid }
 }
 
@@ -258,19 +271,28 @@ async function removeChunks(db: DataBackend, table: TableName, col: string, ids:
   for (let i = 0; i < ids.length; i += 100) await db.remove(table, [inList(col, ids.slice(i, i + 100))])
 }
 
+/**
+ * Provisiona o Plano BACEN completo (matérias, PDFs, ciclo de 26h e configurações) na conta do usuário.
+ * Seguro para chamar repetidas vezes (idempotente) e isolado por usuário via `uid` + RLS.
+ */
+export async function provisionBx(db: DataBackend, uid: string, opts: { today?: string; importSheet?: boolean } = {}) {
+  const { sid } = await ensureCatalog(db, uid)
+  const current = await db.getProfile()
+  const nowIso = new Date().toISOString()
+  const upgraded = readSettings(current.settings?.bx)
+  if (!current.settings?.bx) {
+    if (opts.today) upgraded.config.start = opts.today
+    upgraded.cycle.since = nowIso
+    upgraded.cycle.doneSince = nowIso
+  }
+  await db.updateProfile({ settings: { ...current.settings, bx: upgraded as unknown as Record<string, unknown> } })
+  if (opts.importSheet) await importSeed(db, uid, sid)
+}
+
 /** Cria as matérias e os PDFs do plano (só o que falta), iniciando limpo do zero. */
 export function useSetup() {
-  return useMut<{ importSheet?: boolean }>(async (db, uid, { importSheet }) => {
-    const { sid } = await ensureCatalog(db, uid)
-    const current = await db.getProfile()
-    const nowIso = new Date().toISOString()
-    const upgraded = readSettings(current.settings?.bx)
-    if (!current.settings?.bx) {
-      upgraded.cycle.since = nowIso
-      upgraded.cycle.doneSince = nowIso
-    }
-    await db.updateProfile({ settings: { ...current.settings, bx: upgraded as unknown as Record<string, unknown> } })
-    if (importSheet) await importSeed(db, uid, sid)
+  return useMut<{ today?: string; importSheet?: boolean }>(async (db, uid, args) => {
+    await provisionBx(db, uid, args)
   })
 }
 

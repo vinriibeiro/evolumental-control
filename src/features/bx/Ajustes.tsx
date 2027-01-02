@@ -130,7 +130,7 @@ function Ajustes({ bx }: { bx: Bx }) {
                   >
                     Zerar ciclo e tudo
                   </Btn>
-                  <Btn size="sm" loading={setup.isPending} onClick={() => setup.mutate({ importSheet: false }, { onError: (e) => toast.error(e), onSuccess: () => toast.success('Matérias e PDFs conferidos.') })}>
+                  <Btn size="sm" loading={setup.isPending} onClick={() => setup.mutate({ today: bx.today, importSheet: false }, { onError: (e) => toast.error(e), onSuccess: () => toast.success('Matérias e PDFs conferidos.') })}>
                     Sincronizar edital
                   </Btn>
                 </div>
